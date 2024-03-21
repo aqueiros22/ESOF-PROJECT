@@ -40,7 +40,7 @@ class _UserFormState extends State<UserForm> {
   
   // Verifica se o username já existe
   if (userProvider.isUsernameExists(nameController.text)) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
       content: Text('Este username já existe!'),
     ));
     return;
@@ -86,9 +86,9 @@ class _UserFormState extends State<UserForm> {
                 },
                 style: ButtonStyle(
                   backgroundColor:
-                      MaterialStateProperty.all(Colors.greenAccent),
+                      MaterialStateProperty.all(Colors.white),
                   textStyle:
-                      MaterialStateProperty.all(TextStyle(color: Colors.white)),
+                      MaterialStateProperty.all(const TextStyle(color: Colors.green)),
                 ),
                 child: const Text(
                   'Registar',

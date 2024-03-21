@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/edicao.dart';
 import 'package:flutter_application_1/provider.dart';
 import 'package:flutter_application_1/user_form.dart';
-import 'package:flutter_application_1/user_list.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
@@ -48,7 +47,6 @@ class _MyHomePageState extends State<MyHomePage> {
         home: UserForm(),
         routes: {
           "/create": (_) => UserForm(),
-          "/list": (_) => Userlist(),
         },
       ),
     );
