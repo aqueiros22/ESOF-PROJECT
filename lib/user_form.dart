@@ -62,21 +62,7 @@ class _UserFormState extends State<UserForm> {
 }
 
     return Scaffold(
-      appBar: AppBar(title: Text(this.title), actions: [
-        Container(
-          decoration: BoxDecoration(
-            color: Colors.green[300],
-            borderRadius: BorderRadius.circular(5),
-          ),
-          margin: const EdgeInsets.all(8),
-          child: TextButton(
-            child: const Text('Lista de Utilizadores'),
-            onPressed: () {
-              Navigator.popAndPushNamed(context, "/list");
-            },
-          ),
-        )
-      ]),
+      appBar: AppBar(title: Text(this.title)),
       body: ContainerAll(
         child: Center(
             child: Form(
@@ -100,7 +86,7 @@ class _UserFormState extends State<UserForm> {
                 },
                 style: ButtonStyle(
                   backgroundColor:
-                      MaterialStateProperty.all(Theme.of(context).primaryColor),
+                      MaterialStateProperty.all(Colors.greenAccent),
                   textStyle:
                       MaterialStateProperty.all(TextStyle(color: Colors.white)),
                 ),
