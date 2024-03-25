@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {♦
+  Widget build(BuildContext context) {
     return UserProvider(
       child: MaterialApp(
         title: 'Feira Finder',
