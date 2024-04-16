@@ -19,7 +19,7 @@ You can find here details about the _Feira Finder_, from a high-level vision to 
   * [Logical architecture](#Logical-Architecture)
   * [Physical architecture](#Physical-Architecture)
   * [Vertical prototype](#Vertical-Prototype)
-* [Project management](#Project-Management)
+
 
 Contributions are expected to be made exclusively by the initial team, but we may open them to the community, after the course, in all areas and topics: requirements, technologies, development, experimentation, testing, etc.
 
