@@ -260,10 +260,14 @@ Scenario: User wants to see information about the trip to the fair
 ## Architecture and Design
 
 ### Logical architecture
+
 ![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/5137dd33-550e-48f5-8bd4-f9a4bb095ba0)
 
-### Physical architecture
 ![image](LogicModel.png)
+
+### Physical architecture
+
+![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/8ed99e20-b438-48e9-b82c-713589a9dcb7)
 
 ### Vertical prototype
 
