@@ -87,6 +87,7 @@ Scenario: User fills in his information
      Given that I fill it with invalid information (Full name with numbers, current date in date of birth, etc.)
      When I click create new account
      Then a message will pop up saying “Error: please fill your information with valid data”
+     
 ![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/427766f8-e58f-4fe2-b8cc-5f2db4a167df)
 
 Feature: List new fairs
@@ -101,6 +102,7 @@ Scenario: Admin wants to list a new fair
                Given that I click on "List new fair"
                When I fill all details about the new fair  
                Then a message will pop up "New fair created" and the fair will be listed among the other fairs
+	       
 ![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/7441df49-0020-4e97-97d5-fac6080b3413)
 
 Feature: Creating a new booth on existing fair
@@ -141,6 +143,7 @@ Scenario: User wants to search for a local fair
 	Given that the user has previously set the distance
 	When I clicked search for nearby fairs
 	Then it will show me the local fairs within the radius i have previously set.
+ 
  ![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/81272b27-c4ec-4b36-8f09-019518dd2f4e)
 
  Feature: Rate and see reviews on a certain fair
