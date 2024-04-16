@@ -89,7 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => const MainPage(title: 'Feira Finder'),
+          builder: (context) => HomePage(),
         ),
       );
     } else {

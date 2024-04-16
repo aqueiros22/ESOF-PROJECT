@@ -45,12 +45,18 @@ class _SignUpState extends State<SignUp> {
                     if (value!.isEmpty) {
                       return "Name is required";
                     }
+                    if(value.length < 6) {
+                      return "Name must be at least 6 characters long";
+                    }
                     return null;
                   }),
                   _buildInputField(usernameController, "Username", Icons.person,
                       validator: (value) {
                     if (value!.isEmpty) {
                       return "Username is required";
+                    }
+                    if(value.length < 6) {
+                      return "Username must be at least 6 characters long";
                     }
                     return null;
                   }),
@@ -60,6 +66,9 @@ class _SignUpState extends State<SignUp> {
                       return "Email is required";
                     } else if (!value.contains('@')) {
                       return "Invalid email";
+                    }
+                    if(value.length < 6) {
+                      return "Email must be at least 6 characters long";
                     }
                     return null;
                   }),
