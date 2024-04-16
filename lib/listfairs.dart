@@ -1,0 +1,50 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_application_1/fairs.dart';
+
+
+
+class FairsListPage extends StatefulWidget {
+  @override
+  _FairsListPageState createState() => _FairsListPageState();
+}
+
+class _FairsListPageState extends State<FairsListPage> {
+  late Future<List<Fairs>> futureFairs;
+
+  @override
+  void initState() {
+    super.initState();
+    futureFairs = FairsDatabaseHelper().getFairs();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('List of Fairs'),
+      ),
+      body: FutureBuilder<List<Fairs>>(
+        future: futureFairs,
+        builder: (context, snapshot) {
+          if (snapshot.hasData) {
+            return ListView.builder(
+              itemCount: snapshot.data!.length,
+              itemBuilder: (context, index) {
+                return ListTile(
+                  title: Text(snapshot.data![index].fairName),
+                  subtitle: Text(snapshot.data![index].startHour), 
+                  
+                );
+              },
+            );
+          } else if (snapshot.hasError) {
+            return Text('${snapshot.error}');
+          }
+
+          // By default, show a loading spinner.
+          return CircularProgressIndicator();
+        },
+      ),
+    );
+  }
+}
