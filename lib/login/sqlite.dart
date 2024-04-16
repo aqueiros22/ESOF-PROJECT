@@ -49,14 +49,19 @@ class DatabaseHelper {
     return result.map((e) => Users.fromMap(e)).toList();
   }
 
-  Future<int> deleteUser(int id) async {
+  Future<int> deleteUser(String usrName) async {
     final Database db = await initDB();
-    return db.delete('users', where: 'usrName = ?', whereArgs: [id]);
+    return db.delete('users', where: 'usrName = ?', whereArgs: [usrName]);
   }
 
   Future<int> updateUser(Users user) async {
     final Database db = await initDB();
     return db.update('users', user.toMap(),
-        where: 'usrId = ?', whereArgs: [user.usrName]);
+        where: 'usrName = ?', whereArgs: [user.usrName]);
+  }
+
+  Future<void> closeDB() async {
+    final Database db = await initDB();
+    db.close();
   }
 }
