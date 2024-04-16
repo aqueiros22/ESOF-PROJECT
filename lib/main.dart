@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/addstall.dart';
 import 'package:flutter_application_1/createfair.dart';
 import 'package:flutter_application_1/edicao.dart';
 import 'package:flutter_application_1/listfairs.dart';
@@ -61,6 +62,16 @@ class HomePage extends StatelessWidget {
                 );
               },
               child: Text('Ver Feiras'),
+            ),
+            SizedBox(height: 20), // Add some space between the buttons
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => AddStallPage()),
+                );
+              },
+              child: Text('Adicionar Barracas'),
             ),
           ],
         ),

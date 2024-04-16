@@ -1,6 +1,34 @@
+import 'dart:convert';
+
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 
+class Stall {
+  final String stallName;
+  final String fairName;
+  final String category;
+  final List<String> products;
+
+  Stall({
+    required this.stallName,
+    required this.fairName,
+    required this.category,
+    this.products = const [],
+  });
+
+  factory Stall.fromMap(Map<String, dynamic> json) => Stall(
+    stallName: json["stallName"],
+    fairName: json["fairName"],
+    category: json["category"],
+    products: jsonDecode(json["products"]).cast<String>(),
+  );
+  Map<String, dynamic> toMap() => {
+        "stallName": stallName,
+        "fairName": fairName,
+        "category": category,
+        "products": jsonEncode(products),
+      };
+}
 
 class Fairs {
   final String fairName;
@@ -8,6 +36,7 @@ class Fairs {
   final double lng;
   final String duration;
   final String startHour;
+  List<Stall> stalls;
 
   Fairs({
     required this.fairName,
@@ -15,70 +44,89 @@ class Fairs {
     required this.lng,
     required this.duration,
     required this.startHour,
+    this.stalls = const [],
   });
 
   factory Fairs.fromMap(Map<String, dynamic> json) => Fairs(
-        fairName: json["fairName"],
-        lat: json["lat"],
-        lng: json["lng"],
-        duration: json["duration"],
-        startHour: json["startHour"],
-      );
+    fairName: json["fairName"],
+    lat: json["lat"],
+    lng: json["lng"],
+    duration: json["duration"],
+    startHour: json["startHour"],
+    // The stalls field will be populated later from the Stalls table
+  );
 
   Map<String, dynamic> toMap() => {
-        "fairName": fairName,
-        "lat": lat,
-        "lng": lng,
-        "duration": duration,
-        "startHour": startHour,
-      };
+    "fairName": fairName,
+    "lat": lat,
+    "lng": lng,
+    "duration": duration,
+    "startHour": startHour,
+    // The stalls field is not included because it will be stored in the Stalls table
+  };
+
+  void addStall(Stall stall) {
+    stalls.add(stall);
+  }
 }
 
 class FairsDatabaseHelper {
-  final databaseName = "fairs1.db";
+  final databaseName = "fairs3.db";
 
   String fairsTable =
       "CREATE TABLE fairs (fairName TEXT PRIMARY KEY UNIQUE, lat REAL, lng REAL, duration TEXT, startHour TEXT)";
+
+  String stallsTable =
+    "CREATE TABLE stalls (stallName TEXT PRIMARY KEY UNIQUE, fairName TEXT, category TEXT, products TEXT, FOREIGN KEY(fairName) REFERENCES fairs(fairName))";
 
   Future<Database> initDB() async {
     final databasePath = await getDatabasesPath();
     final path = join(databasePath, databaseName);
 
-    return openDatabase(path, version: 1, onCreate: (db, version) async {
+    return openDatabase(path, version: 2, onCreate: (db, version) async {
       await db.execute(fairsTable);
+      await db.execute(stallsTable);
     });
   }
 
   Future<int> addFair(Fairs fair) async {
     final Database db = await initDB();
 
-    return db.insert('fairs', fair.toMap());
-  }
+    int result = await db.insert('fairs', fair.toMap());
 
-  Future<List<Fairs>> searchFairs(String keyword) async {
-    final Database db = await initDB();
+    for (Stall stall in fair.stalls) {
+      await db.insert('stalls', stall.toMap());
+    }
 
-    List<Map<String, Object?>> searchResult = await db.rawQuery(
-        "SELECT * FROM fairs WHERE fairName LIKE ?",
-        ["%$keyword%"]);
-
-    return searchResult.map((e) => Fairs.fromMap(e)).toList();
+    return result;
   }
 
   Future<List<Fairs>> getFairs() async {
-    final Database db = await initDB();
-    List<Map<String, Object?>> result = await db.query('fairs');
-    return result.map((e) => Fairs.fromMap(e)).toList();
+  final Database db = await initDB();
+  List<Map<String, Object?>> result = await db.query('fairs');
+
+  List<Fairs> fairs = result.map((e) => Fairs.fromMap(e)).toList();
+
+  for (Fairs fair in fairs) {
+    List<Map<String, Object?>> stallsResult = await db.query('stalls', where: 'fairName = ?', whereArgs: [fair.fairName]);
+    fair.stalls = stallsResult.map((e) => Stall.fromMap(e)).toList();
   }
 
-  Future<int> deleteFair(String fairName) async {
-    final Database db = await initDB();
-    return db.delete('fairs', where: 'fairName = ?', whereArgs: [fairName]);
-  }
+  return fairs;
+}
 
   Future<int> updateFair(Fairs fair) async {
     final Database db = await initDB();
-    return db.update('fairs', fair.toMap(),
+
+    int result = await db.update('fairs', fair.toMap(),
         where: 'fairName = ?', whereArgs: [fair.fairName]);
+
+    await db.delete('stalls', where: 'fairName = ?', whereArgs: [fair.fairName]);
+
+    for (Stall stall in fair.stalls) {
+      await db.insert('stalls', stall.toMap());
+    }
+
+    return result;
   }
 }

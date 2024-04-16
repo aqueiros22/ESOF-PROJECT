@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/fairs.dart';
 
-
-
 class FairsListPage extends StatefulWidget {
   @override
   _FairsListPageState createState() => _FairsListPageState();
@@ -30,10 +28,16 @@ class _FairsListPageState extends State<FairsListPage> {
             return ListView.builder(
               itemCount: snapshot.data!.length,
               itemBuilder: (context, index) {
-                return ListTile(
-                  title: Text(snapshot.data![index].fairName),
-                  subtitle: Text(snapshot.data![index].startHour), 
-                  
+                Fairs fair = snapshot.data![index];
+                return ExpansionTile(
+                  title: Text(fair.fairName),
+                  subtitle: Text(fair.startHour),
+                  children: fair.stalls.map((stall) {
+                    return ListTile(
+                      title: Text(stall.stallName),
+                      subtitle: Text('${stall.category} - ${stall.products}'),
+                    );
+                  }).toList(),
                 );
               },
             );
