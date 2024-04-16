@@ -1,7 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_application_1/fairs.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-void main() {
+void main() { 
+  
+  // O resto do seu código vai aqui
   group('Fairs and Stall classes', () {
     test('Fairs and Stall should be created correctly', () {
       final stall = Stall(
@@ -95,21 +99,45 @@ void main() {
     });
   });
   group("fair database helper", () {
-    test('insertFair should insert a fair into the database', () async {
-      final stall = Stall(
-          stallName: 'Stall 1',
-          fairName: 'Fair 1',
-          category: 'Category 1',
-          products: ['Product 1', 'Product 2']);
-      final fair = Fairs(
-          fairName: 'Fair 1',
-          lat: 1.0,
-          lng: 1.0,
-          duration: '1 hour',
-          startHour: '10:00',
-          stalls: [stall]);
-      final db = FairsDatabaseHelper();
-      await db.addFair(fair);
+    sqfliteFfiInit();
+
+    late FairsDatabaseHelper db;
+    late Database database;
+
+    setUp(() async {
+     sqfliteFfiInit();
+     databaseFactory = databaseFactoryFfi;
+     database = await databaseFactory.openDatabase(inMemoryDatabasePath);
+     db = FairsDatabaseHelper();
     });
-  });
+
+    tearDown(() async {
+      await database.close();
+    });
+
+test('insertFair should insert a fair into the database', () async {
+  final uniqueSuffix = DateTime.now().millisecondsSinceEpoch;
+
+  final stall = Stall(
+    stallName: 'Stall $uniqueSuffix',
+    fairName: 'Fair $uniqueSuffix',
+    category: 'Category $uniqueSuffix',
+    products: ['Product ${uniqueSuffix}1', 'Product ${uniqueSuffix}2']
+  );
+  final fair = Fairs(
+    fairName: 'Fair $uniqueSuffix',
+    lat: 1.0,
+    lng: 1.0,
+    duration: '1 hour',
+    startHour: '10:00',
+    stalls: [stall]
+  );
+
+  final result = await db.addFair(fair);
+
+  expect(result, greaterThan(0));
+});
+
+});
+
 }
