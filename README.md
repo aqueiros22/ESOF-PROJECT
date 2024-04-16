@@ -27,10 +27,10 @@ Please contact us!
 
 Thank you!
 
-António Pereira - up202205501@fe.up.pt
-Lucas Greco -  up202208296@fe.up.pt
-João Nogueira - up201606507@fe.up.pt
-Guilherme Ribeiro - up202108731@fe.up.pt 
+António Pereira - up202205501@fe.up.pt <br/> 
+Lucas Greco -  up202208296@fe.up.pt <br/> 
+João Nogueira - up201606507@fe.up.pt <br/> 
+Guilherme Ribeiro - up202108731@fe.up.pt  <br/> 
 
 ---
 ## Business Modelling
@@ -41,19 +41,19 @@ Our app revolutionizes local fair engagement, connecting organizers, attendees, 
 
 ### Features and Assumptions
 
-Register Users: Allow users to create accounts on the platform.
-Create New Fairs: Enable organizers to create new fair events.
-Creating a Booth: Exhibitors can set up their booths within the fairs.
-See Own Booth Ratings and Reviews: Exhibitors can view feedback and ratings for their booths.
-Search for Local Fairs: Users can search for fairs happening in their local area.
-Rate and See Reviews on a Certain Fair: Users can rate and read reviews for specific fairs.
-See Information About the Fair: Access details about each fair, including location, date, and participating vendors.
-Receive Notifications About Upcoming Fairs: Users receive alerts about upcoming fairs matching their preferences.
-Change to Dark Mode: Option to switch interface to a darker color scheme for improved visibility in low-light conditions.
-Save Fairs in My Favorite List: Users can bookmark their favorite fairs for easy access.
-Set Filter for Local Fairs to My Preference: Customizable filters to refine search results based on user preferences, such as location, date, or type of fair.
-Create Promotions on My Booth: Exhibitors can run promotions or special offers for their booths within the platform.
-See Transportation Options to a Fair: Provide information on available transportation methods to reach each fair, including brief descriptions of each option.
+Register Users: Allow users to create accounts on the platform. <br/> 
+Create New Fairs: Enable organizers to create new fair events. <br/> 
+Creating a Booth: Exhibitors can set up their booths within the fairs. <br/> 
+See Own Booth Ratings and Reviews: Exhibitors can view feedback and ratings for their booths. <br/> 
+Search for Local Fairs: Users can search for fairs happening in their local area.<br/> 
+Rate and See Reviews on a Certain Fair: Users can rate and read reviews for specific fairs.<br/> 
+See Information About the Fair: Access details about each fair, including location, date, and participating vendors.<br/> 
+Receive Notifications About Upcoming Fairs: Users receive alerts about upcoming fairs matching their preferences.<br/> 
+Change to Dark Mode: Option to switch interface to a darker color scheme for improved visibility in low-light conditions.<br/> 
+Save Fairs in My Favorite List: Users can bookmark their favorite fairs for easy access.<br/> 
+Set Filter for Local Fairs to My Preference: Customizable filters to refine search results based on user preferences, such as location, date, or type of fair.<br/> 
+Create Promotions on My Booth: Exhibitors can run promotions or special offers for their booths within the platform.<br/> 
+See Transportation Options to a Fair: Provide information on available transportation methods to reach each fair, including brief descriptions of each option.<br/> 
 
 
 ### Elevator Pitch
