@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/addstall.dart';
 import 'package:flutter_application_1/createfair.dart';
-import 'package:flutter_application_1/edicao.dart';
 import 'package:flutter_application_1/listfairs.dart';
 import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:provider/provider.dart';
-import 'geoloc.dart';
+
 
 void main() {
   runApp(MyApp());
