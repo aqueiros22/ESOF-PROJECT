@@ -6,7 +6,7 @@
 
 Welcome to the documentation pages of the _Feira Finder_!
 
-You can find here details about the _[Feira Finder]_, from a high-level vision to low-level implementation decisions, a kind of Software Development Report, organized by type of activities: 
+You can find here details about the _Feira Finder_, from a high-level vision to low-level implementation decisions, a kind of Software Development Report, organized by type of activities: 
 
 * [Business modeling](#Business-Modelling) 
   * [Product Vision](#Product-Vision)
@@ -27,36 +27,34 @@ Please contact us!
 
 Thank you!
 
-*team members names and emails*
+António Pereira - up202205501@fe.up.pt
+Lucas Greco -  up202208296@fe.up.pt
+João Nogueira - up201606507@fe.up.pt
+Guilherme Ribeiro - up202108731@fe.up.pt 
 
 ---
 ## Business Modelling
 
 ### Product Vision
 
-Start by defining a clear and concise vision for your app, to help members of the team, contributors, and users into focusing their often disparate views into a concise, visual, and short textual form. It provides a "high concept" of the product for marketers, developers, and managers.
-
-A product vision describes the essential of the product and sets the direction to where a product is headed, and what the product will deliver in the future. 
-
-**We favor a catchy and concise statement, ideally one sentence.**
-
-We suggest you use the product vision template described in the following link:
-* [How To Create A Convincing Product Vision To Guide Your Team, by uxstudioteam.com](https://uxstudioteam.com/ux-blog/product-vision/)
-
-To learn more about how to write a good product vision, please see also:
-* [Product Management: Product Vision, by ProductPlan](https://www.productplan.com/glossary/product-vision/)
-* [Vision, by scrumbook.org](http://scrumbook.org/value-stream/vision.html)
-* [How to write a vision, by dummies.com](https://www.dummies.com/business/marketing/branding/how-to-write-vision-and-mission-statements-for-your-brand/)
-* [20 Inspiring Vision Statement Examples (2019 Updated), by lifehack.org](https://www.lifehack.org/articles/work/20-sample-vision-statement-for-the-new-startup.html)
-
+Our app revolutionizes local fair engagement, connecting organizers, attendees, and vendors seamlessly. Empowering users to discover, share, and attend enriching fair experiences, fostering inclusivity and community cohesion.
 
 ### Features and Assumptions
-Indicate an  initial/tentative list of high-level features - high-level capabilities or desired services of the system that are necessary to deliver benefits to the users.
- - Feature XPTO - a few words to briefly describe the feature
- - Feature ABCD - ...
-...
 
-Optionally, indicate an initial/tentative list of assumptions that you are doing about the app and dependencies of the app to other systems.
+Register Users: Allow users to create accounts on the platform.
+Create New Fairs: Enable organizers to create new fair events.
+Creating a Booth: Exhibitors can set up their booths within the fairs.
+See Own Booth Ratings and Reviews: Exhibitors can view feedback and ratings for their booths.
+Search for Local Fairs: Users can search for fairs happening in their local area.
+Rate and See Reviews on a Certain Fair: Users can rate and read reviews for specific fairs.
+See Information About the Fair: Access details about each fair, including location, date, and participating vendors.
+Receive Notifications About Upcoming Fairs: Users receive alerts about upcoming fairs matching their preferences.
+Change to Dark Mode: Option to switch interface to a darker color scheme for improved visibility in low-light conditions.
+Save Fairs in My Favorite List: Users can bookmark their favorite fairs for easy access.
+Set Filter for Local Fairs to My Preference: Customizable filters to refine search results based on user preferences, such as location, date, or type of fair.
+Create Promotions on My Booth: Exhibitors can run promotions or special offers for their booths within the platform.
+See Transportation Options to a Fair: Provide information on available transportation methods to reach each fair, including brief descriptions of each option.
+
 
 ### Elevator Pitch
 Draft a small text to help you quickly introduce and describe your product in a short time (lift travel time ~90 seconds) and a few words (~800 characters), a technique usually known as elevator pitch.
@@ -72,37 +70,188 @@ Take a look at the following links to learn some techniques:
 In this section, you should describe all kinds of requirements for your module: functional and non-functional requirements.
 
 ### User stories
-> [!Caution] This section will *not* exist in your report, it is here only to explain how you should describe the requirements of the product as **user stories**.
+Feature: Register a new account
 
-The user stories should be created as GitHub items in the Project board. 
+As a new user
+I want to create a new account,
+So that i can use all the features a registered user can use from the app.
 
-A user story is a description of desired functionality told from the perspective of the user or customer. A starting template for the description of a user story is *As a < user role >, I want < goal > so that < reason >.*
+Background: I'm new on the app and i want to register a new account.
 
-User stories should be created and described as items in your GitHub Project with the label "user story".
+Scenario: User fills in his information
+      Given that I fill it with valid information
+      When I click create new account
+      Then a message will pop up saying “New account registered”
 
-You should name the item with either the full text of the user story or a shorter name, up to you, and, in the "comments" field, add all relevant notes, the image(s) of the user interface mockup(s) (see below) and the acceptance test scenarios (see below), linking to its acceptance test in Gherkin, whenever available.
+Scenario: User fills in his information
+     Given that I fill it with invalid information (Full name with numbers, current date in date of birth, etc.)
+     When I click create new account
+     Then a message will pop up saying “Error: please fill your information with valid data”
+![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/427766f8-e58f-4fe2-b8cc-5f2db4a167df)
 
-**INVEST in good user stories**. 
-You may add more details after, but the shorter and complete, the better. In order to decide if the user story is good, please follow the [INVEST guidelines](https://xp123.com/articles/invest-in-good-stories-and-smart-tasks/).
+Feature: List new fairs
 
-**User interface mockups**.
-After the user story text, you should add a draft of the corresponding user interfaces, a simple mockup or draft, if applicable.
+As a admin
+I want to create new fairs
+So that users and producers can use the features associated with the fair
 
-**Acceptance tests**.
-For each user story you should write also the acceptance tests (textually in [Gherkin](https://cucumber.io/docs/gherkin/reference/)), i.e., a description of scenarios (situations) that will help to confirm that the system satisfies the requirements addressed by the user story.
+Background: I'm on the "admin backboard page"
 
-**Value and effort**.
-At the end, it is good to add a rough indication of the value of the user story to the customers (e.g. [MoSCoW](https://en.wikipedia.org/wiki/MoSCoW_method) method) and the team should add an estimation of the effort to implement it, for example, using points in a kind-of-a Fibonnacci scale (1,2,3,5,8,13,20,40, no idea).
+Scenario: Admin wants to list a new fair
+               Given that I click on "List new fair"
+               When I fill all details about the new fair  
+               Then a message will pop up "New fair created" and the fair will be listed among the other fairs
+![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/7441df49-0020-4e97-97d5-fac6080b3413)
+
+Feature: Creating a new booth on existing fair
+
+As a registered producer
+I want to be able to create a new booth on a existing fair
+So that I can promote information about my organic products, including photos, descriptions, organic certifications, and cultivation methods, so that potential customers can learn more about the quality and sustainability of my offerings.
+
+Background: I clicked on a local fair
+
+Scenario: Producer clicks "Create new booth"
+               Given that I filled all the required information about my booth
+               When i click "Create booth"
+               Then when a user clicks on that fair and then my booth he see all infomation related to my booth.
+
+Feature: Check my own booth ratings and reviews
+
+As a registered producer
+I want to check the ratings and reviews of my booths
+So that i can see how well my booth is seen inside the fair
+
+Background: I clicked on "My profile"
+
+Scenario: I clicked on "My booths"
+               Given that have booths created on local fairs
+               When i click on a certain booth
+               Then it will show all reviews left by users as the overall rating of my booth
+
+Feature:  Search for local fairs
+
+As a registered user
+I want to be able to search for local fairs,
+so that i can plan my attendance in time.
+
+Background: I clicked “Search for nearby fairs”
+
+Scenario: User wants to search for a local fair
+	Given that the user has previously set the distance
+	When I clicked search for nearby fairs
+	Then it will show me the local fairs within the radius i have previously set.
+ ![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/81272b27-c4ec-4b36-8f09-019518dd2f4e)
+
+ Feature: Rate and see reviews on a certain fair
+
+Background: I wanna rate or see the ratings on a certain fair.
+
+Scenario: User wants to rate a fair
+	Given that i clicked on a fair on the map
+	When i click “reviews” and then “add review”
+	Then it will show me a prompt to write my review and give a number of stars (1/5)
+
+Scenario: User wants to see the ratings
+	Given that i clicked on a fair on the map
+	When i click “reviews”
+	Then it will show me the recent reviews and the overall rating (up to 5 stars)
+
+ Feature: See detailed information about a fair
+
+As a registered user
+I want to be able to see detailed information about a fair,
+so that i can decide if i want to attend that fair.
+
+Background: I clicked “Search for nearby fairs”
+
+Scenario: User wants information about a certain fair
+	Given that the user has the map with local fairs open
+	When i click on a certain fair
+	Then it will show me the information about the fair (location, date, time, booths, etc.)
+
+ ![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/8ef03d81-cd9d-4b43-bed8-10e6598f830b)
+
+ Feature: Receive notifications about upcoming fairs in my area
+
+As a registered producer
+I want to receive a notification when a new fair is listed
+So i can determine if i'm gonna set up a booth on this fair.
+
+Scenario: A new fair is listed by a admin
+              Given that the new fair is within the radius i've established to receive notifications from
+              When the fair is listed
+              Then a notification pops up on my phone warning me that new fairs was created.
+
+Feature: Change to dark mode
+
+Background: I wanna be comfortable utilizing the app in the dark
+
+Scenario: User wants to change the theme mode of the app
+	Given that i clicked in configurations button
+	When i click the theme option
+	Then it will change the theme for me
+
+Feature: Save fairs in my favorite list
+
+Background: I’ve found a fair that i wanna save to my favorites list.
+
+Scenario: User wants to add a fair to the favorites list
+	Given that i clicked on a fair on the map
+	When i click “Add to my favorites”
+	Then it will add that fair to the personalized favorite list 
+
+Scenario: User wants to see the fairs on the favorites list
+	Given that i am on the home page
+	When i click “Favorites”
+	Then it will show me the list of all the fairs i’ve previously added.
+
+ Feature: Details about the app
+Background: I wanna know some information about the app
+Scenario: User wants to get information about the app
+	GIven that i clicked in the logo on the main page
+	When i open the app the first thing that appears is the Logo 
+	When i click on the logo
+	Then the page will update showing some information about the app (objectives, creation data, creators names and contact info, small introduction)
+
+ Feature: Set the filter for local fairs to my preference
+
+As a registered user
+I want to change my filter for local fairs
+so that i can see only the fairs that fills my requirements to visit.
+
+Background: I clicked “Search for nearby fairs”
+
+Scenario: User wants to see specific fairs
+	Given that the user has the map with the local fairs open
+	When i click on “Filter”
+	Then it will show me the filter settings that I can alter to my preferences.
+
+ Feature: Frequently asked questions
+
+Background: I need some information that might be a common question among users
+
+Scenario : User wants to view the most frequently asked questions
+	Given that i’m on the home page
+	When i click in the button “FQA”
+	Then it will show me the most frequently asked questions about the app.
+
+ Feature: See information about the possible ways to reach the fair i’m searching
+
+As a registered user
+I want to check information and possibilities about the trip to the fair
+So that i can plan my visit efficiently.
+
+Background: I clicked on a certain fair on the map
+
+Scenario: User wants to see information about the trip to the fair
+	Given that i clicked on a fair
+	When i click “See more travel and weather info”
+	Then it will show me public transportation options, parking availability and the weather near that fair.
 
 ### Domain model
 
-To better understand the context of the software system, it is very useful to have a simple UML class diagram with all the key concepts (names, attributes) and relationships involved of the problem domain addressed by your module. 
-Also provide a short textual description of each concept (domain class). 
-
-Example:
- <p align="center" justify="center">
-  <img src="https://github.com/FEUP-LEIC-ES-2022-23/templates/blob/main/images/DomainModel.png"/>
-</p>
+![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/28a0797c-285f-40bb-8c01-c1758d28beb8)
 
 
 ## Architecture and Design
@@ -115,43 +264,15 @@ To document the architecture requires describing the decomposition of the system
 In this section you should start by briefly describing the overall components of the project and their interrelations. You should also describe how you solved typical problems you may have encountered, pointing to well-known architectural and design patterns, if applicable.
 
 ### Logical architecture
-The purpose of this subsection is to document the high-level logical structure of the code (Logical View), using a UML diagram with logical packages, without the worry of allocating to components, processes or machines.
-
-It can be beneficial to present the system in a horizontal decomposition, defining layers and implementation concepts, such as the user interface, business logic and concepts.
-
-Example of _UML package diagram_ showing a _logical view_ of the Eletronic Ticketing System (to be accompanied by a short description of each package):
-
-![LogicalView](https://user-images.githubusercontent.com/9655877/160585416-b1278ad7-18d7-463c-b8c6-afa4f7ac7639.png)
+![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/5137dd33-550e-48f5-8bd4-f9a4bb095ba0)
 
 ### Physical architecture
-The goal of this subsection is to document the high-level physical structure of the software system (machines, connections, software components installed, and their dependencies) using UML deployment diagrams (Deployment View) or component diagrams (Implementation View), separate or integrated, showing the physical structure of the system.
-
-It should describe also the technologies considered and justify the selections made. Examples of technologies relevant for ESOF are, for example, frameworks for mobile applications (such as Flutter).
-
-Example of _UML deployment diagram_ showing a _deployment view_ of the Eletronic Ticketing System (please notice that, instead of software components, one should represent their physical/executable manifestations for deployment, called artifacts in UML; the diagram should be accompanied by a short description of each node and artifact):
-
-![DeploymentView](https://user-images.githubusercontent.com/9655877/160592491-20e85af9-0758-4e1e-a704-0db1be3ee65d.png)
+![image](LogicModel.png)
 
 ### Vertical prototype
-To help on validating all the architectural, design and technological decisions made, we usually implement a vertical prototype, a thin vertical slice of the system integrating as much technologies we can.
 
-In this subsection please describe which feature, or part of it, you have implemented, and how, together with a snapshot of the user interface, if applicable.
-
-At this phase, instead of a complete user story, you can simply implement a small part of a feature that demonstrates thay you can use the technology, for example, show a screen with the app credits (name and authors).
+In vertical prototype we can to log in and open the map.
 
 
-## Project management
-Software project management is the art and science of planning and leading software projects, in which software projects are planned, implemented, monitored and controlled.
 
-In the context of ESOF, we recommend each team to adopt a set of project management practices and tools capable of registering tasks, assigning tasks to team members, adding estimations to tasks, monitor tasks progress, and therefore being able to track their projects.
-
-Common practices of managing iterative software development are: backlog management, release management, estimation, iteration planning, iteration development, acceptance tests, and retrospectives.
-
-You can find below information and references related with the project management in our team: 
-
-* Backlog management: Product backlog and Sprint backlog in a [Github Projects board](https://github.com/orgs/FEUP-LEIC-ES-2023-24/projects/64);
-* Release management: [v0](#), v1, v2, v3, ...;
-* Sprint planning and retrospectives: 
-  * plans: screenshots of Github Projects board at begin and end of each iteration;
-  * retrospectives: meeting notes in a document in the repository;
  
