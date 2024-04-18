@@ -117,4 +117,6 @@ To address these issues, we intend to schedule meetings on Tuesdays to review th
 
 Additionally, we aim to enhance our Git organization to prevent conflicts arising from simultaneous work on the same branch.
 
+### Next Sprint planning
+
 ![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/2bb4c782-0e17-4d1a-bd3c-d2e4b05f7d3a)
