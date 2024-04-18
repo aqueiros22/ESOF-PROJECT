@@ -87,7 +87,7 @@ Already on the board
 
 ### Physical architecture
 
-![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/8ed99e20-b438-48e9-b82c-713589a9dcb7)
+![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/cb315208-fb1d-4108-8dc2-02e6e5d07dd9)
 
 ### Vertical prototype
 
