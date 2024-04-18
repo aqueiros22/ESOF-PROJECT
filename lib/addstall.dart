@@ -33,6 +33,9 @@ class _AddStallPageState extends State<AddStallPage> {
     return fairs.any((fair) => fair.fairName == fairName);
   }
 
+  void addProduct(String productName) {
+    _products.add(Product(productName: productName));
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(

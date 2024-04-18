@@ -32,7 +32,10 @@ class _SignUpState extends State<SignUp> {
               padding: const EdgeInsets.all(8.0),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
+                children: [ Image(
+                  image: AssetImage('lib/assets/Logo.png'),
+                    height: 200,
+                ),
                   const ListTile(
                     title: Text(
                       "Register New Account",
