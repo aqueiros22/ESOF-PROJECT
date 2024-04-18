@@ -19,8 +19,8 @@ You can find here details about the _Feira Finder_, from a high-level vision to 
   * [Logical architecture](#Logical-Architecture)
   * [Physical architecture](#Physical-Architecture)
   * [Vertical prototype](#Vertical-Prototype)
-
-
+* [Project Management](#Project-Management)
+  * [Sprint 1](#Sprint-1)
 Contributions are expected to be made exclusively by the initial team, but we may open them to the community, after the course, in all areas and topics: requirements, technologies, development, experimentation, testing, etc.
 
 Please contact us!
@@ -96,6 +96,7 @@ In vertical prototype we can to log in and open the map.
 
 ## Project Management
 
+### Sprint 1
 
 The tasks we set out to accomplish have all been successfully completed, with only the implementation of the logic for fairs appearing on the map remaining outstanding.
 
