@@ -21,6 +21,7 @@ You can find here details about the _Feira Finder_, from a high-level vision to 
   * [Vertical prototype](#Vertical-Prototype)
 * [Project Management](#Project-Management)
   * [Sprint 1](#Sprint-1)
+    
 Contributions are expected to be made exclusively by the initial team, but we may open them to the community, after the course, in all areas and topics: requirements, technologies, development, experimentation, testing, etc.
 
 Please contact us!
