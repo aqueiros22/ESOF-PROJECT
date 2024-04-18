@@ -42,28 +42,36 @@ Our app revolutionizes local fair engagement, connecting organizers, attendees, 
 
 ### Features and Assumptions
 
-Register Users: Allow users to create accounts on the platform. <br/> 
-Create New Fairs: Enable organizers to create new fair events. <br/> 
-Creating a Booth: Exhibitors can set up their booths within the fairs. <br/> 
-See Own Booth Ratings and Reviews: Exhibitors can view feedback and ratings for their booths. <br/> 
-Search for Local Fairs: Users can search for fairs happening in their local area.<br/> 
-Rate and See Reviews on a Certain Fair: Users can rate and read reviews for specific fairs.<br/> 
-See Information About the Fair: Access details about each fair, including location, date, and participating vendors.<br/> 
-Receive Notifications About Upcoming Fairs: Users receive alerts about upcoming fairs matching their preferences.<br/> 
-Change to Dark Mode: Option to switch interface to a darker color scheme for improved visibility in low-light conditions.<br/> 
-Save Fairs in My Favorite List: Users can bookmark their favorite fairs for easy access.<br/> 
-Set Filter for Local Fairs to My Preference: Customizable filters to refine search results based on user preferences, such as location, date, or type of fair.<br/> 
-Create Promotions on My Booth: Exhibitors can run promotions or special offers for their booths within the platform.<br/> 
-See Transportation Options to a Fair: Provide information on available transportation methods to reach each fair, including brief descriptions of each option.<br/> 
+Register Users: Allow users to create accounts on the platform. 
+
+Create New Fairs: Enable organizers to create new fair events. 
+
+Creating a Booth: Exhibitors can set up their booths within the fairs.
+See Own Booth Ratings and Reviews: Exhibitors can view feedback and ratings for their booths.
+
+Search for Local Fairs: Users can search for fairs happening in their local area.
+
+Rate and See Reviews on a Certain Fair: Users can rate and read reviews for specific fairs.
+
+See Information About the Fair: Access details about each fair, including location, date, and participating vendors.
+
+Receive Notifications About Upcoming Fairs: Users receive alerts about upcoming fairs matching their preferences.
+
+Change to Dark Mode: Option to switch interface to a darker color scheme for improved visibility in low-light conditions.
+
+Save Fairs in My Favorite List: Users can bookmark their favorite fairs for easy access.
+
+Set Filter for Local Fairs to My Preference: Customizable filters to refine search results based on user preferences, such as location, date, or type of fair.
+
+Create Promotions on My Booth: Exhibitors can run promotions or special offers for their booths within the platform.
+
+See Transportation Options to a Fair: Provide information on available transportation methods to reach each fair, including brief descriptions of each option.
 
 
 ### Elevator Pitch
-Draft a small text to help you quickly introduce and describe your product in a short time (lift travel time ~90 seconds) and a few words (~800 characters), a technique usually known as elevator pitch.
 
-Take a look at the following links to learn some techniques:
-* [Crafting an Elevator Pitch](https://www.mindtools.com/pages/article/elevator-pitch.htm)
-* [The Best Elevator Pitch Examples, Templates, and Tactics - A Guide to Writing an Unforgettable Elevator Speech, by strategypeak.com](https://strategypeak.com/elevator-pitch-examples/)
-* [Top 7 Killer Elevator Pitch Examples, by toggl.com](https://blog.toggl.com/elevator-pitch-examples/)
+
+Introducing our groundbreaking app for local fair engagement! Our platform seamlessly connects organizers, attendees, and vendors, empowering users to discover, share, and attend enriching fair experiences. With features like creating and searching for fairs, booth setup for exhibitors, and personalized notifications, our app fosters inclusivity and community cohesion. Users can rate and review fairs, access event details, and even switch to dark mode for better visibility. Plus, exhibitors can run promotions on their booths, and users can easily save their favorite fairs. Join us in revolutionizing the way we engage with local fairs!
 
 
 ## Requirements
