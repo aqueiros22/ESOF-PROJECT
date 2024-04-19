@@ -25,7 +25,12 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Home'),
+        title: Row(
+          children: <Widget>[
+            Text('Home'),
+            Image.asset('lib/assets/FeiraIcon.png', height: 30), // Adiciona a imagem ao lado do título
+          ],
+        ),
       ),
       body: Center(
         child: Column(

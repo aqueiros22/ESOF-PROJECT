@@ -33,7 +33,7 @@ class _SignUpState extends State<SignUp> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [ Image(
-                  image: AssetImage('lib/assets/Logo.png'),
+                  image: AssetImage('lib/assets/LogoFeira.png'),
                     height: 200,
                 ),
                   const ListTile(
