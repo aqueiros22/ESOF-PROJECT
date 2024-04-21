@@ -49,8 +49,10 @@ class ProfilePage extends StatelessWidget {
           ],
         ),
       ),
-      body: Center(
-        child: ElevatedButton(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+        ElevatedButton(
           onPressed: () async {
             try {
               await db.deleteUser(username);
@@ -63,7 +65,12 @@ class ProfilePage extends StatelessWidget {
             }
           },
           child: Text('Delete Account'),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.greenAccent, // Define a cor de fundo do botão
+            )
         ),
+        SizedBox(height: 20), // Add some space between the buttons
+        ],
       ),
     );
   }

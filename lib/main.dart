@@ -133,6 +133,14 @@ class _HomePageState extends State<HomePage> {
                       backgroundColor: Colors.greenAccent, // Define a cor de fundo do botão
                     )
                 ),
+                SizedBox(height: 20),
+                Opacity(
+                  opacity: 0.5,
+                  child: Image(
+                    image: AssetImage('lib/assets/LogoFeira.png'),
+                    height: 400,
+                  ),
+                )
               ],
             ),
             floatingActionButton: FloatingActionButton(
