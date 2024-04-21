@@ -49,11 +49,15 @@ class DatabaseHelper {
     return result.map((e) => Users.fromMap(e)).toList();
   }
 
-  Future<int> deleteUser(int id) async {
-    final Database db = await initDB();
-    return db.delete('users', where: 'usrName = ?', whereArgs: [id]);
+  Future<int> deleteUser(String? username) async {
+    if (username == null) {
+      print('Não foi possível remover');
+      return 0;
+    } else {
+      final Database db = await initDB();
+      return db.delete('users', where: 'usrName = ?', whereArgs: [username]);
+    }
   }
-
   Future<int> updateUser(Users user) async {
     final Database db = await initDB();
     return db.update('users', user.toMap(),
