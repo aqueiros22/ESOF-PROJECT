@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/addstall.dart';
 import 'package:flutter_application_1/createfair.dart';
+import 'package:flutter_application_1/fairs.dart';
 import 'package:flutter_application_1/listfairs.dart';
 import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/profile.dart';
@@ -167,13 +168,36 @@ class MapScreen extends StatefulWidget {
 
 class _MapScreenState extends State<MapScreen> {
   GoogleMapController? _googleMapController;
-  Marker? _origin;
-  Marker? _destination;
+  Set<Marker> _fairMarkers = {};
+  FairsDatabaseHelper _databaseHelper = FairsDatabaseHelper();
 
   @override
-  void dispose() {
-    _googleMapController?.dispose();
-    super.dispose();
+  void initState() {
+    super.initState();
+    _loadFairsFromDatabase();
+  }
+
+  Future<void> _loadFairsFromDatabase() async {
+    List<Fairs> fairs = await _databaseHelper.getFairs();
+    setState(() {
+      _fairMarkers = _getFairMarkers(fairs);
+    });
+  }
+
+  Set<Marker> _getFairMarkers(List<Fairs> fairs) {
+    Set<Marker> markers = {};
+    for (Fairs fair in fairs) {
+      markers.add(
+        Marker(
+          markerId: MarkerId(fair.fairName),
+          position: LatLng(fair.lat, fair.lng),
+          infoWindow: InfoWindow(
+            title: fair.fairName,
+          ),
+        ),
+      );
+    }
+    return markers;
   }
 
   @override
@@ -182,34 +206,6 @@ class _MapScreenState extends State<MapScreen> {
       appBar: AppBar(
         centerTitle: false,
         title: const Text("Map"),
-        actions: [
-          if (_origin != null)
-            TextButton(
-              onPressed: () => _googleMapController?.animateCamera(
-                CameraUpdate.newCameraPosition(
-                  CameraPosition(
-                    target: _origin!.position,
-                    zoom: 14.5,
-                    tilt: 50.0,
-                  ),
-                ),
-              ),
-              child: const Text('Origin'),
-            ),
-          if (_destination != null)
-            TextButton(
-              onPressed: () => _googleMapController?.animateCamera(
-                CameraUpdate.newCameraPosition(
-                  CameraPosition(
-                    target: _destination!.position,
-                    zoom: 14.5,
-                    tilt: 50.0,
-                  ),
-                ),
-              ),
-              child: const Text('Destination'),
-            ),
-        ],
       ),
       body: FutureBuilder(
         future: _getCurrentLocation(),
@@ -221,37 +217,20 @@ class _MapScreenState extends State<MapScreen> {
           } else {
             final LatLng currentLocation = snapshot.data as LatLng;
             return GoogleMap(
-              myLocationButtonEnabled: false,
-              zoomControlsEnabled: false,
+              onMapCreated: (controller) {
+                _googleMapController = controller;
+              },
               initialCameraPosition: CameraPosition(
                 target: currentLocation,
                 zoom: 11.5,
               ),
-              onMapCreated: (controller) {
-                _googleMapController = controller;
+              markers: _fairMarkers,
+              onTap: (LatLng latLng) {
+                // Você pode adicionar manipuladores de eventos de toque aqui se desejar.
               },
-              markers: {
-                if (_origin != null) _origin!,
-                if (_destination != null) _destination!,
-              },
-              onLongPress: _addMarker,
             );
           }
         },
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          final LatLng currentLocation = await _getCurrentLocation();
-          _googleMapController?.animateCamera(
-            CameraUpdate.newCameraPosition(
-              CameraPosition(
-                target: currentLocation,
-                zoom: 11.5,
-              ),
-            ),
-          );
-        },
-        child: const Icon(Icons.center_focus_strong),
       ),
     );
   }
@@ -260,28 +239,5 @@ class _MapScreenState extends State<MapScreen> {
     final Geoloc geoloc = Geoloc();
     await geoloc.getPosicao();
     return LatLng(geoloc.latitude, geoloc.longitude);
-  }
-
-  void _addMarker(LatLng argument) {
-    if (_origin == null || (_origin != null && _destination != null)) {
-      setState(() {
-        _origin = Marker(
-          markerId: const MarkerId('origin'),
-          infoWindow: const InfoWindow(title: 'Origin'),
-          icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen),
-          position: argument,
-        );
-        _destination = null;
-      });
-    } else {
-      setState(() {
-        _destination = Marker(
-          markerId: const MarkerId('destination'),
-          infoWindow: const InfoWindow(title: 'Destination'),
-          icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
-          position: argument,
-        );
-      });
-    }
   }
 }
