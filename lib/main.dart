@@ -4,9 +4,8 @@ import 'package:flutter_application_1/createfair.dart';
 import 'package:flutter_application_1/listfairs.dart';
 import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/profile.dart';
-import 'package:flutter_map/flutter_map.dart';
-import 'package:geolocator/geolocator.dart';
-import 'package:latlong2/latlong.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:flutter_application_1/geoloc.dart';
 
 void main() {
   runApp(MyApp());
@@ -16,6 +15,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return  MaterialApp(
+      debugShowCheckedModeBanner: false,
       home: SignUpHomePage(),
     );
   }
@@ -86,7 +86,8 @@ class _HomePageState extends State<HomePage> {
                     onPressed: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => SecondPage()),
+                        MaterialPageRoute(builder: (context) => MapScreen(),
+                        ),
                       );
                     },
                     child: Text('Abrir Mapa'),
@@ -157,101 +158,130 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-class SecondPage extends StatelessWidget {
+
+
+class MapScreen extends StatefulWidget {
+  @override
+  _MapScreenState createState() => _MapScreenState();
+}
+
+class _MapScreenState extends State<MapScreen> {
+  GoogleMapController? _googleMapController;
+  Marker? _origin;
+  Marker? _destination;
+
+  @override
+  void dispose() {
+    _googleMapController?.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Mapa'),
+        centerTitle: false,
+        title: const Text("Map"),
+        actions: [
+          if (_origin != null)
+            TextButton(
+              onPressed: () => _googleMapController?.animateCamera(
+                CameraUpdate.newCameraPosition(
+                  CameraPosition(
+                    target: _origin!.position,
+                    zoom: 14.5,
+                    tilt: 50.0,
+                  ),
+                ),
+              ),
+              child: const Text('Origin'),
+            ),
+          if (_destination != null)
+            TextButton(
+              onPressed: () => _googleMapController?.animateCamera(
+                CameraUpdate.newCameraPosition(
+                  CameraPosition(
+                    target: _destination!.position,
+                    zoom: 14.5,
+                    tilt: 50.0,
+                  ),
+                ),
+              ),
+              child: const Text('Destination'),
+            ),
+        ],
       ),
-      body: FutureBuilder<Position>(
+      body: FutureBuilder(
         future: _getCurrentLocation(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Center(child: CircularProgressIndicator());
           } else if (snapshot.hasError) {
-            return Center(child: Text('Erro: ${snapshot.error}'));
+            return Center(child: Text('Error: ${snapshot.error}'));
           } else {
-            return content(snapshot.data!.latitude, snapshot.data!.longitude);
+            final LatLng currentLocation = snapshot.data as LatLng;
+            return GoogleMap(
+              myLocationButtonEnabled: false,
+              zoomControlsEnabled: false,
+              initialCameraPosition: CameraPosition(
+                target: currentLocation,
+                zoom: 11.5,
+              ),
+              onMapCreated: (controller) {
+                _googleMapController = controller;
+              },
+              markers: {
+                if (_origin != null) _origin!,
+                if (_destination != null) _destination!,
+              },
+              onLongPress: _addMarker,
+            );
           }
         },
       ),
-    );
-  }
-
-  Widget content(double latitude, double longitude) {
-    return FlutterMap(
-      options: MapOptions(
-        initialCenter: LatLng(latitude, longitude),
-        initialZoom: 8,
-        interactionOptions:
-        const InteractionOptions(flags: ~InteractiveFlag.doubleTapZoom),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () async {
+          final LatLng currentLocation = await _getCurrentLocation();
+          _googleMapController?.animateCamera(
+            CameraUpdate.newCameraPosition(
+              CameraPosition(
+                target: currentLocation,
+                zoom: 11.5,
+              ),
+            ),
+          );
+        },
+        child: const Icon(Icons.center_focus_strong),
       ),
-      children: [openStreetMapTileLayer],
     );
   }
-  TileLayer get openStreetMapTileLayer => TileLayer(
-    urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    userAgentPackageName: 'dev.fleaflet.flutter_map.example',
-  );
-}
 
-Future<Position> _getCurrentLocation() async {
-  bool serviceEnabled;
-  LocationPermission permission;
-
-  serviceEnabled = await Geolocator.isLocationServiceEnabled();
-  if (!serviceEnabled) {
-    throw 'Serviço de localização desativado';
+  Future<LatLng> _getCurrentLocation() async {
+    final Geoloc geoloc = Geoloc();
+    await geoloc.getPosicao();
+    return LatLng(geoloc.latitude, geoloc.longitude);
   }
 
-  permission = await Geolocator.checkPermission();
-  if (permission == LocationPermission.denied) {
-    permission = await Geolocator.requestPermission();
-    if (permission == LocationPermission.denied) {
-      throw 'Permissão de localização negada';
+  void _addMarker(LatLng argument) {
+    if (_origin == null || (_origin != null && _destination != null)) {
+      setState(() {
+        _origin = Marker(
+          markerId: const MarkerId('origin'),
+          infoWindow: const InfoWindow(title: 'Origin'),
+          icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen),
+          position: argument,
+        );
+        _destination = null;
+      });
+    } else {
+      setState(() {
+        _destination = Marker(
+          markerId: const MarkerId('destination'),
+          infoWindow: const InfoWindow(title: 'Destination'),
+          icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+          position: argument,
+        );
+      });
     }
   }
-
-  if (permission == LocationPermission.deniedForever) {
-    throw 'Permissão de localização negada permanentemente';
-  }
-
-  return await Geolocator.getCurrentPosition();
-}
-
-
-class ThirdPage extends StatelessWidget {
-  final double latitude;
-  final double longitude;
-
-  const ThirdPage(
-      {Key? key, required this.latitude, required this.longitude}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Mapa'),
-      ),
-      body: content(latitude, longitude),
-    );
-  }
-
-  Widget content(double latitude, double longitude) {
-    return FlutterMap(
-      options: MapOptions(
-        initialCenter: LatLng(latitude, longitude),
-        initialZoom: 8,
-        interactionOptions:
-        const InteractionOptions(flags: ~InteractiveFlag.doubleTapZoom),
-      ),
-      children: [openStreetMapTileLayer],
-    );
-  }
-
-  TileLayer get openStreetMapTileLayer => TileLayer(
-    urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    userAgentPackageName: 'dev.fleaflet.flutter_map.example',
-  );
 }

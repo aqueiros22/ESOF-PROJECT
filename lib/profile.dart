@@ -75,7 +75,6 @@ class ProfilePage extends StatelessWidget {
                               Text('Nome: ${user.name}'),
                               Text('Nome de usuário: ${user.usrName}'),
                               Text('Email: ${user.usrEmail}'),
-                              Text('Senha: ${user.usrPassword}'),
                             ],
                           ),
                           actions: <Widget>[
