@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/login/sqlite.dart';
+import 'package:flutter_application_1/login/users.dart';
 
 class ProfilePage extends StatelessWidget {
   final String? username;
@@ -52,6 +53,51 @@ class ProfilePage extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          FutureBuilder<Users>(
+            future: db.fetchUser(username),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return CircularProgressIndicator();
+              } else if (snapshot.hasError) {
+                return Text('Erro: ${snapshot.error}');
+              } else {
+                Users user = snapshot.data!;
+                return ElevatedButton(
+                  onPressed: () {
+                    showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return AlertDialog(
+                          title: Text('Informações da conta'),
+                          content: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text('Nome: ${user.name}'),
+                              Text('Nome de usuário: ${user.usrName}'),
+                              Text('Email: ${user.usrEmail}'),
+                              Text('Senha: ${user.usrPassword}'),
+                            ],
+                          ),
+                          actions: <Widget>[
+                            TextButton(
+                              child: Text('Fechar'),
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                  child: Text('Informações da conta'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.greenAccent,
+                  ),
+                );
+              }
+            },
+          ),
         ElevatedButton(
           onPressed: () async {
             try {
@@ -70,8 +116,16 @@ class ProfilePage extends StatelessWidget {
             )
         ),
         SizedBox(height: 20), // Add some space between the buttons
+          Opacity(
+            opacity: 0.5,
+            child: Image(
+              image: AssetImage('lib/assets/LogoFeira.png'),
+              height: 400,
+            ),
+          )
         ],
       ),
     );
   }
 }
+

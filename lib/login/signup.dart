@@ -10,6 +10,62 @@ class SignUp extends StatefulWidget {
   State<SignUp> createState() => _SignUpState();
 }
 
+class SignUpHomePage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.green,
+        title: Row(
+          children: <Widget>[
+            Text('Feira', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            SizedBox(width: 8),
+          ],
+        ),
+      ),
+    
+      body: Center(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            ElevatedButton(
+              child: Text('Login'),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => LoginScreen()),
+                );
+              },
+                style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.greenAccent, // Define a cor de fundo do botão
+                )
+            ),
+            ElevatedButton(
+              child: Text('Register'),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => SignUp()),
+                );
+              },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.greenAccent, // Define a cor de fundo do botão
+                )
+            ),
+            SizedBox(height: 20),
+            Opacity(
+              opacity: 0.5,
+              child: Image(
+                image: AssetImage('lib/assets/LogoFeira.png'),
+                height: 400,
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
 class _SignUpState extends State<SignUp> {
   final usernameController = TextEditingController();
   final passwordController = TextEditingController();

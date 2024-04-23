@@ -63,4 +63,19 @@ class DatabaseHelper {
     return db.update('users', user.toMap(),
         where: 'usrId = ?', whereArgs: [user.usrName]);
   }
+
+  Future<Users> fetchUser(String? username) async {
+    final db = await initDB();
+    final List<Map<String, dynamic>> maps = await db.query(
+      'users',
+      where: 'usrName = ?',
+      whereArgs: [username],
+    );
+
+    if (maps.length > 0) {
+      return Users.fromMap(maps.first);
+    } else {
+      throw Exception('Usuário $username não encontrado');
+    }
+  }
 }
