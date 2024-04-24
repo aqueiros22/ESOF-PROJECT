@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/login/sqlite.dart';
 import 'package:flutter_application_1/login/users.dart';
@@ -86,14 +87,17 @@ class ProfilePage extends StatelessWidget {
                   },
                   icon: Icon(Icons.home, color: Colors.white),
                 ),
-                IconButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => ProfilePage(username: username, user: user)),
-                    );
-                  },
-                  icon: Icon(Icons.person, color: Colors.white),
+                Opacity(
+                  opacity: 0.5,
+                  child: IconButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => ProfilePage(username: username, user: user)),
+                      );
+                    },
+                    icon: Icon(Icons.person, color: Colors.white),
+                  ),
                 ),
               ],
             ),

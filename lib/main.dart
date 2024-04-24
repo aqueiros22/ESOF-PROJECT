@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_application_1/addstall.dart';
 import 'package:flutter_application_1/createfair.dart';
 import 'package:flutter_application_1/fairs.dart';
@@ -15,7 +16,7 @@ void main() {
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return  MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: SignUpHomePage(),
     );
@@ -39,69 +40,78 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     usernameNotifier = ValueNotifier<String?>(widget.username);
   }
-@override
-Widget build(BuildContext context) {
-  return Scaffold(
-    body: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        SizedBox(height: 20), // Add some space at the top
-        Center(
-          child: Padding(
-            padding: const EdgeInsets.only(top: 50.0), // Adjust top padding as needed
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: <Widget>[
+          const SizedBox(height: 100), // Add SizedBox to create space
+          Padding(
+            padding: const EdgeInsets.all(8.0),
             child: Text(
-              'Hi ${widget.username ?? "Guest"}',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              'Hi, ${widget.username ?? "Guest"}',
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
-        ),
-        Expanded(
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+          Expanded(
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _buildOpenMapButton(context),
+                  const SizedBox(height: 20),
+                  _buildCreateFairButton(context),
+                  const SizedBox(height: 20),
+                  _buildViewFairsButton(context),
+                  const SizedBox(height: 20),
+                  _buildAddBoothButton(context),
+                ],
+              ),
+            ),
+          ),
+          Container(
+            color: Colors.black,
+            height: 50,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                _buildOpenMapButton(context),
-                const SizedBox(height: 20),
-                _buildCreateFairButton(context),
-                const SizedBox(height: 20),
-                _buildViewFairsButton(context),
-                const SizedBox(height: 20),
-                _buildAddBoothButton(context),
+                Opacity(
+                  opacity: 0.5,
+                  child: IconButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) =>
+                                HomePage(username: widget.username)),
+                      );
+                    },
+                    icon: Icon(Icons.home, color: Colors.white),
+                  ),
+                ),
+                IconButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) =>
+                              ProfilePage(username: widget.username)),
+                    );
+                  },
+                  icon: Icon(Icons.person, color: Colors.white),
+                ),
               ],
             ),
           ),
-        ),
-        Container(
-          color: Colors.black,
-          height: 50,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              IconButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => HomePage(username: widget.username)),
-                  );
-                },
-                icon: Icon(Icons.home, color: Colors.white),
-              ),
-              IconButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => ProfilePage(username: widget.username)),
-                  );
-                },
-                icon: Icon(Icons.person, color: Colors.white),
-              ),
-            ],
-          ),
-        ),
-      ],
-    ),
-  );
-}
+        ],
+      ),
+    );
+  }
 
   Widget _buildOpenMapButton(BuildContext context) {
     return Container(
@@ -113,10 +123,10 @@ Widget build(BuildContext context) {
       ),
       child: TextButton(
         onPressed: () {
-            Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => MapScreen()),
-                      );
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => MapScreen()),
+          );
         },
         child: const Text(
           "Open Map",
@@ -125,6 +135,7 @@ Widget build(BuildContext context) {
       ),
     );
   }
+
   Widget _buildCreateFairButton(BuildContext context) {
     return Container(
       height: 55,
@@ -135,10 +146,10 @@ Widget build(BuildContext context) {
       ),
       child: TextButton(
         onPressed: () {
-           Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => CreateFairPage()),
-                      );
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => CreateFairPage()),
+          );
         },
         child: const Text(
           "Create Fair",
@@ -147,6 +158,7 @@ Widget build(BuildContext context) {
       ),
     );
   }
+
   Widget _buildViewFairsButton(BuildContext context) {
     return Container(
       height: 55,
@@ -157,10 +169,10 @@ Widget build(BuildContext context) {
       ),
       child: TextButton(
         onPressed: () {
-            Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => FairsListPage()),
-                      );
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => FairsListPage()),
+          );
         },
         child: const Text(
           "View Fairs",
@@ -169,6 +181,7 @@ Widget build(BuildContext context) {
       ),
     );
   }
+
   Widget _buildAddBoothButton(BuildContext context) {
     return Container(
       height: 55,
@@ -179,10 +192,10 @@ Widget build(BuildContext context) {
       ),
       child: TextButton(
         onPressed: () {
-            Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => AddStallPage()),
-                      );
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => AddStallPage()),
+          );
         },
         child: const Text(
           "Add Booth",
@@ -192,7 +205,6 @@ Widget build(BuildContext context) {
     );
   }
 }
-
 
 class MapScreen extends StatefulWidget {
   @override
@@ -259,6 +271,7 @@ class _MapScreenState extends State<MapScreen> {
               ),
               markers: _fairMarkers,
               onTap: (LatLng latLng) {
+                // Você pode adicionar manipuladores de eventos de toque aqui se desejar.
               },
             );
           }
