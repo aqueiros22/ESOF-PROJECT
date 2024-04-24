@@ -2,129 +2,201 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/login/sqlite.dart';
 import 'package:flutter_application_1/login/users.dart';
+import 'package:flutter_application_1/main.dart';
 
 class ProfilePage extends StatelessWidget {
   final String? username;
+  final Users? user; // Making user optional
 
-  ProfilePage({Key? key, required this.username}) : super(key: key);
+  ProfilePage({Key? key, required this.username, this.user}) : super(key: key);
 
   final DatabaseHelper db = DatabaseHelper();
 
   @override
   Widget build(BuildContext context) {
-    // Cria um ValueNotifier para armazenar o username
     ValueNotifier<String?> usernameNotifier = ValueNotifier<String?>(username);
 
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.green,
-        title: Row(
-          children: <Widget>[
-            CircleAvatar(
-              radius: 15,
-              backgroundColor: Colors.white,
-              child: Container(
-                padding: EdgeInsets.all(2),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.black, width: 3),
-                ),
-                child: ClipOval(
-                  child: Image.asset('lib/assets/FeiraIcon.png', height: 24),
-                ),
-              ),
-            ),
-            SizedBox(width: 8),
-            Container(
-              padding: EdgeInsets.all(8),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          SizedBox(height: 20), // Add some space at the top
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 50.0), // Adjust top padding as needed
               child: ValueListenableBuilder<String?>(
                 valueListenable: usernameNotifier,
                 builder: (context, username, child) {
                   return Text(
                     "Profile $username",
-                    style: TextStyle(color: Colors.white),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   );
                 },
               ),
             ),
-          ],
-        ),
-      ),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          FutureBuilder<Users>(
-            future: db.fetchUser(username),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return CircularProgressIndicator();
-              } else if (snapshot.hasError) {
-                return Text('Erro: ${snapshot.error}');
-              } else {
-                Users user = snapshot.data!;
-                return ElevatedButton(
-                  onPressed: () {
-                    showDialog(
-                      context: context,
-                      builder: (BuildContext context) {
-                        return AlertDialog(
-                          title: Text('Informações da conta'),
-                          content: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              Text('Nome: ${user.name}'),
-                              Text('Nome de usuário: ${user.usrName}'),
-                              Text('Email: ${user.usrEmail}'),
-                            ],
-                          ),
-                          actions: <Widget>[
-                            TextButton(
-                              child: Text('Fechar'),
-                              onPressed: () {
-                                Navigator.of(context).pop();
-                              },
-                            ),
+          ),
+          Expanded(
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  FutureBuilder<Users>(
+                    future: db.fetchUser(username),
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return CircularProgressIndicator();
+                      } else if (snapshot.hasError) {
+                        return Text('Erro: ${snapshot.error}');
+                      } else {
+                        Users? user = snapshot.data; // Make user nullable
+                        return Column(
+                          children: [
+                            _buildInfoButton(context, user), // Pass the user object to _buildInfoButton
+                            const SizedBox(height: 20),
+                            _buildDeleteButton(context, user)
                           ],
                         );
-                      },
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 20), // Add some space between the buttons
+                  Opacity(
+                    opacity: 1,
+                    child: Image(
+                      image: AssetImage('lib/assets/LogoFeira.png'),
+                      height: 400,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Container(
+            color: Colors.black,
+            height: 50,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                IconButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => HomePage(username: username)),
                     );
                   },
-                  child: Text('Informações da conta'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.greenAccent,
-                  ),
-                );
-              }
-            },
-          ),
-        ElevatedButton(
-          onPressed: () async {
-            try {
-              await db.deleteUser(username);
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(builder: (context) => SignUp()),
-              );
-            } catch (e) {
-              print('Erro ao excluir conta: $e');
-            }
-          },
-          child: Text('Delete Account'),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.greenAccent, // Define a cor de fundo do botão
-            )
-        ),
-        SizedBox(height: 20), // Add some space between the buttons
-          Opacity(
-            opacity: 0.5,
-            child: Image(
-              image: AssetImage('lib/assets/LogoFeira.png'),
-              height: 400,
+                  icon: Icon(Icons.home, color: Colors.white),
+                ),
+                IconButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => ProfilePage(username: username, user: user)),
+                    );
+                  },
+                  icon: Icon(Icons.person, color: Colors.white),
+                ),
+              ],
             ),
-          )
+          ),
         ],
       ),
     );
   }
+
+  Widget _buildInfoButton(BuildContext context, Users? user) { // Make user nullable
+    return Container(
+      height: 55,
+      width: MediaQuery.of(context).size.width * .9,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.black, // Updated color
+      ),
+      child: TextButton(
+        onPressed: () {
+          showDialog(
+            context: context,
+            builder: (BuildContext context) {
+              return AlertDialog(
+                title: Text('Informações da conta'),
+                content: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text('Nome: ${user?.name ?? "Unknown"}'), // Handle null user
+                    Text('Nome de usuário: ${user?.usrName ?? "Unknown"}'),
+                    Text('Email: ${user?.usrEmail ?? "Unknown"}'),
+                  ],
+                ),
+                actions: <Widget>[
+                  TextButton(
+                    child: Text('Fechar'),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ],
+              );
+            },
+          );
+        },
+        child: const Text(
+          "Informações da conta",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDeleteButton(BuildContext context, Users? user) {
+  return Container(
+    height: 55,
+    width: MediaQuery.of(context).size.width * .9,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      color: Colors.red, // Updated color for delete button
+    ),
+    child: TextButton(
+      onPressed: () {
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return AlertDialog(
+              title: Text('Delete Account'),
+              content: Text('Are you sure you want to delete your account?'),
+              actions: <Widget>[
+                TextButton(
+                  child: Text('Cancel'),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+                TextButton(
+                  child: Text('Delete'),
+                  onPressed: () async {
+                    try {
+                      await db.deleteUser(username);
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => SignUp()),
+                      );
+                    } catch (e) {
+                      print('Erro ao excluir conta: $e');
+                    }
+                  },
+                ),
+              ],
+            );
+          },
+        );
+      },
+      child: const Text(
+        "Delete Account",
+        style: TextStyle(color: Colors.white),
+      ),
+    ),
+  );
 }
+  
+}
+
+
 

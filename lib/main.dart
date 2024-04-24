@@ -23,9 +23,8 @@ class MyApp extends StatelessWidget {
 }
 
 class HomePage extends StatefulWidget {
-  final String? username; // Define username como um parâmetro opcional
+  final String? username;
 
-  // Construtor da HomePage que aceita username como um parâmetro opcional
   const HomePage({Key? key, this.username}) : super(key: key);
 
   @override
@@ -33,132 +32,166 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  late ValueNotifier<String?> usernameNotifier; // Define usernameNotifier como um ValueNotifier opcional
+  late ValueNotifier<String?> usernameNotifier;
 
   @override
   void initState() {
     super.initState();
-    // Inicializa o usernameNotifier com o valor inicial do username, se fornecido
     usernameNotifier = ValueNotifier<String?>(widget.username);
   }
-
-  @override
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.green,
-        title: Row(
-          children: <Widget>[
-            CircleAvatar(
-              radius: 15,
-              backgroundColor: Colors.white,
-              child: Container(
-                padding: EdgeInsets.all(2),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.black, width: 3),
-                ),
-                child: ClipOval(
-                  child: Image.asset('lib/assets/FeiraIcon.png', height: 24),
-                ),
-              ),
+@override
+Widget build(BuildContext context) {
+  return Scaffold(
+    body: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        SizedBox(height: 20), // Add some space at the top
+        Center(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 50.0), // Adjust top padding as needed
+            child: Text(
+              'Hi ${widget.username ?? "Guest"}',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
-            SizedBox(width: 8),
-            Container(
-              padding: EdgeInsets.all(8),
-              child: ValueListenableBuilder<String?>(
-                valueListenable: usernameNotifier,
-                builder: (context, username, child) {
-                  return Text(
-                    username != null ? 'Bem-vindo, $username' : 'Bem-vindo',
-                    style: TextStyle(color: Colors.white),
+          ),
+        ),
+        Expanded(
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _buildOpenMapButton(context),
+                const SizedBox(height: 20),
+                _buildCreateFairButton(context),
+                const SizedBox(height: 20),
+                _buildViewFairsButton(context),
+                const SizedBox(height: 20),
+                _buildAddBoothButton(context),
+              ],
+            ),
+          ),
+        ),
+        Container(
+          color: Colors.black,
+          height: 50,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => HomePage(username: widget.username)),
                   );
                 },
+                icon: Icon(Icons.home, color: Colors.white),
               ),
-            ),
-          ],
+              IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => ProfilePage(username: widget.username)),
+                  );
+                },
+                icon: Icon(Icons.person, color: Colors.white),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+  Widget _buildOpenMapButton(BuildContext context) {
+    return Container(
+      height: 55,
+      width: MediaQuery.of(context).size.width * .9,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.black, // Updated color
+      ),
+      child: TextButton(
+        onPressed: () {
+            Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => MapScreen()),
+                      );
+        },
+        child: const Text(
+          "Open Map",
+          style: TextStyle(color: Colors.white),
         ),
       ),
-            body: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => MapScreen(),
-                        ),
-                      );
-                    },
-                    child: Text('Abrir Mapa'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.greenAccent, // Define a cor de fundo do botão
-                    )
-                ),
-                SizedBox(height: 20), // Add some space between the buttons
-                ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
+    );
+  }
+  Widget _buildCreateFairButton(BuildContext context) {
+    return Container(
+      height: 55,
+      width: MediaQuery.of(context).size.width * .9,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.black, // Updated color
+      ),
+      child: TextButton(
+        onPressed: () {
+           Navigator.push(
                         context,
                         MaterialPageRoute(builder: (context) => CreateFairPage()),
                       );
-                    },
-                    child: Text('Criar Feira'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.greenAccent, // Define a cor de fundo do botão
-                    )
-                ),
-                SizedBox(height: 20), // Add some space between the buttons
-                ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
+        },
+        child: const Text(
+          "Create Fair",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+    );
+  }
+  Widget _buildViewFairsButton(BuildContext context) {
+    return Container(
+      height: 55,
+      width: MediaQuery.of(context).size.width * .9,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.black, // Updated color
+      ),
+      child: TextButton(
+        onPressed: () {
+            Navigator.push(
                         context,
                         MaterialPageRoute(builder: (context) => FairsListPage()),
                       );
-                    },
-                    child: Text('Ver Feiras'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.greenAccent, // Define a cor de fundo do botão
-                    )
-                ),
-                SizedBox(height: 20), // Add some space between the buttons
-                ElevatedButton(
-                    onPressed: () {
-                      Navigator.push(
+        },
+        child: const Text(
+          "View Fairs",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+    );
+  }
+  Widget _buildAddBoothButton(BuildContext context) {
+    return Container(
+      height: 55,
+      width: MediaQuery.of(context).size.width * .9,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.black, // Updated color
+      ),
+      child: TextButton(
+        onPressed: () {
+            Navigator.push(
                         context,
                         MaterialPageRoute(builder: (context) => AddStallPage()),
                       );
-                    },
-                    child: Text('Adicionar Barracas'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.greenAccent, // Define a cor de fundo do botão
-                    )
-                ),
-                SizedBox(height: 20),
-                Opacity(
-                  opacity: 0.5,
-                  child: Image(
-                    image: AssetImage('lib/assets/LogoFeira.png'),
-                    height: 400,
-                  ),
-                )
-              ],
-            ),
-            floatingActionButton: FloatingActionButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => ProfilePage(username: widget.username)),
-                );
-              },
-              child: Icon(Icons.person, color: Colors.white),
-              backgroundColor: Colors.greenAccent, // Define a cor de fundo do botão
-            ),
-          );
+        },
+        child: const Text(
+          "Add Booth",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+    );
   }
 }
-
 
 
 class MapScreen extends StatefulWidget {
