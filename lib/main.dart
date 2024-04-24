@@ -259,7 +259,6 @@ class _MapScreenState extends State<MapScreen> {
               ),
               markers: _fairMarkers,
               onTap: (LatLng latLng) {
-                // Você pode adicionar manipuladores de eventos de toque aqui se desejar.
               },
             );
           }
