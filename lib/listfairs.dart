@@ -35,7 +35,19 @@ class _FairsListPageState extends State<FairsListPage> {
                   children: fair.stalls.map((stall) {
                     return ListTile(
                       title: Text(stall.stallName),
-                      subtitle: Text('${stall.category} - ${stall.products}'),
+                      subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(stall.category),
+                          ListView.builder(
+                            shrinkWrap: true,
+                            itemCount: stall.products.length,
+                            itemBuilder: (context, index) {
+                              return Text('- ${stall.products[index].productName}');
+                            },
+                          ),
+                        ],
+                      ),
                     );
                   }).toList(),
                 );

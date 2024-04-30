@@ -2,12 +2,13 @@ import 'dart:convert';
 
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
+import 'package:flutter_application_1/addstall.dart';
 
 class Stall {
   final String stallName;
   final String fairName;
   final String category;
-  final List<String> products;
+  final List<Product> products;
 
   Stall({
     required this.stallName,
@@ -16,19 +17,26 @@ class Stall {
     this.products = const [],
   });
 
-  factory Stall.fromMap(Map<String, dynamic> json) => Stall(
-    stallName: json["stallName"],
-    fairName: json["fairName"],
-    category: json["category"],
-    products: jsonDecode(json["products"]).cast<String>(),
-  );
+  factory Stall.fromMap(Map<String, dynamic> json) {
+    List<dynamic> productsJson = jsonDecode(json["products"]);
+    List<Product> products = productsJson.map((productJson) => Product.fromMap(productJson)).toList();
+
+    return Stall(
+      stallName: json["stallName"],
+      fairName: json["fairName"],
+      category: json["category"],
+      products: products,
+    );
+  }
+
   Map<String, dynamic> toMap() => {
-        "stallName": stallName,
-        "fairName": fairName,
-        "category": category,
-        "products": jsonEncode(products),
-      };
+    "stallName": stallName,
+    "fairName": fairName,
+    "category": category,
+    "products": jsonEncode(products.map((product) => product.toMap()).toList()),
+  };
 }
+
 
 class Fairs {
   final String fairName;

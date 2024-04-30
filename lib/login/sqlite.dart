@@ -19,10 +19,10 @@ class DatabaseHelper {
 
   Future<bool> login(Users user) async {
     final Database db = await initDB();
-
+    
     var result = await db.rawQuery(
         "SELECT * FROM users WHERE usrName = ? AND usrPassword = ?",
-        [user.usrName, user.usrPassword]);
+        [user.usrName, user.usrPassword]);      
 
     return result.isNotEmpty;
   }
