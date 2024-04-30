@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_application_1/addstall.dart';
 import 'package:flutter_application_1/createfair.dart';
 import 'package:flutter_application_1/fairs.dart';
+import 'package:flutter_application_1/fairs_inrange.dart';
 import 'package:flutter_application_1/listfairs.dart';
 import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/profile.dart';
@@ -70,6 +71,8 @@ class _HomePageState extends State<HomePage> {
                   _buildViewFairsButton(context),
                   const SizedBox(height: 20),
                   _buildAddBoothButton(context),
+                  const SizedBox(height: 20),
+                  _buildViewInRangeFairsButton(context),
                 ],
               ),
             ),
@@ -179,6 +182,67 @@ class _HomePageState extends State<HomePage> {
           style: TextStyle(color: Colors.white),
         ),
       ),
+    );
+  }
+
+  Widget _buildViewInRangeFairsButton(BuildContext context) {
+    return Container(
+      height: 55,
+      width: MediaQuery.of(context).size.width * .9,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.black, // Updated color
+      ),
+      child: TextButton(
+        onPressed: () async {
+          final range = await _showRangeInputDialog(context);
+          if (range != null) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => FairsInRangeListPage(range: range)),
+            );
+          }
+        },
+        child: const Text(
+          "View Local Fairs",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+    );
+  }
+
+  Future<double?> _showRangeInputDialog(BuildContext context) async {
+    final rangeController = TextEditingController();
+    return showDialog<double>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text('Enter Range'),
+          content: TextField(
+            controller: rangeController,
+            decoration: InputDecoration(
+              labelText: 'Enter range in km',
+            ),
+            keyboardType: TextInputType.number,
+          ),
+          actions: [
+            TextButton(
+                child: Text('OK'),
+                onPressed: () {
+                  if (rangeController.text.isEmpty) {
+                    // Show a message if the range was not entered
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Please enter a range')),
+                    );
+                  } else {
+                    double range = double.parse(rangeController.text);
+                    Navigator.of(context).pop(range);
+                  }
+                }),
+          ],
+        );
+      },
     );
   }
 

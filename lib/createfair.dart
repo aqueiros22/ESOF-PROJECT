@@ -35,6 +35,7 @@ class _CreateFairPageState extends State<CreateFairPage> {
               duration: _durationController.text,
               startHour: _startHourController.text,
               date: _dateController.text,
+              address: _addressController.text,
             ),
           );
           Navigator.push(
