@@ -152,24 +152,3 @@ Additionally, we aim to enhance our Git organization to prevent conflicts arisin
 ### Next Sprint planning
 
 ![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/2bb4c782-0e17-4d1a-bd3c-d2e4b05f7d3a)
-
-
-## Project Management
-
-### Sprint 1
-
-The tasks we set out to accomplish have all been successfully completed, with only the implementation of the logic for fairs appearing on the map remaining outstanding.
-
-Communication within the group was suboptimal, which hindered the project's development.
-
-The initial testing phase proved challenging, as we struggled to recall the procedures, thus impeding our progress.
-
-The implementation of the database in the project also presented challenges, as we encountered errors during its implementation and were unable to discern the root cause, thereby causing delays.
-
-To address these issues, we intend to schedule meetings on Tuesdays to review the project's status and improve our communication.
-
-Additionally, we aim to enhance our Git organization to prevent conflicts arising from simultaneous work on the same branch.
-
-### Next Sprint planning
-
-![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/2bb4c782-0e17-4d1a-bd3c-d2e4b05f7d3a)
