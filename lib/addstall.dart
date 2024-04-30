@@ -33,6 +33,12 @@ class _AddStallPageState extends State<AddStallPage> {
     return fairs.any((fair) => fair.fairName == fairName);
   }
 
+  void addProduct(String productName) {
+    setState(() {
+      _products.add(Product(productName: productName));
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -61,10 +67,8 @@ class _AddStallPageState extends State<AddStallPage> {
             ),
             ElevatedButton(
               onPressed: () {
-                setState(() {
-                  _products.add(Product(productName: _productController.text));
-                  _productController.clear();
-                });
+                addProduct(_productController.text);
+                _productController.clear();
               },
               child: Text('Add Product'),
             ),
@@ -85,15 +89,26 @@ class _AddStallPageState extends State<AddStallPage> {
                     final FairsDatabaseHelper db = FairsDatabaseHelper();
                     List<Fairs> fairs = await db.getFairs();
                     Fairs fair = fairs.firstWhere(
-                        (fair) => fair.fairName == _fairNameController.text);
+                            (fair) => fair.fairName == _fairNameController.text);
+
+                    // Check if stall with the same name already exists
+                    if (fair.stalls.any((stall) => stall.stallName == _stallNameController.text)) {
+                      throw 'Stall with the same name already exists';
+                    }
 
                     // Create a new stall and add it to the fair
                     Stall newStall = Stall(
                       stallName: _stallNameController.text,
                       fairName: fair.fairName,
                       category: _categoryController.text,
+                      products: _products,
                     );
                     fair.addStall(newStall);
+                    _fairNameController.clear();
+                    _stallNameController.clear();
+                    _categoryController.clear();
+                    _productController.clear();
+
 
                     // Update the fair in the database
                     await db.updateFair(fair);
@@ -130,3 +145,5 @@ class _AddStallPageState extends State<AddStallPage> {
     );
   }
 }
+
+

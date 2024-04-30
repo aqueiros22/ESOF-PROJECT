@@ -19,10 +19,10 @@ class DatabaseHelper {
 
   Future<bool> login(Users user) async {
     final Database db = await initDB();
-
+    
     var result = await db.rawQuery(
         "SELECT * FROM users WHERE usrName = ? AND usrPassword = ?",
-        [user.usrName, user.usrPassword]);
+        [user.usrName, user.usrPassword]);      
 
     return result.isNotEmpty;
   }
@@ -49,14 +49,33 @@ class DatabaseHelper {
     return result.map((e) => Users.fromMap(e)).toList();
   }
 
-  Future<int> deleteUser(int id) async {
-    final Database db = await initDB();
-    return db.delete('users', where: 'usrName = ?', whereArgs: [id]);
+  Future<int> deleteUser(String? username) async {
+    if (username == null) {
+      print('Não foi possível remover');
+      return 0;
+    } else {
+      final Database db = await initDB();
+      return db.delete('users', where: 'usrName = ?', whereArgs: [username]);
+    }
   }
-
   Future<int> updateUser(Users user) async {
     final Database db = await initDB();
     return db.update('users', user.toMap(),
         where: 'usrId = ?', whereArgs: [user.usrName]);
+  }
+
+  Future<Users> fetchUser(String? username) async {
+    final db = await initDB();
+    final List<Map<String, dynamic>> maps = await db.query(
+      'users',
+      where: 'usrName = ?',
+      whereArgs: [username],
+    );
+
+    if (maps.length > 0) {
+      return Users.fromMap(maps.first);
+    } else {
+      throw Exception('Usuário $username não encontrado');
+    }
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/fairs.dart';
+import 'package:flutter_application_1/geoloc.dart';
 
 class FairsListPage extends StatefulWidget {
   @override
@@ -31,11 +32,28 @@ class _FairsListPageState extends State<FairsListPage> {
                 Fairs fair = snapshot.data![index];
                 return ExpansionTile(
                   title: Text(fair.fairName),
-                  subtitle: Text(fair.startHour),
+                  subtitle: Text(
+                    'Date: ${fair.date}\n'
+                    'Start Hour: ${fair.startHour}\n'
+                    'Duration: ${fair.duration}\n',
+                  ),
                   children: fair.stalls.map((stall) {
                     return ListTile(
                       title: Text(stall.stallName),
-                      subtitle: Text('${stall.category} - ${stall.products}'),
+                      subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(stall.category),
+                          ListView.builder(
+                            shrinkWrap: true,
+                            itemCount: stall.products.length,
+                            itemBuilder: (context, index) {
+                              return Text(
+                                  '- ${stall.products[index].productName}');
+                            },
+                          ),
+                        ],
+                      ),
                     );
                   }).toList(),
                 );

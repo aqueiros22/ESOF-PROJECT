@@ -3,6 +3,8 @@ import 'package:flutter_application_1/fairs.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import 'package:flutter/material.dart';
+import 'package:flutter_application_1/login/login.dart';
 void main() { 
   
   // O resto do seu código vai aqui
@@ -137,7 +139,8 @@ test('insertFair should insert a fair into the database', () async {
 
   expect(result, greaterThan(0));
 });
+  });
 
-});
+
 
 }
