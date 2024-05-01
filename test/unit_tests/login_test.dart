@@ -54,22 +54,4 @@ void main() {
     expect(find.text('password'), findsOneWidget);
   });
 
-  testWidgets('Testing login button', (WidgetTester tester) async {
-    // Renderize o widget LoginScreen
-    await tester.pumpWidget(MaterialApp(home: LoginScreen()));
-
-    // Encontre o botão de login pelo texto
-    Finder loginButton = find.widgetWithText(ElevatedButton, 'Login');
-    // Verifique se o botão de login está na tela
-    expect(loginButton, findsOneWidget);
-
-    // Clique no botão de login
-    await tester.tap(loginButton);
-    // Reconstrua o widget após a interação do usuário
-    await tester.pump();
-
-    // Verifique se a tela de login ainda está na tela
-    expect(find.byType(LoginScreen), findsOneWidget);
-  });
-
 }

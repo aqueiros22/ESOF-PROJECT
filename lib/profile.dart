@@ -122,7 +122,7 @@ class ProfilePage extends StatelessWidget {
             builder: (BuildContext context) {
               return AlertDialog(
                 title: Text('Informações da conta'),
-                content: Column(
+                content: Column( 
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text('Nome: ${user?.name ?? "Unknown"}'), // Handle null user
