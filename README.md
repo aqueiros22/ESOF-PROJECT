@@ -21,9 +21,7 @@ You can find here details about the _Feira Finder_, from a high-level vision to 
   * [Vertical prototype](#Vertical-Prototype)
 * [Project Management](#Project-Management)
   * [Sprint 1](#Sprint-1)
-    
-* [Project Management](#Project-Management)
-  * [Sprint 1](#Sprint-1)
+  * [Sprint 2](#Sprint-2)
     
 Contributions are expected to be made exclusively by the initial team, but we may open them to the community, after the course, in all areas and topics: requirements, technologies, development, experimentation, testing, etc.
 
@@ -146,8 +144,6 @@ To address these issues, we intend to schedule meetings on Tuesdays to review th
 
 Additionally, we aim to enhance our Git organization to prevent conflicts arising from simultaneous work on the same branch.
 
-### Next Sprint planning
-
 ![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/2bb4c782-0e17-4d1a-bd3c-d2e4b05f7d3a)
 
 
@@ -161,6 +157,8 @@ The group divided the tasks in a better way, and the communication was improved,
 The creation of the database was successful, and we were able to implement it in the project, the desing improving was a sucess, it became more user friendly.
 
 To address the issues with reviews and ratings, we will try to work in pair programming, to improve the code quality and the communication between the group, and we will try to improve the testing phase, to avoid the same issues we had in the first sprint.
+
+
 
 
 ![img.png](img.png)
