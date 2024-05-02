@@ -124,7 +124,7 @@ Already on the board
 
 ### Physical architecture
 
-![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/cb315208-fb1d-4108-8dc2-02e6e5d07dd9)
+![PhysicalArquitecture.drawio.png](PhysicalArquitecture.drawio.png)
 
 ### Vertical prototype
 
@@ -160,7 +160,7 @@ The group divided the tasks in a better way, and the communication was improved,
 
 The creation of the database was successful, and we were able to implement it in the project, the desing improving was a sucess, it became more user friendly.
 
-To address these issues, we intend to discuss and improve the test creation quality.
+To address the issues with reviews and ratings, we will try to work in pair programming, to improve the code quality and the communication between the group, and we will try to improve the testing phase, to avoid the same issues we had in the first sprint.
 
 
 ![img.png](img.png)
