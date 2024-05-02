@@ -118,7 +118,8 @@ Already on the board
 
 ### Logical architecture
 
-![image](LogicModel.png)
+![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/146127122/b9e787f5-846d-4345-b0c2-faf5995d4ede)
+
 
 ### Physical architecture
 
