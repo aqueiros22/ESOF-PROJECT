@@ -43,7 +43,7 @@ class _AddStallPageState extends State<AddStallPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Add Stall'),
+        title: Text('Add Booth'),
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -55,7 +55,7 @@ class _AddStallPageState extends State<AddStallPage> {
             ),
             TextField(
               controller: _stallNameController,
-              decoration: InputDecoration(labelText: 'Stall Name'),
+              decoration: InputDecoration(labelText: 'Booth Name'),
             ),
             TextField(
               controller: _categoryController,
@@ -137,7 +137,7 @@ class _AddStallPageState extends State<AddStallPage> {
                   );
                 }
               },
-              child: Text('Save Stall'),
+              child: Text('Save Booth'),
             ),
           ],
         ),
