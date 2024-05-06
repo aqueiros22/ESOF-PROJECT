@@ -3,15 +3,18 @@ import 'package:flutter_application_1/fairs.dart';
 
 class Product {
   final String productName;
+  double price;
 
-  Product({required this.productName});
+  Product({required this.productName, required this.price});
 
   factory Product.fromMap(Map<String, dynamic> json) => Product(
         productName: json["productName"],
+        price : json["price"],
       );
 
   Map<String, dynamic> toMap() => {
         "productName": productName,
+        "price": price,
       };
 }
 
@@ -25,6 +28,7 @@ class _AddStallPageState extends State<AddStallPage> {
   final _stallNameController = TextEditingController();
   final _categoryController = TextEditingController();
   final _productController = TextEditingController();
+  final _priceController = TextEditingController();
   final List<Product> _products = [];
 
   Future<bool> fairExists(String fairName) async {
@@ -33,9 +37,9 @@ class _AddStallPageState extends State<AddStallPage> {
     return fairs.any((fair) => fair.fairName == fairName);
   }
 
-  void addProduct(String productName) {
+  void addProduct(String productName, double price) {
     setState(() {
-      _products.add(Product(productName: productName));
+      _products.add(Product(productName: productName, price:price));
     });
   }
 
@@ -63,12 +67,64 @@ class _AddStallPageState extends State<AddStallPage> {
             ),
             TextField(
               controller: _productController,
-              decoration: InputDecoration(labelText: 'Product'),
+              decoration: InputDecoration(labelText: 'Product Name'),
+            ),
+            TextField(
+              controller: _priceController,
+              decoration: InputDecoration(labelText: 'Product Price'),
             ),
             ElevatedButton(
               onPressed: () {
-                addProduct(_productController.text);
-                _productController.clear();
+                if (_priceController.text.isEmpty){
+                  showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return AlertDialog(
+                          title: Text('Error'),
+                          content: Text('Please insert the product price and the name!'),
+                          actions: <Widget>[
+                            TextButton(
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                              child: Text('OK'),
+                            ),
+                          ],
+                        );
+                      }
+                  );
+                }
+                else {
+                  double price = 0.0;
+                  try {
+                    price = double.parse(_priceController.text);
+                  }
+                  catch (e) {
+                    showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return AlertDialog(
+                            title: Text('Error'),
+                            content: Text('Invalid price format'),
+                            actions: <Widget>[
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                                child: Text('OK'),
+                              ),
+                            ],
+                          );
+                        }
+                    );
+                    _productController.clear();
+                    _priceController.clear();
+                    return;
+                  }
+                  addProduct(_productController.text, price);
+                  _productController.clear();
+                  _priceController.clear();
+                }
               },
               child: Text('Add Product'),
             ),

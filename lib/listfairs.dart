@@ -49,7 +49,7 @@ class _FairsListPageState extends State<FairsListPage> {
                             itemCount: stall.products.length,
                             itemBuilder: (context, index) {
                               return Text(
-                                  '- ${stall.products[index].productName}');
+                                  '- ${stall.products[index].productName} | ${stall.products[index].price} €');
                             },
                           ),
                         ],
