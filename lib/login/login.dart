@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/login/users.dart';
-import 'package:flutter_application_1/login/sqlite.dart';
 import 'package:flutter_application_1/main.dart';
 import 'package:flutter_application_1/login/signup.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+
+final supabase = Supabase.instance.client;
 
 
 class LoginScreen extends StatefulWidget {
@@ -13,7 +15,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final usernameController = TextEditingController();
+  final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
@@ -41,12 +43,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Column(
                     children: [
                       _buildInputField(
-                        controller: usernameController,
-                        hintText: 'Username',
+                        controller: emailController,
+                        hintText: 'Email',
                         icon: Icons.person,
                         validator: (value) {
                           if (value!.isEmpty) {
-                            return 'Please enter your username';
+                            return 'Please enter your email';
+                          }
+                          if(value != null && !value.contains('@')){
+                            return 'Please enter a valid email';
                           }
                           return null;
                         },
@@ -85,11 +90,25 @@ class _LoginScreenState extends State<LoginScreen> {
                           color: Colors.black, // Updated color
                         ),
                         child: TextButton(
-                          onPressed: () {
-                            if (formKey.currentState!.validate()) {
-                              _login();
-                            }
-                          },
+                        onPressed: () async {
+                        final authResponse = await supabase.auth.signInWithPassword(
+                          email: emailController.text,
+                          password: passwordController.text,
+                        );
+
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text("Logged In: ${authResponse.user!.email}"),
+                            ),
+                          );
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const HomePage(),
+                            ),
+                          );
+                        }, 
+                      
                           child: const Text(
                             'Login',
                             style: TextStyle(color: Colors.white),
@@ -131,40 +150,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _login() async {
-    final db = DatabaseHelper();
-    final user = Users(
-      usrName: usernameController.text,
-      usrPassword: passwordController.text,
-    );
-
-    final isValid = await db.login(user);
-
-    if (isValid) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => HomePage(username: usernameController.text),
-        ),
-      );
-    } else {
-      showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Error'),
-          content: const Text('Invalid username or password'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: const Text('OK'),
-            ),
-          ],
-        ),
-      );
-    }
-  }
 
   Widget _buildInputField({
     required TextEditingController controller,

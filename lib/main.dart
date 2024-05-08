@@ -6,11 +6,17 @@ import 'package:flutter_application_1/fairs.dart';
 import 'package:flutter_application_1/fairs_inrange.dart';
 import 'package:flutter_application_1/listfairs.dart';
 import 'package:flutter_application_1/login/signup.dart';
-import 'package:flutter_application_1/profile.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter_application_1/geoloc.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
+void main() async{
+   WidgetsFlutterBinding.ensureInitialized();
+
+  await Supabase.initialize(
+    url: 'https://lsblemfihplozkchcigy.supabase.co',
+    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzYmxlbWZpaHBsb3prY2hjaWd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MTUwODExMDMsImV4cCI6MjAzMDY1NzEwM30.l4E2VDsXXREV_oBgtpshur8bfHwrOg3EUe1uAl4Zduo',
+  );
   runApp(MyApp());
 }
 
@@ -97,17 +103,7 @@ class _HomePageState extends State<HomePage> {
                     icon: Icon(Icons.home, color: Colors.white),
                   ),
                 ),
-                IconButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) =>
-                              ProfilePage(username: widget.username)),
-                    );
-                  },
-                  icon: Icon(Icons.person, color: Colors.white),
-                ),
+      
               ],
             ),
           ),
@@ -278,7 +274,7 @@ class MapScreen extends StatefulWidget {
 class _MapScreenState extends State<MapScreen> {
   GoogleMapController? _googleMapController;
   Set<Marker> _fairMarkers = {};
-  FairsDatabaseHelper _databaseHelper = FairsDatabaseHelper();
+  final FairsDatabaseHelper _databaseHelper = FairsDatabaseHelper();
 
   @override
   void initState() {
