@@ -77,8 +77,6 @@ class _HomePageState extends State<HomePage> {
                   const SizedBox(height: 20),
                   _buildViewFairsButton(context),
                   const SizedBox(height: 20),
-                  _buildAddBoothButton(context),
-                  const SizedBox(height: 20),
                   _buildViewInRangeFairsButton(context),
                 ],
               ),
@@ -105,7 +103,7 @@ class _HomePageState extends State<HomePage> {
         ),
       ),
       Opacity(
-        opacity: 0.5,
+        opacity: 1,
         child: IconButton(
           onPressed: () {
             Navigator.push(
@@ -256,28 +254,6 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _buildAddBoothButton(BuildContext context) {
-    return Container(
-      height: 55,
-      width: MediaQuery.of(context).size.width * .9,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: Colors.black, // Updated color
-      ),
-      child: TextButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => AddStallPage()),
-          );
-        },
-        child: const Text(
-          "Add Booth",
-          style: TextStyle(color: Colors.white),
-        ),
-      ),
-    );
-  }
 }
 
 class MapScreen extends StatefulWidget {
