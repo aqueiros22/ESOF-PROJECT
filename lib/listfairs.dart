@@ -109,30 +109,66 @@ class FairDetailsPage extends StatelessWidget {
               _buildAddBoothButton(context),
               Divider(),
               ...fair.stalls.map((stall) {
-                return Card(
-                  elevation: 2,
-                  margin: EdgeInsets.only(bottom: 8),
-                  child: ListTile(
-                    title: Text(stall.stallName, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(stall.category, style: TextStyle(fontSize: 18, color: Colors.grey)),
-                        ListView.builder(
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount: stall.products.length,
-                          itemBuilder: (context, index) {
-                            return Text(
-                                '- ${stall.products[index].productName} | ${stall.products[index].price} €',
-                                style: TextStyle(fontSize: 16));
-                          },
-                        ),
-                      ],
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 8.0),
+                  child: Card(
+                    elevation: 2,
+                    margin: EdgeInsets.zero,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Stack(
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              ListTile(
+                                title: Text(stall.stallName, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                                subtitle: Text(stall.category, style: TextStyle(fontSize: 18, color: Colors.grey)),
+                              ),
+                              ListView.builder(
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                itemCount: stall.products.length,
+                                itemBuilder: (context, index) {
+                                  return Padding(
+                                    padding: EdgeInsets.symmetric(horizontal: 16.0),
+                                    child: Text(
+                                      '- ${stall.products[index].productName} | ${stall.products[index].price} €',
+                                      style: TextStyle(fontSize: 16),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                          Align(
+                            alignment: Alignment.topRight,
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: TextButton(
+                                onPressed: () {
+                                  _showPromotionDialog(context, stall);
+                                },
+                                style: ButtonStyle(
+                                  backgroundColor: MaterialStateProperty.all<Color>(Colors.black),
+                                ),
+                                child: const Text(
+                                  "Promotion",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 );
               }).toList(),
+
             ],
           ),
         ),
@@ -159,6 +195,56 @@ class FairDetailsPage extends StatelessWidget {
           style: TextStyle(color: Colors.white),
         ),
       ),
+    );
+  }
+
+  void _showPromotionDialog(BuildContext context, Stall stall) {
+    List<Product> products = stall.products;
+    List<double> newPrices = List.generate(products.length, (index) => products[index].price);
+
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return StatefulBuilder(
+          builder: (BuildContext context, StateSetter setState) {
+            return AlertDialog(
+              title: Text("Update Prices"),
+              content: Container(
+                height: 200,
+                width: double.maxFinite,
+                child: ListView.builder(
+                  itemCount: products.length,
+                  itemBuilder: (context, index) {
+                    return ListTile(
+                      title: Text(products[index].productName),
+                      subtitle: TextFormField(
+                        initialValue: products[index].price.toString(),
+                        keyboardType: TextInputType.number,
+                        onChanged: (value) {
+                          newPrices[index] = double.parse(value);
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ),
+              actions: <Widget>[
+                TextButton(
+                  child: Text("Save"),
+                  onPressed: () {
+                    setState(() {
+                      for (int i = 0; i < products.length; i++) {
+                        products[i].price = newPrices[i];
+                      }
+                    });
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }
