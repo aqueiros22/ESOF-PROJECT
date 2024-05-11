@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_application_1/addstall.dart';
 import 'package:flutter_application_1/createfair.dart';
 import 'package:flutter_application_1/fairs.dart';
 import 'package:flutter_application_1/fairs_inrange.dart';
@@ -32,21 +31,21 @@ class MyApp extends StatelessWidget {
 }
 
 class HomePage extends StatefulWidget {
-  final String? username;
+  final String username;
 
-  const HomePage({Key? key, this.username}) : super(key: key);
+  const HomePage({Key? key, required this.username}) : super(key: key);
 
   @override
   _HomePageState createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  late ValueNotifier<String?> usernameNotifier;
+  late ValueNotifier<String> usernameNotifier;
 
   @override
   void initState() {
     super.initState();
-    usernameNotifier = ValueNotifier<String?>(widget.username);
+    usernameNotifier = ValueNotifier<String>(widget.username);
   }
 
   @override
@@ -136,7 +135,7 @@ class _HomePageState extends State<HomePage> {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => MapScreen()),
+            MaterialPageRoute(builder: (context) => MapScreen(username: widget.username)),
           );
         },
         child: const Text(
@@ -159,7 +158,7 @@ class _HomePageState extends State<HomePage> {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => CreateFairPage()),
+            MaterialPageRoute(builder: (context) => CreateFairPage(username: widget.username)),
           );
         },
         child: const Text(
@@ -182,7 +181,7 @@ class _HomePageState extends State<HomePage> {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => FairsListPage()),
+            MaterialPageRoute(builder: (context) => FairsListPage(username: usernameNotifier.value)),
           );
         },
         child: const Text(
@@ -208,7 +207,7 @@ class _HomePageState extends State<HomePage> {
             Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (context) => FairsInRangeListPage(range: range)),
+                  builder: (context) => FairsInRangeListPage(range: range, username: usernameNotifier.value,)),
             );
           }
         },
@@ -257,6 +256,8 @@ class _HomePageState extends State<HomePage> {
 }
 
 class MapScreen extends StatefulWidget {
+  final String username;
+  const MapScreen({Key? key, required this.username}) : super(key: key);
   @override
   _MapScreenState createState() => _MapScreenState();
 }

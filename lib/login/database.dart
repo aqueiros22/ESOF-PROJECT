@@ -97,7 +97,7 @@ class DatabaseHelper {
   Future<int> updateUser(Users user) async {
     final Database db = await initDB();
     return db.update('users', user.toMap(),
-        where: 'usrId = ?', whereArgs: [user.usrName]);
+        where: 'usrName = ?', whereArgs: [user.usrName]);
   }
 
   Future<Users> fetchUser(String? username) async {

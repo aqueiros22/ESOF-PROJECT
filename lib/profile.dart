@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_application_1/login/database.dart';
+import 'package:flutter_application_1/login/login.dart';
 import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/main.dart';
 
@@ -53,7 +54,9 @@ class ProfilePage extends StatelessWidget {
                           children: [
                             _buildInfoButton(context, user), // Pass the user object to _buildInfoButton
                             const SizedBox(height: 20),
-                            _buildDeleteButton(context, user)
+                            _buildDeleteButton(context, user),
+                            const SizedBox(height: 20),
+                            _buildLogOutButton(context),
                           ],
                         );
                       }
@@ -81,7 +84,7 @@ class ProfilePage extends StatelessWidget {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => HomePage(username: username)),
+                      MaterialPageRoute(builder: (context) => HomePage(username: user!.usrName.toString())),
                     );
                   },
                   icon: Icon(Icons.home, color: Colors.white),
@@ -105,50 +108,58 @@ class ProfilePage extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildInfoButton(BuildContext context, Users? user) { // Make user nullable
-    return Container(
-      height: 55,
-      width: MediaQuery.of(context).size.width * .9,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: Colors.black, // Updated color
-      ),
-      child: TextButton(
-        onPressed: () {
-          showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return AlertDialog(
-                title: Text('Informações da conta'),
-                content: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text('Nome: ${user?.name ?? "Unknown"}'), // Handle null user
-                    Text('Nome de usuário: ${user?.usrName ?? "Unknown"}'),
-                    Text('Email: ${user?.usrEmail ?? "Unknown"}'),
+  Widget _buildInfoButton(BuildContext context, Users? user) {
+  final nameController = TextEditingController(text: user?.name);
+  final usernameController = TextEditingController(text: user?.usrName);
+  final emailController = TextEditingController(text: user?.usrEmail);
+  final passwordController = TextEditingController();
+  return Container(
+    height: 55,
+    width: MediaQuery.of(context).size.width * .9,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      color: Colors.black,
+    ),
+    child: TextButton(
+      onPressed: () {
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return Center(
+              child: Container(
+                width: MediaQuery.of(context).size.width * 0.8, // 80% of screen width
+                child: AlertDialog(
+                  title: Text('Account Information'),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min, // To make column height as big as the content
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text('Name: ${user?.name ?? "Unknown"}'),
+                      Text('Username: ${user?.usrName ?? "Unknown"}'),
+                      Text('Email: ${user?.usrEmail ?? "Unknown"}'),
+                    ],
+                  ),
+                  actions: <Widget>[
+                    TextButton(
+                      child: Text('Close'),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                    ),
                   ],
                 ),
-                actions: <Widget>[
-                  TextButton(
-                    child: Text('Fechar'),
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                ],
-              );
-            },
-          );
-        },
-        child: const Text(
-          "Informações da conta",
-          style: TextStyle(color: Colors.white),
-        ),
+              ),
+            );
+          },
+        );
+      },
+      child: const Text(
+        "Account Information",
+        style: TextStyle(color: Colors.white),
       ),
-    );
-  }
-
+    ),
+  );
+}
   Widget _buildDeleteButton(BuildContext context, Users? user) {
   return Container(
     height: 55,
@@ -198,5 +209,28 @@ class ProfilePage extends StatelessWidget {
     ),
   );
 }
-  
+
+
+  Widget _buildLogOutButton(BuildContext context) {
+    return Container(
+      height: 55,
+      width: MediaQuery.of(context).size.width * .9,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.black, // Updated color
+      ),
+      child: TextButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => LoginScreen()),
+          );
+        },
+        child: const Text(
+          "Log Out",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+    );
+  }
 }
