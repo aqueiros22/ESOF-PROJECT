@@ -6,6 +6,7 @@ import 'package:flutter_application_1/fairs.dart';
 import 'package:flutter_application_1/fairs_inrange.dart';
 import 'package:flutter_application_1/listfairs.dart';
 import 'package:flutter_application_1/login/signup.dart';
+import 'package:flutter_application_1/profile.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter_application_1/geoloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -83,30 +84,43 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
           ),
-          Container(
-            color: Colors.black,
-            height: 50,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Opacity(
-                  opacity: 0.5,
-                  child: IconButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) =>
-                                HomePage(username: widget.username)),
-                      );
-                    },
-                    icon: Icon(Icons.home, color: Colors.white),
-                  ),
-                ),
-      
-              ],
-            ),
-          ),
+         Container(
+  color: Colors.black,
+  height: 50,
+  child: Row(
+    mainAxisAlignment: MainAxisAlignment.spaceAround,
+    children: [
+      Opacity(
+        opacity: 0.5,
+        child: IconButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) =>
+                      HomePage(username: widget.username)),
+            );
+          },
+          icon: Icon(Icons.home, color: Colors.white),
+        ),
+      ),
+      Opacity(
+        opacity: 0.5,
+        child: IconButton(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) =>
+                      ProfilePage(username: widget.username,)), // Replace with your ProfilePage
+            );
+          },
+          icon: Icon(Icons.person, color: Colors.white),
+        ),
+      ),
+    ],
+  ),
+)
         ],
       ),
     );
