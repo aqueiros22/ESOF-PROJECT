@@ -21,9 +21,7 @@ You can find here details about the _Feira Finder_, from a high-level vision to 
   * [Vertical prototype](#Vertical-Prototype)
 * [Project Management](#Project-Management)
   * [Sprint 1](#Sprint-1)
-    
-* [Project Management](#Project-Management)
-  * [Sprint 1](#Sprint-1)
+  * [Sprint 2](#Sprint-2)
     
 Contributions are expected to be made exclusively by the initial team, but we may open them to the community, after the course, in all areas and topics: requirements, technologies, development, experimentation, testing, etc.
 
@@ -111,8 +109,6 @@ In this section, you should describe all kinds of requirements for your module: 
 
 Already on the board
 
-Already on the board
-
 ### Domain model
 
 ![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/28a0797c-285f-40bb-8c01-c1758d28beb8)
@@ -122,12 +118,12 @@ Already on the board
 
 ### Logical architecture
 
-![image](LogicModel.png)
+![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/146127122/b9e787f5-846d-4345-b0c2-faf5995d4ede)
+
 
 ### Physical architecture
 
-![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/cb315208-fb1d-4108-8dc2-02e6e5d07dd9)
-![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/cb315208-fb1d-4108-8dc2-02e6e5d07dd9)
+![PhysicalArquitecture.drawio.png](PhysicalArquitecture.drawio.png)
 
 ### Vertical prototype
 
@@ -149,6 +145,21 @@ To address these issues, we intend to schedule meetings on Tuesdays to review th
 
 Additionally, we aim to enhance our Git organization to prevent conflicts arising from simultaneous work on the same branch.
 
-### Next Sprint planning
-
 ![image](https://github.com/FEUP-LEIC-ES-2023-24/2LEIC14T2/assets/145542732/2bb4c782-0e17-4d1a-bd3c-d2e4b05f7d3a)
+
+
+### Sprint 2
+
+
+The tasks we set out to accomplish have all been successfully completed, with only the implementation of the logic for adding fairs and booths, showing the fairs on the map with a user choose radius, with better layout and desing, including a user profile page.
+
+The group divided the tasks in a better way, and the communication was improved, though we still have some issues with reviews and ratings.
+
+The creation of the database was successful, and we were able to implement it in the project, the desing improving was a sucess, it became more user friendly.
+
+To address the issues with reviews and ratings, we will try to work in pair programming, to improve the code quality and the communication between the group, and we will try to improve the testing phase, to avoid the same issues we had in the first sprint.
+
+
+
+
+![img.png](img.png)

@@ -3,9 +3,8 @@ import 'dart:math';
 
 import 'package:flutter_application_1/geoloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sqflite/sqflite.dart';
-import 'package:path/path.dart';
 import 'package:flutter_application_1/addstall.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Stall {
   final String stallName;
@@ -27,16 +26,16 @@ class Stall {
         .toList();
 
     return Stall(
-      stallName: json["stallName"],
-      fairName: json["fairName"],
+      stallName: json["stallname"],
+      fairName: json["fairname"],
       category: json["category"],
       products: products,
     );
   }
 
   Map<String, dynamic> toMap() => {
-        "stallName": stallName,
-        "fairName": fairName,
+        "stallname": stallName,
+        "fairname": fairName,
         "category": category,
         "products":
             jsonEncode(products.map((product) => product.toMap()).toList()),
@@ -61,110 +60,70 @@ class Fairs {
     required this.startHour,
     required this.date,
     this.address = "",
-    this.stalls = const [],
-  });
+    List<Stall>? stalls,
+  }) : this.stalls = stalls ?? [];
 
   factory Fairs.fromMap(Map<String, dynamic> json) => Fairs(
-        fairName: json["fairName"],
+        fairName: json["fairname"],
         lat: json["lat"],
-        lng: json["lng"],
+        lng: json["long"],
         duration: json["duration"],
-        startHour: json["startHour"],
+        startHour: json["starthour"],
         date: json["date"],
 
         // The stalls field will be populated later from the Stalls table
       );
 
   Map<String, dynamic> toMap() => {
-        "fairName": fairName,
+        "fairname": fairName,
         "lat": lat,
-        "lng": lng,
+        "long": lng,
         "duration": duration,
-        "startHour": startHour,
+        "starthour": startHour,
         "date": date,
         // The stalls field is not included because it will be stored in the Stalls table
       };
-
-  void addStall(Stall stall) {
+      void addStall(Stall stall) {
     stalls.add(stall);
   }
 }
 
 class FairsDatabaseHelper {
-  final databaseName = "fairs3.db";
-
-  String fairsTable =
-      "CREATE TABLE fairs (fairName TEXT PRIMARY KEY UNIQUE, lat REAL, lng REAL, duration TEXT, startHour TEXT, date TEXT)";
-
-  String stallsTable =
-      "CREATE TABLE stalls (stallName TEXT PRIMARY KEY UNIQUE, fairName TEXT, category TEXT, products TEXT, FOREIGN KEY(fairName) REFERENCES fairs(fairName))";
-
-  Future<Database> initDB() async {
-    final databasePath = await getDatabasesPath();
-    final path = join(databasePath, databaseName);
-
-    return openDatabase(path, version: 1, onCreate: (db, version) async {
-      await db.execute(fairsTable);
-      await db.execute(stallsTable);
-    });
-  }
+  final supabase = Supabase.instance.client;
 
   Future<int> addFair(Fairs fair) async {
-    final Database db = await initDB();
+    var response = await supabase.from('fairs').insert(fair.toMap());
 
-    int result = await db.insert('fairs', fair.toMap());
 
-    for (Stall stall in fair.stalls) {
-      await db.insert('stalls', stall.toMap());
-    }
-
-    return result;
+    return 1;
   }
 
-  Future<List<Fairs>> getFairs() async {
-    final Database db = await initDB();
-    List<Map<String, Object?>> result = await db.query('fairs');
+ Future<List<Fairs>> getFairs() async {
+  var response = await supabase.from('fairs').select();
+  List<Fairs> fairs = (response as List).map((e) => Fairs.fromMap(e)).toList();
 
-    List<Fairs> fairs = result.map((e) => Fairs.fromMap(e)).toList();
-
-    for (Fairs fair in fairs) {
-      List<Map<String, Object?>> stallsResult = await db
-          .query('stalls', where: 'fairName = ?', whereArgs: [fair.fairName]);
-      fair.stalls = stallsResult.map((e) => Stall.fromMap(e)).toList();
-    }
-
-    return fairs;
+  for (Fairs fair in fairs) {
+    var stallsResponse = await supabase.from('stalls').select().eq('fairname', fair.fairName);
+      List<Stall> stalls = (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
+      fair.stalls = stalls;
   }
 
-  Future<int> updateFair(Fairs fair) async {
-    final Database db = await initDB();
-
-    int result = await db.update('fairs', fair.toMap(),
-        where: 'fairName = ?', whereArgs: [fair.fairName]);
-
-    await db
-        .delete('stalls', where: 'fairName = ?', whereArgs: [fair.fairName]);
-
-    for (Stall stall in fair.stalls) {
-      await db.insert('stalls', stall.toMap());
-    }
-
-    return result;
-  }
+  return fairs;
+}
 
   Future<List<Fairs>> getInRangeFairs(double rangeInKm) async {
-    final Database db = await initDB();
-    List<Map<String, Object?>> result = await db.query('fairs');
+    var response = await supabase.from('fairs').select();
 
-    List<Fairs> fairs = result.map((e) => Fairs.fromMap(e)).toList();
+    List<Fairs> fairs =
+        (response as List).map((e) => Fairs.fromMap(e)).toList();
     LatLng currentLocation = await _getCurrentLocation();
     double myLatitude = currentLocation.latitude;
     double myLongitude = currentLocation.longitude;
+
     // Filter the fairs based on the distance
     fairs = fairs.where((fair) {
       double fairLatitude = fair.lat;
       double fairLongitude = fair.lng;
-
 
       // Calculate the distance using the Haversine formula
       double distance = calculateDistance(
@@ -175,15 +134,29 @@ class FairsDatabaseHelper {
     }).toList();
 
     for (Fairs fair in fairs) {
-      List<Map<String, Object?>> stallsResult = await db
-          .query('stalls', where: 'fairName = ?', whereArgs: [fair.fairName]);
-      fair.stalls = stallsResult.map((e) => Stall.fromMap(e)).toList();
+      var stallsResponse =
+          await supabase.from('stalls').select().eq('fairname', fair.fairName);
+
+      fair.stalls =
+          (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
     }
 
     return fairs;
   }
 
-// Function to calculate the distance between two points using the Haversine formula
+  Future<int> updateFair(Fairs fair) async {
+    var response = await supabase
+        .from('fairs')
+        .update(fair.toMap())
+        .eq('fairname', fair.fairName);
+
+    for (Stall stall in fair.stalls) {
+      var insertResponse = await supabase.from('stalls').insert(stall.toMap());
+    }
+
+    return 1;
+  }
+
   double calculateDistance(double lat1, double lon1, double lat2, double lon2) {
     var p = 0.017453292519943295;
     var c = cos;

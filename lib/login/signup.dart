@@ -1,7 +1,11 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/login/users.dart';
-import 'package:flutter_application_1/login/sqlite.dart';
 import 'package:flutter_application_1/login/login.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+
+final supabase = Supabase.instance.client;
 
 class SignUp extends StatefulWidget {
   const SignUp({Key? key}) : super(key: key);
@@ -11,12 +15,9 @@ class SignUp extends StatefulWidget {
 }
 
 class SignUpHomePage extends StatelessWidget {
-  
-
-
   // Build Login button
   Widget _buildLoginButton(BuildContext context) {
-     return Container(
+    return Container(
       height: 55,
       width: MediaQuery.of(context).size.width * .9,
       decoration: BoxDecoration(
@@ -40,7 +41,7 @@ class SignUpHomePage extends StatelessWidget {
 
   // Build Register button
   Widget _buildRegisterButton(BuildContext context) {
-     return Container(
+    return Container(
       height: 55,
       width: MediaQuery.of(context).size.width * .9,
       decoration: BoxDecoration(
@@ -62,7 +63,7 @@ class SignUpHomePage extends StatelessWidget {
     );
   }
 
- @override
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
@@ -87,14 +88,11 @@ class SignUpHomePage extends StatelessWidget {
   }
 }
 
-
 class _SignUpState extends State<SignUp> {
-  final usernameController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   final emailController = TextEditingController();
-  final nameController =
-      TextEditingController(); // Added for capturing the user's name
+
 
   final formKey = GlobalKey<FormState>();
 
@@ -123,29 +121,9 @@ class _SignUpState extends State<SignUp> {
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                           color: Colors.black),
-                          textAlign: TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
-                  _buildInputField(nameController, "Name", Icons.person,
-                      validator: (value) {
-                    if (value!.isEmpty) {
-                      return "Name is required";
-                    }
-                    if (value.length < 6) {
-                      return "Name must be at least 6 characters long";
-                    }
-                    return null;
-                  }),
-                  _buildInputField(usernameController, "Username", Icons.person,
-                      validator: (value) {
-                    if (value!.isEmpty) {
-                      return "Username is required";
-                    }
-                    if (value.length < 6) {
-                      return "Username must be at least 6 characters long";
-                    }
-                    return null;
-                  }),
                   _buildInputField(emailController, "Email", Icons.email,
                       validator: (value) {
                     if (value!.isEmpty) {
@@ -158,9 +136,24 @@ class _SignUpState extends State<SignUp> {
                     }
                     return null;
                   }),
-                  _buildPasswordField(passwordController, "Password"),
-                  _buildPasswordField(
-                      confirmPasswordController, "Confirm Password"),
+                  _buildPasswordField(passwordController, "Password", 
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return "Password is required";
+                    } else if (value.length < 6) {
+                      return "Password must be at least 6 characters long";
+                    }
+                    return null;
+                  }),
+                  _buildPasswordField(confirmPasswordController, "Confirm Password",
+                      validator: (value) {
+                    if (value.isEmpty) {
+                      return "Password is required";
+                    } else if (passwordController.text != confirmPasswordController.text) {
+                      return "Passwords don't match";
+                    }
+                    return null;
+                  }),
                   const SizedBox(height: 10),
                   _buildSignUpButton(context),
                   _buildLoginLink(context),
@@ -196,7 +189,7 @@ class _SignUpState extends State<SignUp> {
   }
 
   Widget _buildPasswordField(
-      TextEditingController controller, String hintText) {
+      TextEditingController controller, String hintText, {required String? Function(dynamic value) validator}) {
     return Container(
       margin: const EdgeInsets.all(8),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -234,7 +227,7 @@ class _SignUpState extends State<SignUp> {
     );
   }
 
-   Widget _buildSignUpButton(BuildContext context) {
+  Widget _buildSignUpButton(BuildContext context) {
     return Container(
       height: 55,
       width: MediaQuery.of(context).size.width * .9,
@@ -243,27 +236,22 @@ class _SignUpState extends State<SignUp> {
         color: Colors.black,
       ),
       child: TextButton(
-        onPressed: () {
-          if (formKey.currentState!.validate()) {
-            final db = DatabaseHelper();
-            db
-                .signup(
-                  Users(
-                    usrName: usernameController.text,
-                    usrPassword: passwordController.text,
-                    usrEmail: emailController.text, 
-                    name: nameController.text, // Added to capture the user's name
-                  ),
-                )
-                .whenComplete(() {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const LoginScreen(),
-                ),
-              );
-            });
-          }
+        onPressed: () async {
+          final authResponse = await supabase.auth.signUp(
+            email: emailController.text,
+            password: passwordController.text,
+          );
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text("Sign Up: ${authResponse.user!.email}, please confirm your email"),
+            ),
+          );
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const LoginScreen(),
+            ),
+          );
         },
         child: const Text(
           "SIGN UP",

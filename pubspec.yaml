@@ -45,6 +45,7 @@ dependencies:
   google_maps_flutter: ^2.0.10
   flutter_config: ^2.0.0
   geocoding: ^2.0.0
+  supabase_flutter: ^2.5.2
 
 
 

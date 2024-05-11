@@ -1,5 +1,7 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/fairs.dart';
+import 'package:flutter_application_1/main.dart';
 
 class Product {
   final String productName;
@@ -134,6 +136,7 @@ class _AddStallPageState extends State<AddStallPage> {
                 itemBuilder: (context, index) {
                   return ListTile(
                     title: Text(_products[index].productName),
+                    subtitle: Text(_products[index].price.toString()),
                   );
                 },
               ),
@@ -165,9 +168,13 @@ class _AddStallPageState extends State<AddStallPage> {
                     _categoryController.clear();
                     _productController.clear();
 
-
-                    // Update the fair in the database
                     await db.updateFair(fair);
+                    Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const HomePage(),
+                            ),
+                          );
                   } catch (e) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text('An error occurred: $e')),
@@ -201,5 +208,3 @@ class _AddStallPageState extends State<AddStallPage> {
     );
   }
 }
-
-
