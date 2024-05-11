@@ -84,7 +84,7 @@ class ProfilePage extends StatelessWidget {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => HomePage(username: user!.usrName.toString())),
+                      MaterialPageRoute(builder: (context) => HomePage(username: username.toString())),
                     );
                   },
                   icon: Icon(Icons.home, color: Colors.white),
