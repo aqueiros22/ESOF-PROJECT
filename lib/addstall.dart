@@ -56,7 +56,7 @@ class _AddStallPageState extends State<AddStallPage> {
     final _userController = TextEditingController(text: widget.username);
     return Scaffold(
       appBar: AppBar(
-        title: Text('Hi ${_userController.text}'),
+        title: Text('Add Booth'),
          
 
       ),
