@@ -35,7 +35,7 @@ class _CreateFairPageState extends State<CreateFairPage> {
               duration: _durationController.text,
               startHour: _startHourController.text,
               date: _dateController.text,
-              address: _addressController.text,
+              location: _addressController.text,
             ),
           );
           Navigator.push(
@@ -74,8 +74,7 @@ class _CreateFairPageState extends State<CreateFairPage> {
       if (data['status'] == 'OK') {
         final location = data['results'][0]['geometry']['location'];
         final double lat = location['lat'];
-        final double lng = location['lng'];
-        print('Latitude: $lat, Longitude: $lng'); // Debug print
+        final double lng = location['lng']; // Debug print
         return {'lat': lat, 'lng': lng};
       }
     }

@@ -49,7 +49,7 @@ class Fairs {
   final String duration;
   final String startHour;
   final String date;
-  final String address;
+  final String location;
   List<Stall> stalls;
 
   Fairs({
@@ -59,7 +59,7 @@ class Fairs {
     required this.duration,
     required this.startHour,
     required this.date,
-    this.address = "",
+    required this.location,
     List<Stall>? stalls,
   }) : this.stalls = stalls ?? [];
 
@@ -70,6 +70,7 @@ class Fairs {
         duration: json["duration"],
         startHour: json["starthour"],
         date: json["date"],
+        location: json["location"],
 
         // The stalls field will be populated later from the Stalls table
       );
@@ -81,6 +82,7 @@ class Fairs {
         "duration": duration,
         "starthour": startHour,
         "date": date,
+        "location": location,
         // The stalls field is not included because it will be stored in the Stalls table
       };
       void addStall(Stall stall) {
@@ -110,39 +112,49 @@ class FairsDatabaseHelper {
 
   return fairs;
 }
+Future<List<Fairs>> getInRangeFairs(double rangeInKm) async {
+  var response = await supabase.from('fairs').select();
 
-  Future<List<Fairs>> getInRangeFairs(double rangeInKm) async {
-    var response = await supabase.from('fairs').select();
+  List<Fairs> fairs =
+      (response as List).map((e) => Fairs.fromMap(e)).toList();
+  LatLng currentLocation = await _getCurrentLocation();
+  double myLatitude = currentLocation.latitude;
+  double myLongitude = currentLocation.longitude;
 
-    List<Fairs> fairs =
-        (response as List).map((e) => Fairs.fromMap(e)).toList();
-    LatLng currentLocation = await _getCurrentLocation();
-    double myLatitude = currentLocation.latitude;
-    double myLongitude = currentLocation.longitude;
+  // Create a list of fairs with their distances
+  List<Map<String, dynamic>> fairsWithDistances = fairs.map((fair) {
+    double fairLatitude = fair.lat;
+    double fairLongitude = fair.lng;
 
-    // Filter the fairs based on the distance
-    fairs = fairs.where((fair) {
-      double fairLatitude = fair.lat;
-      double fairLongitude = fair.lng;
+    // Calculate the distance using the Haversine formula
+    double distance = calculateDistance(
+        myLatitude, myLongitude, fairLatitude, fairLongitude);
 
-      // Calculate the distance using the Haversine formula
-      double distance = calculateDistance(
-          myLatitude, myLongitude, fairLatitude, fairLongitude);
+    return {
+      'fair': fair,
+      'distance': distance,
+    };
+  }).toList();
 
-      // Check if the distance is within the specified range
-      return distance <= rangeInKm;
-    }).toList();
+  // Filter the fairs based on the distance and sort them by distance
+  fairsWithDistances = fairsWithDistances
+      .where((fairWithDistance) => fairWithDistance['distance'] <= rangeInKm)
+      .toList()
+      ..sort((a, b) => a['distance'].compareTo(b['distance']));
 
-    for (Fairs fair in fairs) {
-      var stallsResponse =
-          await supabase.from('stalls').select().eq('fairname', fair.fairName);
+  // Update the fairs list with the sorted fairs
+  fairs = fairs = fairsWithDistances.map((fairWithDistance) => fairWithDistance['fair'] as Fairs).toList();
 
-      fair.stalls =
-          (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
-    }
+  for (Fairs fair in fairs) {
+    var stallsResponse =
+        await supabase.from('stalls').select().eq('fairname', fair.fairName);
 
-    return fairs;
+    fair.stalls =
+        (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
   }
+
+  return fairs;
+}
 
   Future<int> updateFair(Fairs fair) async {
     var response = await supabase

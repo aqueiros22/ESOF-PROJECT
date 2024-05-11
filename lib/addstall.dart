@@ -19,14 +19,16 @@ class Product {
         "price": price,
       };
 }
-
 class AddStallPage extends StatefulWidget {
+  final Fairs fair;
+
+  AddStallPage({required this.fair});
+
   @override
   _AddStallPageState createState() => _AddStallPageState();
 }
 
 class _AddStallPageState extends State<AddStallPage> {
-  final _fairNameController = TextEditingController();
   final _stallNameController = TextEditingController();
   final _categoryController = TextEditingController();
   final _productController = TextEditingController();
@@ -55,10 +57,6 @@ class _AddStallPageState extends State<AddStallPage> {
         padding: const EdgeInsets.all(8.0),
         child: Column(
           children: <Widget>[
-            TextField(
-              controller: _fairNameController,
-              decoration: InputDecoration(labelText: 'Fair Name'),
-            ),
             TextField(
               controller: _stallNameController,
               decoration: InputDecoration(labelText: 'Booth Name'),
@@ -142,66 +140,40 @@ class _AddStallPageState extends State<AddStallPage> {
               ),
             ),
             ElevatedButton(
-              onPressed: () async {
-                if (await fairExists(_fairNameController.text)) {
-                  try {
-                    final FairsDatabaseHelper db = FairsDatabaseHelper();
-                    List<Fairs> fairs = await db.getFairs();
-                    Fairs fair = fairs.firstWhere(
-                            (fair) => fair.fairName == _fairNameController.text);
+    onPressed: () async {
+      try {
+        // Check if stall with the same name already exists
+        if (widget.fair.stalls.any((stall) => stall.stallName == _stallNameController.text)) {
+          throw 'Stall with the same name already exists';
+        }
 
-                    // Check if stall with the same name already exists
-                    if (fair.stalls.any((stall) => stall.stallName == _stallNameController.text)) {
-                      throw 'Stall with the same name already exists';
-                    }
+        // Create a new stall and add it to the fair
+        Stall newStall = Stall(
+          stallName: _stallNameController.text,
+          fairName: widget.fair.fairName,
+          category: _categoryController.text,
+          products: _products,
+        );
+        widget.fair.addStall(newStall);
+        _stallNameController.clear();
+        _categoryController.clear();
+        _productController.clear();
 
-                    // Create a new stall and add it to the fair
-                    Stall newStall = Stall(
-                      stallName: _stallNameController.text,
-                      fairName: fair.fairName,
-                      category: _categoryController.text,
-                      products: _products,
-                    );
-                    fair.addStall(newStall);
-                    _fairNameController.clear();
-                    _stallNameController.clear();
-                    _categoryController.clear();
-                    _productController.clear();
-
-                    await db.updateFair(fair);
-                    Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const HomePage(),
-                            ),
-                          );
-                  } catch (e) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('An error occurred: $e')),
-                    );
-                  }
-                } else {
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      return AlertDialog(
-                        title: Text('Error'),
-                        content: Text('Fair does not exist'),
-                        actions: <Widget>[
-                          TextButton(
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
-                            child: Text('OK'),
-                          ),
-                        ],
-                      );
-                    },
-                  );
-                }
-              },
-              child: Text('Save Booth'),
-            ),
+        await FairsDatabaseHelper().updateFair(widget.fair);
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const HomePage(),
+          ),
+        );
+      } catch (e) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('An error occurred: $e')),
+        );
+      }
+    },
+    child: Text('Save Booth'),
+  ),
           ],
         ),
       ),
