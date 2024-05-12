@@ -28,10 +28,7 @@ class ProfilePage extends StatelessWidget {
               child: ValueListenableBuilder<String?>(
                 valueListenable: usernameNotifier,
                 builder: (context, username, child) {
-                  return Text(
-                    "Profile $username",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  );
+                  return const Text('');
                 },
               ),
             ),
@@ -53,23 +50,24 @@ class ProfilePage extends StatelessWidget {
                         return Column(
                           children: [
                             _buildInfoButton(context, user), // Pass the user object to _buildInfoButton
-                            const SizedBox(height: 20),
-                            _buildDeleteButton(context, user),
-                            const SizedBox(height: 20),
+                            const SizedBox(height: 10),
                             _buildLogOutButton(context),
-                            const SizedBox(height: 20),
-                            _AboutUsButton(context)
+                                const SizedBox(height: 10),
+                            _AboutUsButton(context),
+                            const SizedBox(height: 10),
+                            _BuildDetailsAboutTheAppButton(context),
+                            const SizedBox(height: 10),
+                            _buildDeleteButton(context, user),
                           ],
                         );
                       }
                     },
                   ),
                   const SizedBox(height: 20), // Add some space between the buttons
-                  Opacity(
+                  const Opacity(
                     opacity: 1,
                     child: Image(
                       image: AssetImage('lib/assets/LogoFeira.png'),
-                      height: 400,
                     ),
                   ),
                 ],
@@ -236,6 +234,55 @@ class ProfilePage extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _BuildDetailsAboutTheAppButton(BuildContext context) {
+  return Container(
+    height: 55,
+    width: MediaQuery.of(context).size.width * .9,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      color: Colors.black, // Updated color
+    ),
+    child: TextButton(
+      onPressed: () {
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return Center(
+              child: Container(
+                width: MediaQuery.of(context).size.width * 0.8, // 80% of screen width
+                child: AlertDialog(
+                  title: Text('Details About The App'),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min, // To make column height as big as the content
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                      Text('FeiraFinder is your ultimate companion for exploring and participating in local fairs. With a variety of features, the app makes the experience of discovering, attending, and evaluating fairs more convenient and engaging than ever.'),
+                      SizedBox(height: 10),
+                      Text("With FeiraFinder, you can access fairs with confidence and convenience. Whether it's to explore new products, promote your business, or simply enjoy the unique atmosphere of local fairs, this app has everything you need."),
+                    ],
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: Text('Close'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+      child: const Text(
+        "Details About The App",
+        style: TextStyle(color: Colors.white),
+      ),
+    ),
+  );
 }
 
 
