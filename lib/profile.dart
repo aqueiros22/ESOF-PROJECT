@@ -57,6 +57,8 @@ class ProfilePage extends StatelessWidget {
                             _buildDeleteButton(context, user),
                             const SizedBox(height: 20),
                             _buildLogOutButton(context),
+                            const SizedBox(height: 20),
+                            _AboutUsButton(context)
                           ],
                         );
                       }
@@ -160,6 +162,7 @@ class ProfilePage extends StatelessWidget {
     ),
   );
 }
+
   Widget _buildDeleteButton(BuildContext context, Users? user) {
   return Container(
     height: 55,
@@ -233,4 +236,55 @@ class ProfilePage extends StatelessWidget {
       ),
     );
   }
+}
+
+
+Widget _AboutUsButton(BuildContext context) {
+  return Container(
+    height: 55,
+    width: MediaQuery.of(context).size.width * .9,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      color: Colors.black, // Updated color
+    ),
+    child: TextButton(
+      onPressed: () {
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return Center(
+              child: Container(
+                width: MediaQuery.of(context).size.width * 0.8, // 80% of screen width
+                child: AlertDialog(
+                  title: Text('About Us'),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min, // To make column height as big as the content
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text('This App was develop by the students of FEUP, aiming to help local fairs to be more accessible to the population.'),
+                      Text('The main goal is to help the local economy and the local producers to sell their products.'),
+                      Text('Any questions or suggestions, please contact us at: FeiraFinderAPP@gmail.com'),
+                      Text('We hope you enjoy our app!'),
+                    ],
+                  ),
+                  actions: <Widget>[
+                    TextButton(
+                      child: Text('Close'),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+      child: const Text(
+        "About Us",
+        style: TextStyle(color: Colors.white),
+      ),
+    ),
+  );
 }

@@ -77,6 +77,9 @@ class _HomePageState extends State<HomePage> {
                   _buildViewFairsButton(context),
                   const SizedBox(height: 20),
                   _buildViewInRangeFairsButton(context),
+                  const SizedBox(height: 20),
+                  _BuildDetailsAboutTheAppButton(context),
+                  const SizedBox(height: 20),
                 ],
               ),
             ),
@@ -336,4 +339,53 @@ class _MapScreenState extends State<MapScreen> {
     await geoloc.getPosicao();
     return LatLng(geoloc.latitude, geoloc.longitude);
   }
+}
+
+Widget _BuildDetailsAboutTheAppButton(BuildContext context) {
+  return Container(
+    height: 55,
+    width: MediaQuery.of(context).size.width * .9,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      color: Colors.black, // Updated color
+    ),
+    child: TextButton(
+      onPressed: () {
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return Center(
+              child: Container(
+                width: MediaQuery.of(context).size.width * 0.8, // 80% of screen width
+                child: AlertDialog(
+                  title: Text('Details About The App'),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min, // To make column height as big as the content
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                      Text('FeiraFinder is your ultimate companion for exploring and participating in local fairs. With a variety of features, the app makes the experience of discovering, attending, and evaluating fairs more convenient and engaging than ever.'),
+                      SizedBox(height: 10),
+                      Text("With FeiraFinder, you can access fairs with confidence and convenience. Whether it's to explore new products, promote your business, or simply enjoy the unique atmosphere of local fairs, this app has everything you need."),
+                    ],
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: Text('Close'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+      child: const Text(
+        "Details About The App",
+        style: TextStyle(color: Colors.white),
+      ),
+    ),
+  );
 }
