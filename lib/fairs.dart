@@ -10,13 +10,16 @@ class Stall {
   final String stallName;
   final String fairName;
   final String category;
+  final String user;
   final List<Product> products;
 
   Stall({
     required this.stallName,
     required this.fairName,
     required this.category,
-    this.products = const [],
+    required this.user,
+    this.products = const [], 
+    
   });
 
   factory Stall.fromMap(Map<String, dynamic> json) {
@@ -29,6 +32,7 @@ class Stall {
       stallName: json["stallname"],
       fairName: json["fairname"],
       category: json["category"],
+      user: json["user"],
       products: products,
     );
   }
@@ -37,6 +41,7 @@ class Stall {
         "stallname": stallName,
         "fairname": fairName,
         "category": category,
+        "user": user,
         "products":
             jsonEncode(products.map((product) => product.toMap()).toList()),
       };

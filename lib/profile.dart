@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_application_1/login/database.dart';
+import 'package:flutter_application_1/login/login.dart';
 import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/main.dart';
 
@@ -27,10 +28,7 @@ class ProfilePage extends StatelessWidget {
               child: ValueListenableBuilder<String?>(
                 valueListenable: usernameNotifier,
                 builder: (context, username, child) {
-                  return Text(
-                    "Profile $username",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  );
+                  return const Text('');
                 },
               ),
             ),
@@ -52,19 +50,24 @@ class ProfilePage extends StatelessWidget {
                         return Column(
                           children: [
                             _buildInfoButton(context, user), // Pass the user object to _buildInfoButton
-                            const SizedBox(height: 20),
-                            _buildDeleteButton(context, user)
+                            const SizedBox(height: 10),
+                            _buildLogOutButton(context),
+                                const SizedBox(height: 10),
+                            _AboutUsButton(context),
+                            const SizedBox(height: 10),
+                            _BuildDetailsAboutTheAppButton(context),
+                            const SizedBox(height: 10),
+                            _buildDeleteButton(context, user),
                           ],
                         );
                       }
                     },
                   ),
                   const SizedBox(height: 20), // Add some space between the buttons
-                  Opacity(
+                  const Opacity(
                     opacity: 1,
                     child: Image(
                       image: AssetImage('lib/assets/LogoFeira.png'),
-                      height: 400,
                     ),
                   ),
                 ],
@@ -81,7 +84,7 @@ class ProfilePage extends StatelessWidget {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => HomePage(username: username)),
+                      MaterialPageRoute(builder: (context) => HomePage(username: username.toString())),
                     );
                   },
                   icon: Icon(Icons.home, color: Colors.white),
@@ -105,49 +108,58 @@ class ProfilePage extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildInfoButton(BuildContext context, Users? user) { // Make user nullable
-    return Container(
-      height: 55,
-      width: MediaQuery.of(context).size.width * .9,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: Colors.black, // Updated color
-      ),
-      child: TextButton(
-        onPressed: () {
-          showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return AlertDialog(
-                title: Text('Informações da conta'),
-                content: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text('Nome: ${user?.name ?? "Unknown"}'), // Handle null user
-                    Text('Nome de usuário: ${user?.usrName ?? "Unknown"}'),
-                    Text('Email: ${user?.usrEmail ?? "Unknown"}'),
+  Widget _buildInfoButton(BuildContext context, Users? user) {
+  final nameController = TextEditingController(text: user?.name);
+  final usernameController = TextEditingController(text: user?.usrName);
+  final emailController = TextEditingController(text: user?.usrEmail);
+  final passwordController = TextEditingController();
+  return Container(
+    height: 55,
+    width: MediaQuery.of(context).size.width * .9,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      color: Colors.black,
+    ),
+    child: TextButton(
+      onPressed: () {
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return Center(
+              child: Container(
+                width: MediaQuery.of(context).size.width * 0.8, // 80% of screen width
+                child: AlertDialog(
+                  title: Text('Account Information'),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min, // To make column height as big as the content
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text('Name: ${user?.name ?? "Unknown"}'),
+                      Text('Username: ${user?.usrName ?? "Unknown"}'),
+                      Text('Email: ${user?.usrEmail ?? "Unknown"}'),
+                    ],
+                  ),
+                  actions: <Widget>[
+                    TextButton(
+                      child: Text('Close'),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                    ),
                   ],
                 ),
-                actions: <Widget>[
-                  TextButton(
-                    child: Text('Fechar'),
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                ],
-              );
-            },
-          );
-        },
-        child: const Text(
-          "Informações da conta",
-          style: TextStyle(color: Colors.white),
-        ),
+              ),
+            );
+          },
+        );
+      },
+      child: const Text(
+        "Account Information",
+        style: TextStyle(color: Colors.white),
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildDeleteButton(BuildContext context, Users? user) {
   return Container(
@@ -198,5 +210,128 @@ class ProfilePage extends StatelessWidget {
     ),
   );
 }
-  
+
+
+  Widget _buildLogOutButton(BuildContext context) {
+    return Container(
+      height: 55,
+      width: MediaQuery.of(context).size.width * .9,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.black, // Updated color
+      ),
+      child: TextButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => LoginScreen()),
+          );
+        },
+        child: const Text(
+          "Log Out",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+    );
+  }
+}
+
+Widget _BuildDetailsAboutTheAppButton(BuildContext context) {
+  return Container(
+    height: 55,
+    width: MediaQuery.of(context).size.width * .9,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      color: Colors.black, // Updated color
+    ),
+    child: TextButton(
+      onPressed: () {
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return Center(
+              child: Container(
+                width: MediaQuery.of(context).size.width * 0.8, // 80% of screen width
+                child: AlertDialog(
+                  title: Text('Details About The App'),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min, // To make column height as big as the content
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                      Text('FeiraFinder is your ultimate companion for exploring and participating in local fairs. With a variety of features, the app makes the experience of discovering, attending, and evaluating fairs more convenient and engaging than ever.'),
+                      SizedBox(height: 10),
+                      Text("With FeiraFinder, you can access fairs with confidence and convenience. Whether it's to explore new products, promote your business, or simply enjoy the unique atmosphere of local fairs, this app has everything you need."),
+                    ],
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: Text('Close'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+      child: const Text(
+        "Details About The App",
+        style: TextStyle(color: Colors.white),
+      ),
+    ),
+  );
+}
+
+
+Widget _AboutUsButton(BuildContext context) {
+  return Container(
+    height: 55,
+    width: MediaQuery.of(context).size.width * .9,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      color: Colors.black, // Updated color
+    ),
+    child: TextButton(
+      onPressed: () {
+        showDialog(
+          context: context,
+          builder: (BuildContext context) {
+            return Center(
+              child: Container(
+                width: MediaQuery.of(context).size.width * 0.8, // 80% of screen width
+                child: AlertDialog(
+                  title: Text('About Us'),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min, // To make column height as big as the content
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text('This App was develop by the students of FEUP, aiming to help local fairs to be more accessible to the population.'),
+                      Text('The main goal is to help the local economy and the local producers to sell their products.'),
+                      Text('Any questions or suggestions, please contact us at: FeiraFinderAPP@gmail.com'),
+                      Text('We hope you enjoy our app!'),
+                    ],
+                  ),
+                  actions: <Widget>[
+                    TextButton(
+                      child: Text('Close'),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+      child: const Text(
+        "About Us",
+        style: TextStyle(color: Colors.white),
+      ),
+    ),
+  );
 }

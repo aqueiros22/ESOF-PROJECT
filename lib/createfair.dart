@@ -6,7 +6,9 @@ import 'package:flutter_application_1/main.dart';
 import 'package:intl/intl.dart';
 
 class CreateFairPage extends StatefulWidget {
-  @override
+  final String username;
+  const CreateFairPage({Key? key, required this.username}) : super(key: key);
+    @override
   _CreateFairPageState createState() => _CreateFairPageState();
 }
 
@@ -41,7 +43,7 @@ class _CreateFairPageState extends State<CreateFairPage> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => HomePage(),
+              builder: (context) => HomePage(username: widget.username),
             ),
           );
         } catch (e) {
@@ -88,91 +90,148 @@ class _CreateFairPageState extends State<CreateFairPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Criar Feira'),
+        title: Text('Create Fair'),
       ),
       body: Form(
         key: _formKey,
         child: Padding(
           padding: const EdgeInsets.all(16.0),
-          child: Column(
+          child: ListView(
             children: <Widget>[
               TextFormField(
-                controller: _fairNameController,
-                decoration: InputDecoration(labelText: 'Nome da Feira'),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Por favor, insira o nome da feira';
-                  }
-                  return null;
-                },
+              controller: _fairNameController,
+              decoration: const InputDecoration(
+                labelText: 'Fair Name',
+                labelStyle: TextStyle(color: Colors.black),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.black),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey),
+                ),
               ),
-              TextFormField(
-                controller: _addressController,
-                decoration: InputDecoration(labelText: 'Endereço'),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Por favor, insira o endereço';
-                  }
-                  return null;
-                },
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Please enter the fair name';
+                }
+                return null;
+              },
+            ),
+            SizedBox(height: 10),
+            TextFormField(
+              controller: _addressController,
+              decoration: const InputDecoration(
+                labelText: 'Address',
+                labelStyle: TextStyle(color: Colors.black),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.black),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey),
+                ),
               ),
-              TextFormField(
-                controller: _durationController,
-                decoration: InputDecoration(labelText: 'Duração'),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Por favor, insira a duração';
-                  }
-                  return null;
-                },
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Please enter the address';
+                }
+                return null;
+              },
+            ),
+            SizedBox(height: 10),
+            TextFormField(
+              controller: _durationController,
+              decoration: const InputDecoration(
+                labelText: 'Duration',
+                labelStyle: TextStyle(color: Colors.black),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.black),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey),
+                ),
               ),
-             TextFormField(
-                controller: _dateController,
-                decoration: InputDecoration(labelText: 'Data'),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Por favor, insira a data';
-                  }
-                  return null;
-                },
-                onTap: () async {
-                  FocusScope.of(context).requestFocus(new FocusNode()); // to prevent opening the onscreen keyboard
-                  final DateTime? pickedDate = await showDatePicker(
-                    context: context,
-                    initialDate: selectedDate,
-                    firstDate: DateTime(2000),
-                    lastDate: DateTime(2100),
-                  );
-                  if (pickedDate != null && pickedDate != selectedDate) {
-                    selectedDate = pickedDate;
-                    _dateController.text = DateFormat('yyyy-MM-dd').format(selectedDate);
-                  }
-                },
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Please enter the duration';
+                }
+                return null;
+              },
+            ),
+            SizedBox(height: 10),
+            TextFormField(
+              controller: _dateController,
+              decoration: const InputDecoration(
+                labelText: 'Date',
+                labelStyle: TextStyle(color: Colors.black),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.black),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey),
+                ),
               ),
-              TextFormField(
-                controller: _startHourController,
-                decoration: InputDecoration(labelText: 'Hora de Início'),
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Por favor, insira a hora de início';
-                  }
-                  return null;
-                },
-                onTap: () async {
-                  FocusScope.of(context).requestFocus(new FocusNode()); // to prevent opening the onscreen keyboard
-                  final TimeOfDay? pickedTime = await showTimePicker(
-                    context: context,
-                    initialTime: selectedTime,
-                  );
-                  if (pickedTime != null && pickedTime != selectedTime) {
-                    selectedTime = pickedTime;
-                    _startHourController.text = '${selectedTime.format(context)}';
-                  }
-                },
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Please enter the date';
+                }
+                return null;
+              },
+              onTap: () async {
+                FocusScope.of(context).requestFocus(new FocusNode());
+                final DateTime? pickedDate = await showDatePicker(
+                  context: context,
+                  initialDate: selectedDate,
+                  firstDate: DateTime(2000),
+                  lastDate: DateTime(2100),
+                );
+                if (pickedDate != null && pickedDate != selectedDate) {
+                  selectedDate = pickedDate;
+                  _dateController.text = DateFormat('yyyy-MM-dd').format(selectedDate);
+                }
+              },
+            ),
+            SizedBox(height: 10),
+            TextFormField(
+              controller: _startHourController,
+              decoration: const InputDecoration(
+                labelText: 'Start Hour',
+                labelStyle: TextStyle(color: Colors.black),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.black),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey),
+                ),
               ),
-              ElevatedButton(
-                onPressed: _addFair,
-                child: Text('Criar Feira'),
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return 'Please enter the start hour';
+                }
+                return null;
+              },
+              onTap: () async {
+                FocusScope.of(context).requestFocus(new FocusNode());
+                final TimeOfDay? pickedTime = await showTimePicker(
+                  context: context,
+                  initialTime: selectedTime,
+                );
+                if (pickedTime != null && pickedTime != selectedTime) {
+                  selectedTime = pickedTime;
+                  _startHourController.text = '${selectedTime.format(context)}';
+                }
+              },
+            ),
+            SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: _addFair,
+                style: ElevatedButton.styleFrom(
+                  foregroundColor: Colors.white, backgroundColor: Colors.black, // Change the text color to white
+                  minimumSize: Size(double.infinity, 50), // Make the button larger
+                ),
+                child: const Text(
+                  'Create Fair',
+                  style: TextStyle(fontSize: 20), // Increase the font size
+                ),
               ),
             ],
           ),

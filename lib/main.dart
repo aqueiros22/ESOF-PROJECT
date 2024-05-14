@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_application_1/addstall.dart';
 import 'package:flutter_application_1/createfair.dart';
 import 'package:flutter_application_1/fairs.dart';
 import 'package:flutter_application_1/fairs_inrange.dart';
@@ -11,12 +10,13 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter_application_1/geoloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() async{
-   WidgetsFlutterBinding.ensureInitialized();
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
   await Supabase.initialize(
     url: 'https://lsblemfihplozkchcigy.supabase.co',
-    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzYmxlbWZpaHBsb3prY2hjaWd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MTUwODExMDMsImV4cCI6MjAzMDY1NzEwM30.l4E2VDsXXREV_oBgtpshur8bfHwrOg3EUe1uAl4Zduo',
+    anonKey:
+        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzYmxlbWZpaHBsb3prY2hjaWd5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3MTUwODExMDMsImV4cCI6MjAzMDY1NzEwM30.l4E2VDsXXREV_oBgtpshur8bfHwrOg3EUe1uAl4Zduo',
   );
   runApp(MyApp());
 }
@@ -32,21 +32,21 @@ class MyApp extends StatelessWidget {
 }
 
 class HomePage extends StatefulWidget {
-  final String? username;
+  final String username;
 
-  const HomePage({Key? key, this.username}) : super(key: key);
+  const HomePage({Key? key, required this.username}) : super(key: key);
 
   @override
   _HomePageState createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  late ValueNotifier<String?> usernameNotifier;
+  late ValueNotifier<String> usernameNotifier;
 
   @override
   void initState() {
     super.initState();
-    usernameNotifier = ValueNotifier<String?>(widget.username);
+    usernameNotifier = ValueNotifier<String>(widget.username);
   }
 
   @override
@@ -72,53 +72,61 @@ class _HomePageState extends State<HomePage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _buildOpenMapButton(context),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 10),
                   _buildCreateFairButton(context),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 10),
                   _buildViewFairsButton(context),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 10),
                   _buildViewInRangeFairsButton(context),
                 ],
               ),
             ),
           ),
-         Container(
-  color: Colors.black,
-  height: 50,
-  child: Row(
-    mainAxisAlignment: MainAxisAlignment.spaceAround,
-    children: [
-      Opacity(
-        opacity: 0.5,
-        child: IconButton(
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) =>
-                      HomePage(username: widget.username)),
-            );
-          },
-          icon: Icon(Icons.home, color: Colors.white),
-        ),
-      ),
-      Opacity(
-        opacity: 1,
-        child: IconButton(
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) =>
-                      ProfilePage(username: widget.username,)), // Replace with your ProfilePage
-            );
-          },
-          icon: Icon(Icons.person, color: Colors.white),
-        ),
-      ),
-    ],
-  ),
-)
+          const SizedBox(height: 20), // Add some space between the buttons
+          const Opacity(
+            opacity: 1,
+            child: Image(
+              image: AssetImage('lib/assets/LogoFeira.png'),
+            ),
+          ),
+          Container(
+            color: Colors.black,
+            height: 50,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Opacity(
+                  opacity: 0.5,
+                  child: IconButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) =>
+                                HomePage(username: widget.username)),
+                      );
+                    },
+                    icon: Icon(Icons.home, color: Colors.white),
+                  ),
+                ),
+                Opacity(
+                  opacity: 1,
+                  child: IconButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => ProfilePage(
+                                  username: widget.username,
+                                )), // Replace with your ProfilePage
+                      );
+                    },
+                    icon: Icon(Icons.person, color: Colors.white),
+                  ),
+                ),
+              ],
+            ),
+          )
         ],
       ),
     );
@@ -136,7 +144,8 @@ class _HomePageState extends State<HomePage> {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => MapScreen()),
+            MaterialPageRoute(
+                builder: (context) => MapScreen(username: widget.username)),
           );
         },
         child: const Text(
@@ -159,7 +168,9 @@ class _HomePageState extends State<HomePage> {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => CreateFairPage()),
+            MaterialPageRoute(
+                builder: (context) =>
+                    CreateFairPage(username: widget.username)),
           );
         },
         child: const Text(
@@ -182,7 +193,9 @@ class _HomePageState extends State<HomePage> {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => FairsListPage()),
+            MaterialPageRoute(
+                builder: (context) =>
+                    FairsListPage(username: usernameNotifier.value)),
           );
         },
         child: const Text(
@@ -208,7 +221,10 @@ class _HomePageState extends State<HomePage> {
             Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (context) => FairsInRangeListPage(range: range)),
+                  builder: (context) => FairsInRangeListPage(
+                        range: range,
+                        username: usernameNotifier.value,
+                      )),
             );
           }
         },
@@ -235,28 +251,49 @@ class _HomePageState extends State<HomePage> {
             keyboardType: TextInputType.number,
           ),
           actions: [
-            TextButton(
-                child: Text('OK'),
-                onPressed: () {
-                  if (rangeController.text.isEmpty) {
-                    // Show a message if the range was not entered
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Please enter a range')),
-                    );
-                  } else {
-                    double range = double.parse(rangeController.text);
-                    Navigator.of(context).pop(range);
-                  }
-                }),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                TextButton(
+                  child: Text('OK'),
+                  onPressed: () {
+                    if (rangeController.text.isEmpty) {
+                      // Show a message if the range was not entered
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Please enter a range')),
+                      );
+                    } else {
+                      try {
+                        double range = double.parse(rangeController.text);
+                        Navigator.of(context).pop(range);
+                      } catch (e) {
+                        // Show a message if the range is not a valid number
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Please enter a valid range')),
+                        );
+                        rangeController.clear();
+                      }
+                    }
+                  },
+                ),
+                TextButton(
+                  child: Text('Cancel'),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            ),
           ],
         );
       },
     );
   }
-
 }
 
 class MapScreen extends StatefulWidget {
+  final String username;
+  const MapScreen({Key? key, required this.username}) : super(key: key);
   @override
   _MapScreenState createState() => _MapScreenState();
 }
