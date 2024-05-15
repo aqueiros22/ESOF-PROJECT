@@ -6,6 +6,7 @@ import 'package:flutter_application_1/fairs_inrange.dart';
 import 'package:flutter_application_1/listfairs.dart';
 import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/profile.dart';
+import 'package:flutter_application_1/reviews.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter_application_1/geoloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -78,6 +79,8 @@ class _HomePageState extends State<HomePage> {
                   _buildViewFairsButton(context),
                   const SizedBox(height: 10),
                   _buildViewInRangeFairsButton(context),
+                  const SizedBox(height: 10),
+                  _buildReviewsButton(context),
                 ],
               ),
             ),
@@ -131,6 +134,32 @@ class _HomePageState extends State<HomePage> {
       ),
     );
   }
+  Widget _buildReviewsButton(BuildContext context) {
+    return Container(
+      height: 55,
+      width: MediaQuery.of(context).size.width * .9,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: Colors.black, // Updated color
+      ),
+      child: TextButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+                builder: (context) => ReviewsPage(username: widget.username)), // Substitua ReviewsPage pela sua página de reviews
+          );
+        },
+        child: const Text(
+          "Reviews",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+    );
+  }
+
+
+
 
   Widget _buildOpenMapButton(BuildContext context) {
     return Container(
@@ -335,7 +364,8 @@ class _MapScreenState extends State<MapScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar
+        (
         centerTitle: false,
         title: const Text("Map"),
       ),
