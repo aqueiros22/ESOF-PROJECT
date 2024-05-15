@@ -212,7 +212,7 @@ class FairDetailsPage extends StatelessWidget {
                           ],
                         ),
                       ),
-                      Positioned(
+                      username == stall.user ? Positioned(
                         top: 8.0,
                         right: 8.0,
                         child: TextButton(
@@ -230,7 +230,7 @@ class FairDetailsPage extends StatelessWidget {
                             ),
                           ),
                         ),
-                      ),
+                      ): Container(),
                     ],
                   ),
                 );
