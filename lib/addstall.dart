@@ -193,7 +193,7 @@ class _AddStallPageState extends State<AddStallPage> {
                         );
                       });
                 } else {
-                  try {
+              
                     // Check if stall with the same name already exists
                     if (widget.fair.stalls.any((stall) =>
                         stall.stallName == _stallNameController.text)) {
@@ -220,7 +220,6 @@ class _AddStallPageState extends State<AddStallPage> {
                         builder: (context) => HomePage(username: widget.username),
                       ),
                     );
-                  } catch (e) {}
                 }
               },
               child: Text('Save Booth'),

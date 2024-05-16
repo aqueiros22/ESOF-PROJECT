@@ -1,7 +1,9 @@
-import 'package:flutter_application_1/login/users.dart';
+import 'package:flutter_application_1/login/login.dart';
+import 'package:flutter_application_1/login/signup.dart';
+import 'package:flutter_application_1/login/database.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/login/login.dart';
+import 'package:flutter_application_1/login/signup.dart';
 
 void main() {
   test('Verify if username and password are empty', () {

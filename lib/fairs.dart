@@ -166,6 +166,12 @@ Future<List<Fairs>> getInRangeFairs(double rangeInKm) async {
         .from('fairs')
         .update(fair.toMap())
         .eq('fairname', fair.fairName);
+    
+
+    var deleteResponse = await supabase
+        .from('stalls')
+        .delete()
+        .eq('fairname', fair.fairName);
 
     for (Stall stall in fair.stalls) {
       var insertResponse = await supabase.from('stalls').insert(stall.toMap());
