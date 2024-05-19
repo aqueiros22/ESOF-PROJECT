@@ -47,6 +47,7 @@ dependencies:
   geocoding: ^2.0.0
   supabase_flutter: ^2.5.2
   shared_preferences: ^2.0.8
+  flutter_spinkit: "^5.1.0"
 
 
 

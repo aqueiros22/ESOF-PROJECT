@@ -195,4 +195,12 @@ Future<List<Fairs>> getInRangeFairs(double rangeInKm) async {
     await geoloc.getPosicao();
     return LatLng(geoloc.latitude, geoloc.longitude);
   }
+  Future<int> updateStall(Stall stall) async {
+  var response = await supabase
+      .from('stalls')
+      .update(stall.toMap())
+      .eq('stallname', stall.stallName);
+
+  return 1;
+}
 }

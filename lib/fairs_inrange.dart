@@ -1,5 +1,5 @@
 import 'dart:math';
-
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/addstall.dart';
 import 'package:flutter_application_1/fairs.dart';
@@ -55,7 +55,15 @@ class _FairsInRangeListPageState extends State<FairsInRangeListPage> {
       future: _getCurrentLocation(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return CircularProgressIndicator();
+          return Container(
+                color: Colors.white,
+                child: Center(
+                  child: SpinKitFadingCircle(
+                    color: Colors.black,
+                    size: 50.0,
+                  ),
+                ),
+              );
         } else if (snapshot.hasError) {
           return Text('Error: ${snapshot.error}');
         } else {
@@ -109,8 +117,9 @@ class _FairsInRangeListPageState extends State<FairsInRangeListPage> {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) =>
-                                          FairDetailsPage(fair: fair, username: usernameNotifier.value),
+                                      builder: (context) => FairDetailsPage(
+                                          fair: fair,
+                                          username: usernameNotifier.value),
                                     ),
                                   );
                                 },
@@ -123,8 +132,7 @@ class _FairsInRangeListPageState extends State<FairsInRangeListPage> {
                             style: TextStyle(fontSize: 18));
                       }
 
-                      // By default, show a loading spinner.
-                      return ClipOval();
+                      return Container();
                     },
                   ),
                 )
@@ -163,8 +171,9 @@ class _FairsInRangeListPageState extends State<FairsInRangeListPage> {
           Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) =>
-                    FavoriteFairsPage(favoriteFairs: favoriteFairs, username: usernameNotifier.value),
+                builder: (context) => FavoriteFairsPage(
+                    favoriteFairs: favoriteFairs,
+                    username: usernameNotifier.value),
               ));
         },
         child: const Text(
@@ -266,7 +275,9 @@ class FairDetailsPage extends StatelessWidget {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => AddStallPage(fair: fair, username: username)),
+            MaterialPageRoute(
+                builder: (context) =>
+                    AddStallPage(fair: fair, username: username)),
           );
         },
         child: const Text(

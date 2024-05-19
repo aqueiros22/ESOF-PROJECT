@@ -5,18 +5,29 @@ import 'package:flutter_application_1/main.dart';
 class Product {
   final String productName;
   double price;
+  double oldPrice;
+  bool isOnSale;
 
-  Product({required this.productName, required this.price});
+  Product({
+    required this.productName, 
+    required this.price, 
+    this.oldPrice = 0.0, 
+    this.isOnSale = false
+  });
 
   factory Product.fromMap(Map<String, dynamic> json) => Product(
-        productName: json["productName"],
-        price: json["price"],
-      );
+    productName: json["productName"],
+    price: json["price"],
+    oldPrice: json["oldPrice"] ?? 0.0,
+    isOnSale: json["isOnSale"] ?? false,
+  );
 
   Map<String, dynamic> toMap() => {
-        "productName": productName,
-        "price": price,
-      };
+    "productName": productName,
+    "price": price,
+    "oldPrice": oldPrice,
+    "isOnSale": isOnSale,
+  };
 }
 
 class AddStallPage extends StatefulWidget {
@@ -38,7 +49,6 @@ class _AddStallPageState extends State<AddStallPage> {
   final List<Product> _products = [];
   late String username;
 
-
   Future<bool> fairExists(String fairName) async {
     final FairsDatabaseHelper db = FairsDatabaseHelper();
     List<Fairs> fairs = await db.getFairs();
@@ -57,8 +67,6 @@ class _AddStallPageState extends State<AddStallPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Add Booth'),
-         
-
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -193,33 +201,32 @@ class _AddStallPageState extends State<AddStallPage> {
                         );
                       });
                 } else {
-              
-                    // Check if stall with the same name already exists
-                    if (widget.fair.stalls.any((stall) =>
-                        stall.stallName == _stallNameController.text)) {
-                      throw 'Stall with the same name already exists';
-                    }
+                  // Check if stall with the same name already exists
+                  if (widget.fair.stalls.any((stall) =>
+                      stall.stallName == _stallNameController.text)) {
+                    throw 'Stall with the same name already exists';
+                  }
 
-                    // Create a new stall and add it to the fair
-                    Stall newStall = Stall(
-                      stallName: _stallNameController.text,
-                      fairName: widget.fair.fairName,
-                      category: _categoryController.text,
-                      user: _userController.text,
-                      products: _products,
-                    );
-                    widget.fair.addStall(newStall);
-                    _stallNameController.clear();
-                    _categoryController.clear();
-                    _productController.clear();
+                  // Create a new stall and add it to the fair
+                  Stall newStall = Stall(
+                    stallName: _stallNameController.text,
+                    fairName: widget.fair.fairName,
+                    category: _categoryController.text,
+                    user: _userController.text,
+                    products: _products,
+                  );
+                  widget.fair.addStall(newStall);
+                  _stallNameController.clear();
+                  _categoryController.clear();
+                  _productController.clear();
 
-                    await FairsDatabaseHelper().updateFair(widget.fair);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => HomePage(username: widget.username),
-                      ),
-                    );
+                  await FairsDatabaseHelper().updateFair(widget.fair);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => HomePage(username: widget.username),
+                    ),
+                  );
                 }
               },
               child: Text('Save Booth'),

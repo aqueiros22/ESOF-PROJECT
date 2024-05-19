@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_1/addstall.dart';
 import 'package:flutter_application_1/fairs.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class FairsListPage extends StatefulWidget {
   final String username;
@@ -28,15 +29,18 @@ class _FairsListPageState extends State<FairsListPage> {
   void loadFavorites(String? userId) async {
     if (userId == null) return;
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    List<String> favoriteFairIds = prefs.getStringList('favoriteFairs_$userId') ?? [];
+    List<String> favoriteFairIds =
+        prefs.getStringList('favoriteFairs_$userId') ?? [];
     List<Fairs> fairs = await futureFairs;
-    favoriteFairs = fairs.where((fair) => favoriteFairIds.contains(fair.fairName)).toList();
+    favoriteFairs =
+        fairs.where((fair) => favoriteFairIds.contains(fair.fairName)).toList();
   }
 
   void saveFavorites(String? userId) async {
     if (userId == null) return;
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    List<String> favoriteFairIds = favoriteFairs.map((fair) => fair.fairName).toList();
+    List<String> favoriteFairIds =
+        favoriteFairs.map((fair) => fair.fairName).toList();
     await prefs.setStringList('favoriteFairs_$userId', favoriteFairIds);
   }
 
@@ -62,17 +66,22 @@ class _FairsListPageState extends State<FairsListPage> {
                       return Card(
                         margin: EdgeInsets.all(8),
                         child: ListTile(
-                          title: Text(fair.fairName, style: TextStyle(fontSize: 20)),
+                          title: Text(fair.fairName,
+                              style: TextStyle(fontSize: 20)),
                           subtitle: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text(' ${fair.location}', style: TextStyle(fontSize: 16)),
-                              Text(' ${fair.date}', style: TextStyle(fontSize: 16)),
+                              Text(' ${fair.location}',
+                                  style: TextStyle(fontSize: 16)),
+                              Text(' ${fair.date}',
+                                  style: TextStyle(fontSize: 16)),
                             ],
                           ),
                           trailing: IconButton(
                             icon: Icon(
-                              isFavorite ? Icons.favorite : Icons.favorite_border,
+                              isFavorite
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
                             ),
                             onPressed: () {
                               setState(() {
@@ -89,7 +98,8 @@ class _FairsListPageState extends State<FairsListPage> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => FairDetailsPage(fair: fair, username: widget.username),
+                                builder: (context) => FairDetailsPage(
+                                    fair: fair, username: widget.username),
                               ),
                             );
                           },
@@ -98,11 +108,15 @@ class _FairsListPageState extends State<FairsListPage> {
                     },
                   );
                 } else if (snapshot.hasError) {
-                  return Text('${snapshot.error}', style: TextStyle(fontSize: 18));
+                  return Text('${snapshot.error}',
+                      style: TextStyle(fontSize: 18));
                 }
 
                 // By default, show a loading spinner.
-                return CircularProgressIndicator();
+                return SpinKitFadingCircle(
+                  color: Colors.black,
+                  size: 50.0,
+                );
               },
             ),
           ),
@@ -124,7 +138,9 @@ class _FairsListPageState extends State<FairsListPage> {
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (context) => FavoriteFairsPage(favoriteFairs: favoriteFairs, username: usernameNotifier.value),
+              builder: (context) => FavoriteFairsPage(
+                  favoriteFairs: favoriteFairs,
+                  username: usernameNotifier.value),
             ),
           );
         },
@@ -194,43 +210,76 @@ class FairDetailsPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(stall.category,
-                                style: TextStyle(fontSize: 18, color: Colors.grey)),
+                                style: TextStyle(
+                                    fontSize: 18, color: Colors.grey)),
                             ListView.builder(
                               shrinkWrap: true,
                               physics: NeverScrollableScrollPhysics(),
                               itemCount: stall.products.length,
                               itemBuilder: (context, index) {
                                 return Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: 16.0),
-                                  child: Text(
-                                    '- ${stall.products[index].productName} | ${stall.products[index].price} €',
-                                    style: TextStyle(fontSize: 16),
-                                  ),
-                                );
+                                    padding:
+                                        EdgeInsets.symmetric(horizontal: 16.0),
+                                    child: Text.rich(
+                                      TextSpan(
+                                        children: <TextSpan>[
+                                          TextSpan(
+                                            text:
+                                                '- ${stall.products[index].productName} | ',
+                                            style: TextStyle(fontSize: 16),
+                                          ),
+                                          if (stall.products[index].isOnSale)
+                                            TextSpan(
+                                              text:
+                                                  '${stall.products[index].oldPrice} €',
+                                                  
+                                              style: TextStyle( fontSize: 16,
+                                                  decoration: TextDecoration
+                                                      .lineThrough),
+
+                                            ),
+                                          if (stall.products[index].isOnSale)
+                                            const TextSpan(
+                                              text: ' -> ',
+                                              style: TextStyle(fontSize: 16),
+                                            ),
+                                          TextSpan(
+                                            text:
+                                                '${stall.products[index].price} €',
+                                                style: TextStyle(fontSize: 16),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  );
                               },
                             ),
                           ],
                         ),
                       ),
-                      username == stall.user ? Positioned(
-                        top: 8.0,
-                        right: 8.0,
-                        child: TextButton(
-                          onPressed: () {
-                            _showPromotionDialog(context, stall);
-                          },
-                          style: ButtonStyle(
-                            backgroundColor: MaterialStateProperty.all<Color>(Colors.black),
-                          ),
-                          child: const Text(
-                            "Promotion",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ): Container(),
+                      username == stall.user
+                          ? Positioned(
+                              top: 8.0,
+                              right: 8.0,
+                              child: TextButton(
+                                onPressed: () {
+                                  _showPromotionDialog(context, stall);
+                                },
+                                style: ButtonStyle(
+                                  backgroundColor:
+                                      MaterialStateProperty.all<Color>(
+                                          Colors.black),
+                                ),
+                                child: const Text(
+                                  "Promotion",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            )
+                          : Container(),
                     ],
                   ),
                 );
@@ -254,7 +303,9 @@ class FairDetailsPage extends StatelessWidget {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => AddStallPage(fair: fair, username: username)),
+            MaterialPageRoute(
+                builder: (context) =>
+                    AddStallPage(fair: fair, username: username)),
           );
         },
         child: const Text(
@@ -267,44 +318,85 @@ class FairDetailsPage extends StatelessWidget {
 
   void _showPromotionDialog(BuildContext context, Stall stall) {
     List<Product> products = stall.products;
-    List<double> newPrices = List.generate(products.length, (index) => products[index].price);
+    List<double> oldPrices =
+        List.generate(products.length, (index) => products[index].price);
+    List<double> newPrices =
+        List.generate(products.length, (index) => products[index].price);
 
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return StatefulBuilder(
           builder: (BuildContext context, StateSetter setState) {
+            List<TextEditingController> controllers = List.generate(
+              products.length,
+              (index) =>
+                  TextEditingController(text: products[index].price.toString()),
+            );
+            final _formKey = GlobalKey<FormState>();
             return AlertDialog(
               title: Text("Update Prices"),
               content: Container(
                 height: 200,
                 width: double.maxFinite,
-                child: ListView.builder(
-                  itemCount: products.length,
-                  itemBuilder: (context, index) {
-                    return ListTile(
-                      title: Text(products[index].productName),
-                      subtitle: TextFormField(
-                        initialValue: products[index].price.toString(),
-                        keyboardType: TextInputType.number,
-                        onChanged: (value) {
-                          newPrices[index] = double.parse(value);
-                        },
-                      ),
-                    );
-                  },
+                child: Form(
+                  key: _formKey,
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: products.length,
+                    itemBuilder: (context, index) {
+                      return ListTile(
+                        title: Text(
+                            '${products[index].productName} | ${products[index].price} €',
+                            style: TextStyle(fontSize: 16)),
+                        subtitle: TextFormField(
+                          controller: controllers[index],
+                          keyboardType: TextInputType.number,
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return 'Please enter a price';
+                            }
+                            final n = num.tryParse(value);
+                            if (n == null) {
+                              return '"$value" is not a valid number';
+                            }
+                            return null;
+                          },
+                          onChanged: (value) {
+                            final n = num.tryParse(value);
+                            if (n != null) {
+                              products[index].oldPrice = products[index].price;
+                              products[index].price = n.toDouble();
+                              products[index].isOnSale =
+                                  products[index].oldPrice >
+                                      products[index].price;
+                            }
+                          },
+                        ),
+                      );
+                    },
+                  ),
                 ),
               ),
               actions: <Widget>[
                 TextButton(
                   child: Text("Save"),
                   onPressed: () {
-                    setState(() {
-                      for (int i = 0; i < products.length; i++) {
-                        products[i].price = newPrices[i];
-                      }
-                    });
-                    Navigator.of(context).pop();
+                    if (_formKey.currentState!.validate()) {
+                      setState(() {
+                        for (int i = 0; i < products.length; i++) {
+                          products[i].price = products[i].price;
+                          products[i].oldPrice = newPrices[i];
+                          products[i].isOnSale =
+                              double.parse(newPrices[i].toString()) >
+                                  double.parse(products[i].price.toString());
+                        }
+                      });
+                      FairsDatabaseHelper().updateStall(stall);
+                      Navigator.of(context).pop();
+                    }
                   },
                 ),
               ],
@@ -320,7 +412,9 @@ class FavoriteFairsPage extends StatefulWidget {
   final List<Fairs> favoriteFairs;
   final String? username;
 
-  const FavoriteFairsPage({Key? key, required this.favoriteFairs, required this.username}) : super(key: key);
+  const FavoriteFairsPage(
+      {Key? key, required this.favoriteFairs, required this.username})
+      : super(key: key);
 
   @override
   _FavoriteFairsPageState createState() => _FavoriteFairsPageState();
@@ -360,7 +454,10 @@ class _FavoriteFairsPageState extends State<FavoriteFairsPage> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => FairDetailsPage(fair: fair, username: user,),
+                    builder: (context) => FairDetailsPage(
+                      fair: fair,
+                      username: user,
+                    ),
                   ),
                 );
               },
