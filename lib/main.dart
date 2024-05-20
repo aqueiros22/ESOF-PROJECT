@@ -4,6 +4,7 @@ import 'package:flutter_application_1/createfair.dart';
 import 'package:flutter_application_1/fairs.dart';
 import 'package:flutter_application_1/fairs_inrange.dart';
 import 'package:flutter_application_1/listfairs.dart';
+import 'package:flutter_application_1/login/login.dart';
 import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/profile.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -27,7 +28,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SignUpHomePage(),
+      home: LoginScreen(),
     );
   }
 }
@@ -53,7 +54,8 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
+      body: SingleChildScrollView(
+        child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           const SizedBox(height: 100), // Add SizedBox to create space
@@ -67,28 +69,31 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
           ),
-          Expanded(
-            child: Center(
+           Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  const SizedBox(height: 10),
                   _buildCreateFairButton(context),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 20),
                   _buildViewFairsButton(context),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 20),
                   _buildViewInRangeFairsButton(context),
                 ],
               ),
             ),
-          ),
-          const SizedBox(height: 20), // Add some space between the buttons
+
+          const SizedBox(height: 40), 
           const Opacity(
             opacity: 1,
             child: Image(
               image: AssetImage('lib/assets/LogoFeira.png'),
             ),
           ),
-          Container(
+        ],
+        ),
+      ),
+    bottomNavigationBar: Container(
             color: Colors.black,
             height: 50,
             child: Row(
@@ -143,8 +148,6 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
           )
-        ],
-      ),
     );
   }
 
@@ -235,13 +238,14 @@ class _HomePageState extends State<HomePage> {
       builder: (context) {
         return AlertDialog(
           title: Text('Enter Range'),
-          content: TextField(
+          content: SingleChildScrollView(
+          child: TextField(
             controller: rangeController,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               labelText: 'Enter range in km',
             ),
             keyboardType: TextInputType.number,
-          ),
+          ),),
           actions: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -348,7 +352,6 @@ class _MapScreenState extends State<MapScreen> {
               ),
               markers: _fairMarkers,
               onTap: (LatLng latLng) {
-                // Você pode adicionar manipuladores de eventos de toque aqui se desejar.
               },
             );
           }

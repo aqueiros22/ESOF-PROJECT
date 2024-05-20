@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/fairs.dart';
 import 'package:flutter_application_1/main.dart';
+import 'package:flutter_application_1/profile.dart';
 
 class Product {
   final String productName;
@@ -66,7 +67,22 @@ class _AddStallPageState extends State<AddStallPage> {
     final _userController = TextEditingController(text: widget.username);
     return Scaffold(
       appBar: AppBar(
-        title: Text('Add Booth'),
+        backgroundColor: Colors.black, // Change the color of the AppBar
+        title: const Text(
+          'Add Booth',
+          style: TextStyle(
+            fontSize: 24,
+            color: Colors.white, // Change the color of the text
+            fontWeight: FontWeight.bold, // Make the text bold
+          ),
+        ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+        elevation: 0, // Remove the shadow under the AppBar
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
@@ -74,23 +90,23 @@ class _AddStallPageState extends State<AddStallPage> {
           children: <Widget>[
             TextField(
               controller: _stallNameController,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Booth Name',
                 border: OutlineInputBorder(),
               ),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             TextField(
               controller: _categoryController,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Category',
                 border: OutlineInputBorder(),
               ),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             TextField(
               controller: _productController,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Product Name',
                 border: OutlineInputBorder(),
               ),
@@ -98,17 +114,17 @@ class _AddStallPageState extends State<AddStallPage> {
             SizedBox(height: 10),
             TextField(
               controller: _priceController,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 labelText: 'Product Price',
                 border: OutlineInputBorder(),
               ),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 foregroundColor: Colors.white,
                 backgroundColor: Colors.black, // foreground
-                padding: EdgeInsets.symmetric(horizontal: 50, vertical: 20),
+                padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
               ),
               onPressed: () async {
                 if (_priceController.text.isEmpty ||
@@ -230,6 +246,59 @@ class _AddStallPageState extends State<AddStallPage> {
                 }
               },
               child: Text('Save Booth'),
+            ),
+          ],
+        ),
+      ),
+       bottomNavigationBar: Container(
+        color: Colors.black,
+        height: 50,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            HomePage(username: widget.username)),
+                  );
+                },
+                icon: const Icon(Icons.home, color: Colors.white),
+              ),
+            ),
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => MapScreen(
+                              username: widget.username,
+                            )),
+                  );
+                },
+                icon: const Icon(Icons.map, color: Colors.white),
+              ),
+            ),
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => ProfilePage(
+                              username: widget.username,
+                            )),
+                  );
+                },
+                icon: const Icon(Icons.person, color: Colors.white),
+              ),
             ),
           ],
         ),

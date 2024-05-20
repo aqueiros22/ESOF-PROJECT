@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/addstall.dart';
 import 'package:flutter_application_1/fairs.dart';
+import 'package:flutter_application_1/main.dart';
+import 'package:flutter_application_1/profile.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
@@ -47,11 +49,9 @@ class _FairsListPageState extends State<FairsListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('List of Fairs', style: TextStyle(fontSize: 24)),
-      ),
       body: Column(
         children: [
+          SizedBox(height: 50),
           _buildViewFavouriteFairsButton(context),
           Expanded(
             child: FutureBuilder<List<Fairs>>(
@@ -64,19 +64,33 @@ class _FairsListPageState extends State<FairsListPage> {
                       Fairs fair = snapshot.data![index];
                       bool isFavorite = favoriteFairs.contains(fair);
                       return Card(
-                        margin: EdgeInsets.all(8),
-                        child: ListTile(
-                          title: Text(fair.fairName,
-                              style: TextStyle(fontSize: 20)),
-                          subtitle: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(' ${fair.location}',
-                                  style: TextStyle(fontSize: 16)),
-                              Text(' ${fair.date}',
-                                  style: TextStyle(fontSize: 16)),
-                            ],
-                          ),
+                          margin: EdgeInsets.all(8),
+                          child: ListTile(
+                            title: Text(fair.fairName, style: TextStyle(fontSize: 20)),
+                            subtitle: Row(
+                              children: [
+                                Expanded(
+                                  flex:2,
+                                  child: Text(
+                                    ' ${fair.location}', 
+                                    style: TextStyle(fontSize: 16),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        ' ${fair.date}', 
+                                        style: TextStyle(fontSize: 16),
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           trailing: IconButton(
                             icon: Icon(
                               isFavorite
@@ -113,7 +127,7 @@ class _FairsListPageState extends State<FairsListPage> {
                 }
 
                 // By default, show a loading spinner.
-                return SpinKitFadingCircle(
+                return const SpinKitFadingCircle(
                   color: Colors.black,
                   size: 50.0,
                 );
@@ -121,6 +135,59 @@ class _FairsListPageState extends State<FairsListPage> {
             ),
           ),
         ],
+      ),
+      bottomNavigationBar: Container(
+        color: Colors.black,
+        height: 50,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            HomePage(username: widget.username)),
+                  );
+                },
+                icon: Icon(Icons.home, color: Colors.white),
+              ),
+            ),
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => MapScreen(
+                              username: widget.username,
+                            )),
+                  );
+                },
+                icon: Icon(Icons.map, color: Colors.white),
+              ),
+            ),
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => ProfilePage(
+                              username: widget.username,
+                            )),
+                  );
+                },
+                icon: Icon(Icons.person, color: Colors.white),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -163,11 +230,23 @@ class FairDetailsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(fair.fairName, style: TextStyle(fontSize: 24)),
+        backgroundColor: Colors.black,
+        title: Text(
+          fair.fairName,
+          style: const TextStyle(
+            fontSize: 24,
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(
+            Icons.arrow_back_ios_rounded,
+            color: Colors.white,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
+        elevation: 0,
       ),
       body: SafeArea(
         child: Padding(
@@ -218,40 +297,39 @@ class FairDetailsPage extends StatelessWidget {
                               itemCount: stall.products.length,
                               itemBuilder: (context, index) {
                                 return Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 16.0),
-                                    child: Text.rich(
-                                      TextSpan(
-                                        children: <TextSpan>[
+                                  padding:
+                                      EdgeInsets.symmetric(horizontal: 16.0),
+                                  child: Text.rich(
+                                    TextSpan(
+                                      children: <TextSpan>[
+                                        TextSpan(
+                                          text:
+                                              '- ${stall.products[index].productName} | ',
+                                          style: TextStyle(fontSize: 16),
+                                        ),
+                                        if (stall.products[index].isOnSale)
                                           TextSpan(
                                             text:
-                                                '- ${stall.products[index].productName} | ',
+                                                '${stall.products[index].oldPrice} €',
+                                            style: TextStyle(
+                                                fontSize: 16,
+                                                decoration:
+                                                    TextDecoration.lineThrough),
+                                          ),
+                                        if (stall.products[index].isOnSale)
+                                          const TextSpan(
+                                            text: ' -> ',
                                             style: TextStyle(fontSize: 16),
                                           ),
-                                          if (stall.products[index].isOnSale)
-                                            TextSpan(
-                                              text:
-                                                  '${stall.products[index].oldPrice} €',
-                                                  
-                                              style: TextStyle( fontSize: 16,
-                                                  decoration: TextDecoration
-                                                      .lineThrough),
-
-                                            ),
-                                          if (stall.products[index].isOnSale)
-                                            const TextSpan(
-                                              text: ' -> ',
-                                              style: TextStyle(fontSize: 16),
-                                            ),
-                                          TextSpan(
-                                            text:
-                                                '${stall.products[index].price} €',
-                                                style: TextStyle(fontSize: 16),
-                                          ),
-                                        ],
-                                      ),
+                                        TextSpan(
+                                          text:
+                                              '${stall.products[index].price} €',
+                                          style: TextStyle(fontSize: 16),
+                                        ),
+                                      ],
                                     ),
-                                  );
+                                  ),
+                                );
                               },
                             ),
                           ],
@@ -286,6 +364,58 @@ class FairDetailsPage extends StatelessWidget {
               }).toList(),
             ],
           ),
+        ),
+      ),
+      bottomNavigationBar: Container(
+        color: Colors.black,
+        height: 50,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => HomePage(username: username)),
+                  );
+                },
+                icon: Icon(Icons.home, color: Colors.white),
+              ),
+            ),
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => MapScreen(
+                              username: username,
+                            )),
+                  );
+                },
+                icon: Icon(Icons.map, color: Colors.white),
+              ),
+            ),
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => ProfilePage(
+                              username: username,
+                            )),
+                  );
+                },
+                icon: Icon(Icons.person, color: Colors.white),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -399,6 +529,12 @@ class FairDetailsPage extends StatelessWidget {
                     }
                   },
                 ),
+                TextButton(
+                  child: const Text("Cancel"),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                ),
               ],
             );
           },
@@ -433,37 +569,123 @@ class _FavoriteFairsPageState extends State<FavoriteFairsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Favourite Fairs', style: TextStyle(fontSize: 24)),
+        backgroundColor: Colors.black,
+        title: const Text(
+          'Favourite Fairs',
+          style: TextStyle(
+            fontSize: 24,
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        leading: IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios_rounded,
+            color: Colors.white,
+          ),
+          onPressed: () => Navigator.pop(context),
+        ),
+        elevation: 0,
       ),
       body: ListView.builder(
         itemCount: widget.favoriteFairs.length,
         itemBuilder: (context, index) {
           Fairs fair = widget.favoriteFairs[index];
+          
           return Card(
-            margin: EdgeInsets.all(8),
-            child: ListTile(
-              title: Text(fair.fairName, style: TextStyle(fontSize: 20)),
-              subtitle: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(' ${fair.location}', style: TextStyle(fontSize: 16)),
-                  Text(' ${fair.date}', style: TextStyle(fontSize: 16)),
-                ],
-              ),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => FairDetailsPage(
-                      fair: fair,
-                      username: user,
-                    ),
+                margin: EdgeInsets.all(8),
+                child: ListTile(
+                  title: Text(
+                    fair.fairName, 
+                    style: TextStyle(fontSize: 20),
+                    overflow: TextOverflow.ellipsis,
                   ),
-                );
-              },
-            ),
-          );
+                  subtitle: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Flexible(
+                        flex: 2,
+                        child: Text(
+                          ' ${fair.location}', 
+                          style: TextStyle(fontSize: 16),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      Flexible(
+                        child: Text(
+                          ' ${fair.date}', 
+                          style: TextStyle(fontSize: 16),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => FairDetailsPage(
+                          fair: fair,
+                          username: user,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              );
         },
+      ),
+      bottomNavigationBar: Container(
+        color: Colors.black,
+        height: 50,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => HomePage(username: user)),
+                  );
+                },
+                icon: Icon(Icons.home, color: Colors.white),
+              ),
+            ),
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => MapScreen(
+                              username: user,
+                            )),
+                  );
+                },
+                icon: Icon(Icons.map, color: Colors.white),
+              ),
+            ),
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => ProfilePage(
+                              username: user,
+                            )),
+                  );
+                },
+                icon: Icon(Icons.person, color: Colors.white),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
