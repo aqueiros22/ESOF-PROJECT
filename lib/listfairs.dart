@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_application_1/addstall.dart';
 import 'package:flutter_application_1/fairs.dart';
 import 'package:flutter_application_1/main.dart';
@@ -45,155 +48,193 @@ class _FairsListPageState extends State<FairsListPage> {
         favoriteFairs.map((fair) => fair.fairName).toList();
     await prefs.setStringList('favoriteFairs_$userId', favoriteFairIds);
   }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: [
-          SizedBox(height: 50),
-          _buildViewFavouriteFairsButton(context),
-          Expanded(
-            child: FutureBuilder<List<Fairs>>(
-              future: futureFairs,
-              builder: (context, snapshot) {
-                if (snapshot.hasData) {
-                  return ListView.builder(
-                    itemCount: snapshot.data!.length,
-                    itemBuilder: (context, index) {
-                      Fairs fair = snapshot.data![index];
-                      bool isFavorite = favoriteFairs.contains(fair);
-                      return Card(
-                          margin: EdgeInsets.all(8),
-                          child: ListTile(
-                            title: Text(fair.fairName, style: TextStyle(fontSize: 20)),
-                            subtitle: Row(
-                              children: [
-                                Expanded(
-                                  flex:2,
-                                  child: Text(
-                                    ' ${fair.location}', 
-                                    style: TextStyle(fontSize: 16),
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                Expanded(
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      Text(
-                                        ' ${fair.date}', 
-                                        style: TextStyle(fontSize: 16),
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          trailing: IconButton(
-                            icon: Icon(
-                              isFavorite
-                                  ? Icons.favorite
-                                  : Icons.favorite_border,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                if (isFavorite) {
-                                  favoriteFairs.remove(fair);
-                                } else {
-                                  favoriteFairs.add(fair);
-                                }
-                                saveFavorites(usernameNotifier.value);
-                              });
-                            },
+@override
+Widget build(BuildContext context) {
+  return Scaffold(
+    appBar: AppBar(
+      backgroundColor: Colors.black,
+      title: const Text(
+        'Fairs',
+        style: TextStyle(
+          fontSize: 24,
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+      elevation: 0,
+ 
+    ),
+    body: Column(
+      children: [
+        SizedBox(height: 10),
+        _buildViewFavouriteFairsButton(context),
+        Expanded(
+          child: FutureBuilder<List<Fairs>>(
+            future: futureFairs,
+            builder: (context, snapshot) {
+              if (snapshot.hasData) {
+                return ListView.builder(
+                  itemCount: snapshot.data!.length,
+                  itemBuilder: (context, index) {
+                    Fairs fair = snapshot.data![index];
+                    bool isFavorite = favoriteFairs.contains(fair);
+                    SizedBox(height: 50);
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => FairDetailsPage(fair: fair, username: widget.username ),
                           ),
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => FairDetailsPage(
-                                    fair: fair, username: widget.username),
+                        );
+                      },
+                      child: Card(
+                      elevation: 4,
+                      margin: EdgeInsets.all(8),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0),
+                      ),
+                      child: Column(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.vertical(top: Radius.circular(0)),
+                            child: Container(
+                              width: double.infinity,
+                              height: 200,
+                              child: Image.network(
+                                fair.imgurl,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, exception, stackTrace) {
+                                  print('Image network error: $exception');
+                                  return Icon(Icons.error, color: Colors.red);
+                                },
                               ),
-                            );
-                          },
-                        ),
-                      );
-                    },
-                  );
-                } else if (snapshot.hasError) {
-                  return Text('${snapshot.error}',
-                      style: TextStyle(fontSize: 18));
-                }
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(left: 10, right: 10, top: 0, bottom: 1),
+                            child: ListTile(
+                              contentPadding: EdgeInsets.only(left: 5, right: 10, top: 0, bottom: 10),
+                              title: Text(
+                                ' ${fair.fairName}',
+                                style: TextStyle(fontSize: 16),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              subtitle: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Flexible(
+                                    flex: 2,
+                                    child: Text(
+                                      ' ${fair.location}',
+                                      style: TextStyle(fontSize: 16),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  Flexible(
+                                    child: Text(
+                                      ' ${fair.date}',
+                                      style: TextStyle(fontSize: 16),
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              trailing: IconButton(
+                                icon: Icon(
+                                  isFavorite ? Icons.favorite : Icons.favorite_border,
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    if (isFavorite) {
+                                      favoriteFairs.remove(fair);
+                                    } else {
+                                      favoriteFairs.add(fair);
+                                    }
+                                    saveFavorites(usernameNotifier.value);
+                                  });
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ));
+                  },
+                );
+              } else if (snapshot.hasError) {
+                return Text('${snapshot.error}', style: TextStyle(fontSize: 18));
+              }
 
-                // By default, show a loading spinner.
-                return const SpinKitFadingCircle(
-                  color: Colors.black,
-                  size: 50.0,
+              // By default, show a loading spinner.
+              return const SpinKitFadingCircle(
+                color: Colors.black,
+                size: 50.0,
+              );
+            },
+          ),
+        ),
+      ],
+    ),
+    bottomNavigationBar: Container(
+      color: Colors.black,
+      height: 50,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          Opacity(
+            opacity: 1,
+            child: IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => HomePage(username: widget.username)),
                 );
               },
+              icon: Icon(Icons.home, color: Colors.white),
+            ),
+          ),
+          Opacity(
+            opacity: 1,
+            child: IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => MapScreen(username: widget.username)),
+                );
+              },
+              icon: Icon(Icons.map, color: Colors.white),
+            ),
+          ),
+          Opacity(
+            opacity: 1,
+            child: IconButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => ProfilePage(username: widget.username)),
+                );
+              },
+              icon: Icon(Icons.person, color: Colors.white),
             ),
           ),
         ],
       ),
-      bottomNavigationBar: Container(
-        color: Colors.black,
-        height: 50,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            Opacity(
-              opacity: 1,
-              child: IconButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) =>
-                            HomePage(username: widget.username)),
-                  );
-                },
-                icon: Icon(Icons.home, color: Colors.white),
-              ),
-            ),
-            Opacity(
-              opacity: 1,
-              child: IconButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => MapScreen(
-                              username: widget.username,
-                            )),
-                  );
-                },
-                icon: Icon(Icons.map, color: Colors.white),
-              ),
-            ),
-            Opacity(
-              opacity: 1,
-              child: IconButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => ProfilePage(
-                              username: widget.username,
-                            )),
-                  );
-                },
-                icon: Icon(Icons.person, color: Colors.white),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+    ),
+  );
+}
+
 
   Widget _buildViewFavouriteFairsButton(BuildContext context) {
-    return Container(
+    return Column(
+    children: [
+    Container(
       height: 55,
       width: MediaQuery.of(context).size.width * .9,
       decoration: BoxDecoration(
@@ -216,6 +257,9 @@ class _FairsListPageState extends State<FairsListPage> {
           style: TextStyle(color: Colors.white),
         ),
       ),
+    ),
+      SizedBox(height: 10),
+    ],
     );
   }
 }
@@ -261,11 +305,24 @@ class FairDetailsPage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Container(
+                        width: double.infinity,
+                        height: 200,
+                        child: Image.network(
+                          fair.imgurl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, exception, stackTrace) {
+                            print('Image network error: $exception');
+                            return Icon(Icons.error, color: Colors.red);
+                          },
+                        ),
+                      ),
+                      SizedBox(height: 10),
                       Text('${fair.location}', style: TextStyle(fontSize: 18)),
                       SizedBox(height: 5),
                       Text('${fair.date}', style: TextStyle(fontSize: 18)),
                       SizedBox(height: 5),
-                      Text('${fair.duration}', style: TextStyle(fontSize: 18)),
+                      Text('Duration: ${fair.duration}', style: TextStyle(fontSize: 18)),
                       SizedBox(height: 5),
                       Text('${fair.startHour}', style: TextStyle(fontSize: 18)),
                     ],
@@ -591,48 +648,66 @@ class _FavoriteFairsPageState extends State<FavoriteFairsPage> {
         itemCount: widget.favoriteFairs.length,
         itemBuilder: (context, index) {
           Fairs fair = widget.favoriteFairs[index];
-          
+
           return Card(
-                margin: EdgeInsets.all(8),
-                child: ListTile(
-                  title: Text(
-                    fair.fairName, 
-                    style: TextStyle(fontSize: 20),
-                    overflow: TextOverflow.ellipsis,
+            margin: EdgeInsets.all(8),
+            child: InkWell(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => FairDetailsPage(
+                      fair: fair,
+                      username: user,
+                    ),
                   ),
-                  subtitle: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Flexible(
-                        flex: 2,
-                        child: Text(
-                          ' ${fair.location}', 
-                          style: TextStyle(fontSize: 16),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      Flexible(
-                        child: Text(
-                          ' ${fair.date}', 
-                          style: TextStyle(fontSize: 16),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
+                );
+              },
+              child: Column(
+                children: [
+                  Container(
+                    width: double.infinity,
+                    height: 200,
+                    child: Image.network(
+                      fair.imgurl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, exception, stackTrace) {
+                        print('Image network error: $exception');
+                        return Icon(Icons.error, color: Colors.red);
+                      },
+                    ),
                   ),
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => FairDetailsPage(
-                          fair: fair,
-                          username: user,
+                  ListTile(
+                    title: Text(
+                      fair.fairName,
+                      style: TextStyle(fontSize: 20),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Flexible(
+                          flex: 2,
+                          child: Text(
+                            ' ${fair.location}',
+                            style: TextStyle(fontSize: 16),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                      ),
-                    );
-                  },
-                ),
-              );
+                        Flexible(
+                          child: Text(
+                            ' ${fair.date}',
+                            style: TextStyle(fontSize: 16),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
         },
       ),
       bottomNavigationBar: Container(

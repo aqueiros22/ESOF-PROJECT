@@ -20,6 +20,7 @@ class _CreateFairPageState extends State<CreateFairPage> {
   final _durationController = TextEditingController();
   final _dateController = TextEditingController();
   final _startHourController = TextEditingController();
+  final _imgurlController = TextEditingController();
 
   Future<void> _addFair() async {
     if (_formKey.currentState!.validate()) {
@@ -39,6 +40,7 @@ class _CreateFairPageState extends State<CreateFairPage> {
               startHour: _startHourController.text,
               date: _dateController.text,
               location: _addressController.text,
+              imgurl: _imgurlController.text,
             ),
           );
           Navigator.push(
@@ -237,6 +239,20 @@ class _CreateFairPageState extends State<CreateFairPage> {
                   _startHourController.text = '${selectedTime.format(context)}';
                 }
               },
+            ),
+            SizedBox(height: 10),
+            TextFormField(
+              controller: _imgurlController,
+              decoration: const InputDecoration(
+                labelText: 'Image URL',
+                labelStyle: TextStyle(color: Colors.black),
+                enabledBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.black),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: Colors.grey),
+                ),
+              ),
             ),
             SizedBox(height: 10),
             ElevatedButton(

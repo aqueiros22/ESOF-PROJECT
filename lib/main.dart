@@ -54,100 +54,68 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: <Widget>[
-          const SizedBox(height: 100), // Add SizedBox to create space
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Text(
-              'Hi, ${widget.username ?? "Guest"}',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-           Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const SizedBox(height: 10),
-                  _buildCreateFairButton(context),
-                  const SizedBox(height: 20),
-                  _buildViewFairsButton(context),
-                  const SizedBox(height: 20),
-                  _buildViewInRangeFairsButton(context),
-                ],
-              ),
-            ),
-
-          const SizedBox(height: 40), 
-          const Opacity(
-            opacity: 1,
-            child: Image(
-              image: AssetImage('lib/assets/LogoFeira.png'),
-            ),
-          ),
-        ],
-        ),
-      ),
-    bottomNavigationBar: Container(
-            color: Colors.black,
-            height: 50,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Opacity(
-                  opacity: 0.5,
-                  child: IconButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) =>
-                                HomePage(username: widget.username)),
-                      );
-                    },
-                    icon: Icon(Icons.home, color: Colors.white),
+      backgroundColor: Colors.grey[200],
+      body: Center(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.all(10.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                const SizedBox(height: 100), 
+                Text(
+                  'Hi, ${widget.username ?? "Guest"}',
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
                   ),
                 ),
-                Opacity(
+                const SizedBox(height: 20),
+                _buildCreateFairButton(context),
+                const SizedBox(height: 20),
+                _buildViewFairsButton(context),
+                const SizedBox(height: 20),
+                _buildViewInRangeFairsButton(context),
+                const SizedBox(height: 40), 
+                const Opacity(
                   opacity: 1,
-                  child: IconButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => MapScreen(
-                            username: widget.username,
-                          ),
-                        ),
-                      );
-                    },
-                    icon: Icon(Icons.map, color: Colors.white),
-                  ),
-                ),
-                Opacity(
-                  opacity: 1,
-                  child: IconButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => ProfilePage(
-                            username: widget.username,
-                          ),
-                        ),
-                      );
-                    },
-                    icon: Icon(Icons.person, color: Colors.white),
+                  child: Image(
+                    image: AssetImage('lib/assets/LogoFeira.png'),
                   ),
                 ),
               ],
             ),
-          )
+          ),
+        ),
+      ),
+      bottomNavigationBar: Container(
+        color: Colors.black,
+        height: 50,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            _buildIconButton(Icons.home, 0.5, HomePage(username: widget.username)),
+            _buildIconButton(Icons.map, 1, MapScreen(username: widget.username)),
+            _buildIconButton(Icons.person, 1, ProfilePage(username: widget.username)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildIconButton(IconData icon, double opacity, Widget page) {
+    return Opacity(
+      opacity: opacity,
+      child: IconButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => page),
+          );
+        },
+        icon: Icon(icon, color: Colors.white),
+      ),
     );
   }
 
@@ -239,13 +207,14 @@ class _HomePageState extends State<HomePage> {
         return AlertDialog(
           title: Text('Enter Range'),
           content: SingleChildScrollView(
-          child: TextField(
-            controller: rangeController,
-            decoration: const InputDecoration(
-              labelText: 'Enter range in km',
+            child: TextField(
+              controller: rangeController,
+              decoration: const InputDecoration(
+                labelText: 'Enter range in km',
+              ),
+              keyboardType: TextInputType.number,
             ),
-            keyboardType: TextInputType.number,
-          ),),
+          ),
           actions: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -335,9 +304,11 @@ class _MapScreenState extends State<MapScreen> {
         future: _getCurrentLocation(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(child: SpinKitFadingCircle(
-                  color: Colors.black,
-                  size: 50.0,));
+            return Center(
+                child: SpinKitFadingCircle(
+              color: Colors.black,
+              size: 50.0,
+            ));
           } else if (snapshot.hasError) {
             return Center(child: Text('Error: ${snapshot.error}'));
           } else {
@@ -351,8 +322,7 @@ class _MapScreenState extends State<MapScreen> {
                 zoom: 11.5,
               ),
               markers: _fairMarkers,
-              onTap: (LatLng latLng) {
-              },
+              onTap: (LatLng latLng) {},
             );
           }
         },

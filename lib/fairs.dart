@@ -18,8 +18,7 @@ class Stall {
     required this.fairName,
     required this.category,
     required this.user,
-    this.products = const [], 
-    
+    this.products = const [],
   });
 
   factory Stall.fromMap(Map<String, dynamic> json) {
@@ -55,6 +54,7 @@ class Fairs {
   final String startHour;
   final String date;
   final String location;
+  final String imgurl;
   List<Stall> stalls;
 
   Fairs({
@@ -65,6 +65,7 @@ class Fairs {
     required this.startHour,
     required this.date,
     required this.location,
+    this.imgurl = '',
     List<Stall>? stalls,
   }) : this.stalls = stalls ?? [];
 
@@ -76,6 +77,7 @@ class Fairs {
         startHour: json["starthour"],
         date: json["date"],
         location: json["location"],
+        imgurl: json["imgurl"],
 
         // The stalls field will be populated later from the Stalls table
       );
@@ -88,9 +90,10 @@ class Fairs {
         "starthour": startHour,
         "date": date,
         "location": location,
+        "imgurl": imgurl,
         // The stalls field is not included because it will be stored in the Stalls table
       };
-      void addStall(Stall stall) {
+  void addStall(Stall stall) {
     stalls.add(stall);
   }
 }
@@ -101,77 +104,79 @@ class FairsDatabaseHelper {
   Future<int> addFair(Fairs fair) async {
     var response = await supabase.from('fairs').insert(fair.toMap());
 
-
     return 1;
   }
 
- Future<List<Fairs>> getFairs() async {
-  var response = await supabase.from('fairs').select();
-  List<Fairs> fairs = (response as List).map((e) => Fairs.fromMap(e)).toList();
+  Future<List<Fairs>> getFairs() async {
+    var response = await supabase.from('fairs').select();
+    List<Fairs> fairs =
+        (response as List).map((e) => Fairs.fromMap(e)).toList();
 
-  for (Fairs fair in fairs) {
-    var stallsResponse = await supabase.from('stalls').select().eq('fairname', fair.fairName);
-      List<Stall> stalls = (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
+    for (Fairs fair in fairs) {
+      var stallsResponse =
+          await supabase.from('stalls').select().eq('fairname', fair.fairName);
+      List<Stall> stalls =
+          (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
       fair.stalls = stalls;
+    }
+
+    return fairs;
   }
 
-  return fairs;
-}
-Future<List<Fairs>> getInRangeFairs(double rangeInKm) async {
-  var response = await supabase.from('fairs').select();
+  Future<List<Fairs>> getInRangeFairs(double rangeInKm) async {
+    var response = await supabase.from('fairs').select();
 
-  List<Fairs> fairs =
-      (response as List).map((e) => Fairs.fromMap(e)).toList();
-  LatLng currentLocation = await _getCurrentLocation();
-  double myLatitude = currentLocation.latitude;
-  double myLongitude = currentLocation.longitude;
+    List<Fairs> fairs =
+        (response as List).map((e) => Fairs.fromMap(e)).toList();
+    LatLng currentLocation = await _getCurrentLocation();
+    double myLatitude = currentLocation.latitude;
+    double myLongitude = currentLocation.longitude;
 
-  // Create a list of fairs with their distances
-  List<Map<String, dynamic>> fairsWithDistances = fairs.map((fair) {
-    double fairLatitude = fair.lat;
-    double fairLongitude = fair.lng;
+    // Create a list of fairs with their distances
+    List<Map<String, dynamic>> fairsWithDistances = fairs.map((fair) {
+      double fairLatitude = fair.lat;
+      double fairLongitude = fair.lng;
 
-    // Calculate the distance using the Haversine formula
-    double distance = calculateDistance(
-        myLatitude, myLongitude, fairLatitude, fairLongitude);
+      // Calculate the distance using the Haversine formula
+      double distance = calculateDistance(
+          myLatitude, myLongitude, fairLatitude, fairLongitude);
 
-    return {
-      'fair': fair,
-      'distance': distance,
-    };
-  }).toList();
+      return {
+        'fair': fair,
+        'distance': distance,
+      };
+    }).toList();
 
-  // Filter the fairs based on the distance and sort them by distance
-  fairsWithDistances = fairsWithDistances
-      .where((fairWithDistance) => fairWithDistance['distance'] <= rangeInKm)
-      .toList()
+    // Filter the fairs based on the distance and sort them by distance
+    fairsWithDistances = fairsWithDistances
+        .where((fairWithDistance) => fairWithDistance['distance'] <= rangeInKm)
+        .toList()
       ..sort((a, b) => a['distance'].compareTo(b['distance']));
 
-  // Update the fairs list with the sorted fairs
-  fairs = fairs = fairsWithDistances.map((fairWithDistance) => fairWithDistance['fair'] as Fairs).toList();
+    // Update the fairs list with the sorted fairs
+    fairs = fairs = fairsWithDistances
+        .map((fairWithDistance) => fairWithDistance['fair'] as Fairs)
+        .toList();
 
-  for (Fairs fair in fairs) {
-    var stallsResponse =
-        await supabase.from('stalls').select().eq('fairname', fair.fairName);
+    for (Fairs fair in fairs) {
+      var stallsResponse =
+          await supabase.from('stalls').select().eq('fairname', fair.fairName);
 
-    fair.stalls =
-        (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
+      fair.stalls =
+          (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
+    }
+
+    return fairs;
   }
-
-  return fairs;
-}
 
   Future<int> updateFair(Fairs fair) async {
     var response = await supabase
         .from('fairs')
         .update(fair.toMap())
         .eq('fairname', fair.fairName);
-    
 
-    var deleteResponse = await supabase
-        .from('stalls')
-        .delete()
-        .eq('fairname', fair.fairName);
+    var deleteResponse =
+        await supabase.from('stalls').delete().eq('fairname', fair.fairName);
 
     for (Stall stall in fair.stalls) {
       var insertResponse = await supabase.from('stalls').insert(stall.toMap());
@@ -195,12 +200,13 @@ Future<List<Fairs>> getInRangeFairs(double rangeInKm) async {
     await geoloc.getPosicao();
     return LatLng(geoloc.latitude, geoloc.longitude);
   }
-  Future<int> updateStall(Stall stall) async {
-  var response = await supabase
-      .from('stalls')
-      .update(stall.toMap())
-      .eq('stallname', stall.stallName);
 
-  return 1;
-}
+  Future<int> updateStall(Stall stall) async {
+    var response = await supabase
+        .from('stalls')
+        .update(stall.toMap())
+        .eq('stallname', stall.stallName);
+
+    return 1;
+  }
 }
