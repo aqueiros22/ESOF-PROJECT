@@ -6,6 +6,7 @@ import 'package:flutter_application_1/fairs_inrange.dart';
 import 'package:flutter_application_1/listfairs.dart';
 import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/profile.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter_application_1/geoloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -71,8 +72,6 @@ class _HomePageState extends State<HomePage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _buildOpenMapButton(context),
-                  const SizedBox(height: 10),
                   _buildCreateFairButton(context),
                   const SizedBox(height: 10),
                   _buildViewFairsButton(context),
@@ -116,9 +115,26 @@ class _HomePageState extends State<HomePage> {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => ProfilePage(
-                                  username: widget.username,
-                                )), // Replace with your ProfilePage
+                          builder: (context) => MapScreen(
+                            username: widget.username,
+                          ),
+                        ),
+                      );
+                    },
+                    icon: Icon(Icons.map, color: Colors.white),
+                  ),
+                ),
+                Opacity(
+                  opacity: 1,
+                  child: IconButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ProfilePage(
+                            username: widget.username,
+                          ),
+                        ),
                       );
                     },
                     icon: Icon(Icons.person, color: Colors.white),
@@ -128,30 +144,6 @@ class _HomePageState extends State<HomePage> {
             ),
           )
         ],
-      ),
-    );
-  }
-
-  Widget _buildOpenMapButton(BuildContext context) {
-    return Container(
-      height: 55,
-      width: MediaQuery.of(context).size.width * .9,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: Colors.black, // Updated color
-      ),
-      child: TextButton(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-                builder: (context) => MapScreen(username: widget.username)),
-          );
-        },
-        child: const Text(
-          "Open Map",
-          style: TextStyle(color: Colors.white),
-        ),
       ),
     );
   }
@@ -335,15 +327,13 @@ class _MapScreenState extends State<MapScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: false,
-        title: const Text("Map"),
-      ),
       body: FutureBuilder(
         future: _getCurrentLocation(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(child: CircularProgressIndicator());
+            return Center(child: SpinKitFadingCircle(
+                  color: Colors.black,
+                  size: 50.0,));
           } else if (snapshot.hasError) {
             return Center(child: Text('Error: ${snapshot.error}'));
           } else {
@@ -363,6 +353,59 @@ class _MapScreenState extends State<MapScreen> {
             );
           }
         },
+      ),
+      bottomNavigationBar: Container(
+        color: Colors.black,
+        height: 50,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            HomePage(username: widget.username)),
+                  );
+                },
+                icon: Icon(Icons.home, color: Colors.white),
+              ),
+            ),
+            Opacity(
+              opacity: 0.5,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => MapScreen(
+                              username: widget.username,
+                            )),
+                  );
+                },
+                icon: Icon(Icons.map, color: Colors.white),
+              ),
+            ),
+            Opacity(
+              opacity: 1,
+              child: IconButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => ProfilePage(
+                              username: widget.username,
+                            )),
+                  );
+                },
+                icon: Icon(Icons.person, color: Colors.white),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

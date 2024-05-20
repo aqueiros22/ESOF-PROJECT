@@ -90,6 +90,22 @@ class ProfilePage extends StatelessWidget {
                   icon: Icon(Icons.home, color: Colors.white),
                 ),
                 Opacity(
+                  opacity: 1,
+                  child: IconButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => MapScreen(
+                                  username: username.toString(),
+                                ),
+                                ),
+                      );
+                    },
+                    icon: Icon(Icons.map, color: Colors.white),
+                  ),
+                ),
+                Opacity(
                   opacity: 0.5,
                   child: IconButton(
                     onPressed: () {
