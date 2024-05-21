@@ -3,7 +3,6 @@ import 'package:flutter_application_1/main.dart';
 import 'package:flutter_application_1/profile.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/addstall.dart';
 import 'package:flutter_application_1/fairs.dart';
 import 'package:flutter_application_1/geoloc.dart';
 import 'package:flutter_application_1/listfairs.dart';
@@ -59,7 +58,7 @@ class _FairsInRangeListPageState extends State<FairsInRangeListPage> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return Container(
                 color: Colors.white,
-                child: Center(
+                child: const Center(
                   child: SpinKitFadingCircle(
                     color: Colors.black,
                     size: 50.0,

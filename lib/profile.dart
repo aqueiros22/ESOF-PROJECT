@@ -128,10 +128,6 @@ class ProfilePage extends StatelessWidget {
   }
   
   Widget _buildInfoButton(BuildContext context, Users? user) {
-  final nameController = TextEditingController(text: user?.name);
-  final usernameController = TextEditingController(text: user?.usrName);
-  final emailController = TextEditingController(text: user?.usrEmail);
-  final passwordController = TextEditingController();
   return Container(
     height: 55,
     width: MediaQuery.of(context).size.width * .9,

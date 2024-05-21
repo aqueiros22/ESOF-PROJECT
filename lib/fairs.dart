@@ -124,6 +124,7 @@ class FairsDatabaseHelper {
   final supabase = Supabase.instance.client;
 
   Future<int> addFair(Fairs fair) async {
+    // ignore: unused_local_variable
     var response = await supabase.from('fairs').insert(fair.toMap());
 
     return 1;
@@ -192,15 +193,18 @@ class FairsDatabaseHelper {
   }
 
   Future<int> updateFair(Fairs fair) async {
+    // ignore: unused_local_variable
     var response = await supabase
         .from('fairs')
         .update(fair.toMap())
         .eq('fairname', fair.fairName);
 
+    // ignore: unused_local_variable
     var deleteResponse =
         await supabase.from('stalls').delete().eq('fairname', fair.fairName);
 
     for (Stall stall in fair.stalls) {
+      // ignore: unused_local_variable
       var insertResponse = await supabase.from('stalls').insert(stall.toMap());
     }
 
@@ -224,6 +228,7 @@ class FairsDatabaseHelper {
   }
 
   Future<int> updateStall(Stall stall) async {
+    // ignore: unused_local_variable
     var response = await supabase
         .from('stalls')
         .update(stall.toMap())
@@ -232,6 +237,7 @@ class FairsDatabaseHelper {
     return 1;
   }
   Future<int> addReview(Review review) async {
+    // ignore: unused_local_variable
     var response = await supabase.from('reviews').insert(review.toMap());
     return 1;
   }
