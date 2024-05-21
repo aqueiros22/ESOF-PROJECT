@@ -1,16 +1,20 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_application_1/createfair.dart';
 import 'package:flutter_application_1/fairs.dart';
 import 'package:flutter_application_1/fairs_inrange.dart';
 import 'package:flutter_application_1/listfairs.dart';
 import 'package:flutter_application_1/login/login.dart';
-import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/profile.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:flutter_application_1/geoloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter_application_1/directions.dart';
+import 'package:flutter_application_1/directions2.dart';
+
+
+
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -54,88 +58,89 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[200],
-      body: Center(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.all(10.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: <Widget>[
-                const SizedBox(height: 100), 
-                Text(
-                  'Hi, ${widget.username ?? "Guest"}',
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
+        backgroundColor: Colors.grey[200],
+        body: Center(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.all(10.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: <Widget>[
+                  const SizedBox(height: 100),
+                  Text(
+                    'Hi, ${widget.username}',
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 20),
-                _buildCreateFairButton(context),
-                const SizedBox(height: 20),
-                _buildViewFairsButton(context),
-                const SizedBox(height: 20),
-                _buildViewInRangeFairsButton(context),
-                const SizedBox(height: 40), 
-                const Opacity(
-                  opacity: 1,
-                  child: Image(
-                    image: AssetImage('lib/assets/LogoFeira.png'),
+                  const SizedBox(height: 20),
+                  _buildCreateFairButton(context),
+                  const SizedBox(height: 20),
+                  _buildViewFairsButton(context),
+                  const SizedBox(height: 20),
+                  _buildViewInRangeFairsButton(context),
+                  const SizedBox(height: 40),
+                  const Opacity(
+                    opacity: 1,
+                    child: Image(
+                      image: AssetImage('lib/assets/LogoFeira.png'),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
-      ),
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: Colors.black,
-        selectedItemColor: Colors.white,
-        unselectedItemColor: Colors.grey,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.map),
-            label: 'Map',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
-        ],
-        onTap: (index) {
-          switch (index) {
-            case 0:
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => HomePage(username: widget.username),
-                ),
-              );
-              break;
-            case 1:
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => MapScreen(username: widget.username),
-                ),
-              );
-              break;
-            case 2:
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => ProfilePage(username: widget.username),
-                ),
-              );
-              break;
-          }
-        },
-      ));
+        bottomNavigationBar: BottomNavigationBar(
+          backgroundColor: Colors.black,
+          selectedItemColor: Colors.white,
+          unselectedItemColor: Colors.grey,
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.home),
+              label: 'Home',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.map),
+              label: 'Map',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.person),
+              label: 'Profile',
+            ),
+          ],
+          onTap: (index) {
+            switch (index) {
+              case 0:
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => HomePage(username: widget.username),
+                  ),
+                );
+                break;
+              case 1:
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => MapScreen(username: widget.username),
+                  ),
+                );
+                break;
+              case 2:
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        ProfilePage(username: widget.username),
+                  ),
+                );
+                break;
+            }
+          },
+        ));
   }
 
   Widget _buildCreateFairButton(BuildContext context) {
@@ -283,10 +288,13 @@ class MapScreen extends StatefulWidget {
 }
 
 class _MapScreenState extends State<MapScreen> {
+  // ignore: unused_field
   GoogleMapController? _googleMapController;
   Set<Marker> _fairMarkers = {};
   final FairsDatabaseHelper _databaseHelper = FairsDatabaseHelper();
 
+  final DirectionsRepository _directionsRepository = DirectionsRepository(dio: Dio());
+  Directions? _directions;
   @override
   void initState() {
     super.initState();
@@ -295,12 +303,14 @@ class _MapScreenState extends State<MapScreen> {
 
   Future<void> _loadFairsFromDatabase() async {
     List<Fairs> fairs = await _databaseHelper.getFairs();
+    Set<Marker> markers = await _getFairMarkers(fairs);
     setState(() {
-      _fairMarkers = _getFairMarkers(fairs);
+      _fairMarkers = markers;
     });
   }
 
-  Set<Marker> _getFairMarkers(List<Fairs> fairs) {
+
+  Future<Set<Marker>> _getFairMarkers(List<Fairs> fairs) async {
     Set<Marker> markers = {};
     for (Fairs fair in fairs) {
       markers.add(
@@ -310,11 +320,22 @@ class _MapScreenState extends State<MapScreen> {
           infoWindow: InfoWindow(
             title: fair.fairName,
           ),
+          onTap: () {
+            _getDirections(LatLng(fair.lat, fair.lng));
+          },
         ),
       );
     }
     return markers;
   }
+Future<void> _getDirections(LatLng destination) async {
+    final directions = await _directionsRepository.fetchRoute(
+      startPoint: await _getCurrentLocation(),
+      endPoint: destination,
+    );
+    setState(() => _directions = directions);
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -323,7 +344,7 @@ class _MapScreenState extends State<MapScreen> {
         future: _getCurrentLocation(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(
+            return const Center(
                 child: SpinKitFadingCircle(
               color: Colors.black,
               size: 50.0,
@@ -341,7 +362,19 @@ class _MapScreenState extends State<MapScreen> {
                 zoom: 11.5,
               ),
               markers: _fairMarkers,
-              onTap: (LatLng latLng) {},
+              myLocationEnabled: true,
+              polylines: _directions != null
+                  ? {
+                      Polyline(
+                        polylineId: const PolylineId('overview_polyline'),
+                        points: _directions!.polylinePoints
+                            .map((e) => LatLng(e.latitude, e.longitude))
+                            .toList(),
+                        color: Colors.blue,
+                        width: 5,
+                      ),
+                    }
+                  : {}
             );
           }
         },
