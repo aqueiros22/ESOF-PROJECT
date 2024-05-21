@@ -74,56 +74,59 @@ class ProfilePage extends StatelessWidget {
               ),
             ),
           ),
-          Container(
-            color: Colors.black,
-            height: 50,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                IconButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => HomePage(username: username.toString())),
-                    );
-                  },
-                  icon: Icon(Icons.home, color: Colors.white),
-                ),
-                Opacity(
-                  opacity: 1,
-                  child: IconButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => MapScreen(
-                                  username: username.toString(),
-                                ),
-                                ),
-                      );
-                    },
-                    icon: Icon(Icons.map, color: Colors.white),
-                  ),
-                ),
-                Opacity(
-                  opacity: 0.5,
-                  child: IconButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => ProfilePage(username: username, user: user)),
-                      );
-                    },
-                    icon: Icon(Icons.person, color: Colors.white),
-                  ),
-                ),
-              ],
-            ),
+        ],
+      ),
+        bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Colors.black,
+        selectedItemColor: Colors.white,
+        unselectedItemColor: Colors.grey,
+        currentIndex: 2,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.map),
+            label: 'Map',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
+        onTap: (index) {
+          switch (index) {
+            case 0:
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => HomePage(username: username.toString()),
+                ),
+              );
+              break;
+            case 1:
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => MapScreen(username: username.toString()),
+                ),
+              );
+              break;
+            case 2:
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => ProfilePage(username: username.toString()),
+                ),
+              );
+              break;
+          }
+        },
       ),
     );
   }
+  
   Widget _buildInfoButton(BuildContext context, Users? user) {
   final nameController = TextEditingController(text: user?.name);
   final usernameController = TextEditingController(text: user?.usrName);

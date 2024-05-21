@@ -162,58 +162,53 @@ class _FairsInRangeListPageState extends State<FairsInRangeListPage> {
                 )
               ]
               ),
-              bottomNavigationBar: Container(
-                color: Colors.black,
-                height: 50,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    Opacity(
-                      opacity: 1,
-                      child: IconButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => HomePage(username: widget.username)),
-                          );
-                        },
-                        icon: Icon(Icons.home, color: Colors.white),
-                      ),
-                    ),
-                    Opacity(
-                      opacity: 1,
-                      child: IconButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => MapScreen(
-                                      username: widget.username,
-                                    )),
-                          );
-                        },
-                        icon: Icon(Icons.map, color: Colors.white),
-                      ),
-                    ),
-                    Opacity(
-                      opacity: 1,
-                      child: IconButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => ProfilePage(
-                                      username: widget.username,
-                                    ),
-                                  ),
-                          );
-                        },
-                        icon: Icon(Icons.person, color: Colors.white),
-                      ),
-                    ),
-                  ],
-                ),
+              bottomNavigationBar: BottomNavigationBar(
+                backgroundColor: Colors.black,
+                selectedItemColor: Colors.white,
+                unselectedItemColor: Colors.grey,
+                currentIndex: 0,
+                items: const [
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.home),
+                    label: 'Home',
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.map),
+                    label: 'Map',
+                  ),
+                  BottomNavigationBarItem(
+                    icon: Icon(Icons.person),
+                    label: 'Profile',
+                  ),
+                ],
+                onTap: (index) {
+                  switch (index) {
+                    case 0:
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => HomePage(username: widget.username),
+                        ),
+                      );
+                      break;
+                    case 1:
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => MapScreen(username: widget.username),
+                        ),
+                      );
+                      break;
+                    case 2:
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => ProfilePage(username: widget.username),
+                        ),
+                      );
+                      break;
+                  }
+                },
               ),
             );
         }

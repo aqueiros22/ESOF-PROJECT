@@ -97,7 +97,29 @@ class Fairs {
     stalls.add(stall);
   }
 }
+class Review {
+  final String stallName;
+  final int value;
+  final String message;
 
+  Review({
+    required this.stallName,
+    required this.value,
+    required this.message,
+  });
+
+  factory Review.fromMap(Map<String, dynamic> json) => Review(
+        stallName: json["stallname"],
+        value: json["value"],
+        message: json["message"],
+      );
+
+  Map<String, dynamic> toMap() => {
+        "stallname": stallName,
+        "value": value,
+        "message": message,
+      };
+}
 class FairsDatabaseHelper {
   final supabase = Supabase.instance.client;
 
@@ -147,13 +169,13 @@ class FairsDatabaseHelper {
       };
     }).toList();
 
-    // Filter the fairs based on the distance and sort them by distance
+
     fairsWithDistances = fairsWithDistances
         .where((fairWithDistance) => fairWithDistance['distance'] <= rangeInKm)
         .toList()
       ..sort((a, b) => a['distance'].compareTo(b['distance']));
 
-    // Update the fairs list with the sorted fairs
+  
     fairs = fairs = fairsWithDistances
         .map((fairWithDistance) => fairWithDistance['fair'] as Fairs)
         .toList();
@@ -209,4 +231,27 @@ class FairsDatabaseHelper {
 
     return 1;
   }
+  Future<int> addReview(Review review) async {
+    var response = await supabase.from('reviews').insert(review.toMap());
+    return 1;
+  }
+
+  Future<List<Review>> getReviews(String stallName) async {
+    var response = await supabase.from('reviews').select().eq('stallname', stallName);
+    List<Review> reviews = (response as List).map((e) => Review.fromMap(e)).toList();
+    return reviews;
+  }
+  Future<double> getAverageReview(String stallName) async {
+  var response = await supabase.from('reviews').select().eq('stallname', stallName);
+  List<Review> reviews = (response as List).map((e) => Review.fromMap(e)).toList();
+
+  if (reviews.isEmpty) {
+    return 0.0;
+  }
+
+  double sum = reviews.fold(0, (previous, current) => previous + current.value);
+  double average = sum / reviews.length;
+
+  return double.parse((average).toStringAsFixed(1));
+}
 }
