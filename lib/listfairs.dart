@@ -390,7 +390,7 @@ class FairDetailsPage extends StatelessWidget {
                             username == stall.user
                                 ? Align(
                                     alignment: Alignment.centerRight,
-                                    child: TextButton(
+                                     child: TextButton(
                                       onPressed: () {
                                         _showPromotionDialog(context, stall);
                                       },
@@ -517,71 +517,64 @@ class FairDetailsPage extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                         Row(
-                          children: [
-                            Expanded(
-                              child: ElevatedButton.icon(
-                                onPressed: () {
-                                  if (username.toString() != stall.user) {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) => CreateReviewPage(
-                                          stallId: stall.stallName,
-                                          username: username,
-                                        ),
-                                      ),
-                                    );
-                                  } else {
-                                    showDialog(
-                                      context: context,
-                                      builder: (context) => AlertDialog(
-                                        title: const Text('Error'),
-                                        content: const Text(
-                                            'You cannot create a review for your own booth.'),
-                                        actions: <Widget>[
-                                          TextButton(
-                                            child: const Text('OK'),
-                                            onPressed: () {
-                                              Navigator.of(context).pop();
-                                            },
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  }
-                                },
-                                icon: const Icon(Icons.create),
-                                label: const Text('Create Review'),
-                                style: ElevatedButton.styleFrom(
-                                  foregroundColor: Colors.black,
-                                  textStyle: const TextStyle(fontSize: 16),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 16),
-                            Expanded(
-                              child: ElevatedButton.icon(
-                                onPressed: () {
+                        children: [
+                          Expanded(
+                            child: ElevatedButton.icon(
+                              onPressed: () {
+                                if (username.toString() == stall.user) {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => ViewReviewsPage(
+                                      builder: (context) => EditStallPage(
+                                        stall: stall,
+                                        username: username,
+                                      ),
+                                    ),
+                                  );
+                                } else {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => CreateReviewPage(
                                         stallId: stall.stallName,
                                         username: username,
                                       ),
                                     ),
                                   );
-                                },
-                                icon: const Icon(Icons.reviews),
-                                label: const Text('View Reviews'),
-                                style: ElevatedButton.styleFrom(
-                                  foregroundColor: Colors.black,
-                                  textStyle: const TextStyle(fontSize: 16),
-                                ),
+                                }
+                              },
+                              icon: const Icon(Icons.create),
+                              label: Text(username.toString() == stall.user ? 'Edit Booth' : 'Create Review'),
+                              style: ElevatedButton.styleFrom(
+                                foregroundColor: Colors.black,
+                                textStyle: const TextStyle(fontSize: 16),
                               ),
                             ),
-                          ],
-                        ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: ElevatedButton.icon(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => ViewReviewsPage(
+                                      stallId: stall.stallName,
+                                      username: username,
+                                    ),
+                                  ),
+                                );
+                              },
+                              icon: const Icon(Icons.reviews),
+                              label: const Text('View Reviews'),
+                              style: ElevatedButton.styleFrom(
+                                foregroundColor: Colors.black,
+                                textStyle: const TextStyle(fontSize: 16),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                       ],
                     ),
                   ),
@@ -692,7 +685,7 @@ class FairDetailsPage extends StatelessWidget {
                   autovalidateMode: AutovalidateMode.onUserInteraction,
                   child: ListView.builder(
                     shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
+                    physics: ScrollPhysics(),
                     itemCount: products.length,
                     itemBuilder: (context, index) {
                       return ListTile(
@@ -938,125 +931,127 @@ class _CreateReviewPageState extends State<CreateReviewPage> {
   final _messageController = TextEditingController();
   int _rating = 0;
 
- @override
-Widget build(BuildContext context) {
-  return Scaffold(
-    appBar: AppBar(
-      backgroundColor: Colors.black,
-      title: const Text(
-        'Create Review',
-        style: TextStyle(
-          fontSize: 24,
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        title: const Text(
+          'Create Review',
+          style: TextStyle(
+            fontSize: 24,
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
         ),
-      ),
-      leading: IconButton(
-        icon: const Icon(
-          Icons.arrow_back_ios_rounded,
-          color: Colors.white,
+        leading: IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios_rounded,
+            color: Colors.white,
+          ),
+          onPressed: () => Navigator.pop(context),
         ),
-        onPressed: () => Navigator.pop(context),
+        elevation: 0,
       ),
-      elevation: 0,
-    ),
-    body: SingleChildScrollView(
-      child: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Text(
-                  'Create Review for ${widget.stallId}',
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 20),
-                TextFormField(
-                  controller: _messageController,
-                  cursorColor: Colors.black,
-                  style: TextStyle(color: Colors.black),
-                  decoration: const InputDecoration(
-                    labelText: 'Message',
-                    hintStyle: TextStyle(color: Colors.black),
-                    border: OutlineInputBorder(),
-                    focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.black),
+      body: SingleChildScrollView(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: <Widget>[
+                  Text(
+                    'Create Review for ${widget.stallId}',
+                    style: const TextStyle(
+                        fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 20),
+                  TextFormField(
+                    controller: _messageController,
+                    cursorColor: Colors.black,
+                    style: TextStyle(color: Colors.black),
+                    decoration: const InputDecoration(
+                      labelText: 'Message',
+                      hintStyle: TextStyle(color: Colors.black),
+                      border: OutlineInputBorder(),
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: BorderSide(color: Colors.black),
+                      ),
                     ),
-                  ),
-                  maxLines: null,
-                  keyboardType: TextInputType.multiline,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Please enter a message';
-                    }
-                    return null;
-                  },
-                ),
-                SizedBox(height: 20),
-                RatingBar.builder(
-                  minRating: 1,
-                  direction: Axis.horizontal,
-                  allowHalfRating: false,
-                  itemCount: 5,
-                  itemPadding: EdgeInsets.symmetric(horizontal: 4.0),
-                  itemBuilder: (context, _) => const Icon(
-                    Icons.star,
-                    color: Colors.amber,
-                  ),
-                  onRatingUpdate: (rating) {
-                    setState(() {
-                      _rating = rating.toInt();
-                    });
-                  },
-                ),
-                const SizedBox(height: 20),
-                Container(
-                height: 55,
-                width: MediaQuery.of(context).size.width * .9,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(8),
-                  color: Colors.black,
-                ),
-                child: TextButton(
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      if (_rating == 0) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Please select a rating')),
-                        );
-                      } else {
-                        var review = Review(
-                          stallName: widget.stallId,
-                          value: _rating,
-                          message: _messageController.text,
-                        );
-                        FairsDatabaseHelper().addReview(review);
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => HomePage(
-                              username: widget.username,
-                            ),
-                          ),
-                        );
+                    maxLines: null,
+                    keyboardType: TextInputType.multiline,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter a message';
                       }
-                    }
-                  },
-                  child: const Text(
-                    'Submit',
-                    style: TextStyle(color: Colors.white),
+                      return null;
+                    },
                   ),
-                ),
-              )
-              ],
+                  SizedBox(height: 20),
+                  RatingBar.builder(
+                    minRating: 1,
+                    direction: Axis.horizontal,
+                    allowHalfRating: false,
+                    itemCount: 5,
+                    itemPadding: EdgeInsets.symmetric(horizontal: 4.0),
+                    itemBuilder: (context, _) => const Icon(
+                      Icons.star,
+                      color: Colors.amber,
+                    ),
+                    onRatingUpdate: (rating) {
+                      setState(() {
+                        _rating = rating.toInt();
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 20),
+                  Container(
+                    height: 55,
+                    width: MediaQuery.of(context).size.width * .9,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      color: Colors.black,
+                    ),
+                    child: TextButton(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          if (_rating == 0) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                  content: Text('Please select a rating')),
+                            );
+                          } else {
+                            var review = Review(
+                              stallName: widget.stallId,
+                              value: _rating,
+                              message: _messageController.text,
+                            );
+                            FairsDatabaseHelper().addReview(review);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => HomePage(
+                                  username: widget.username,
+                                ),
+                              ),
+                            );
+                          }
+                        }
+                      },
+                      child: const Text(
+                        'Submit',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  )
+                ],
+              ),
             ),
           ),
         ),
       ),
-    ),
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.black,
         selectedItemColor: Colors.white,
@@ -1158,9 +1153,29 @@ class _ViewReviewsPageState extends State<ViewReviewsPage> {
             return ListView.builder(
               itemCount: snapshot.data!.length,
               itemBuilder: (context, index) {
-                return ListTile(
-                  title: Text('Rating: ${snapshot.data![index].value}'),
-                  subtitle: Text(snapshot.data![index].message),
+                return Card(
+                  margin: EdgeInsets.all(8.0),
+                  child: ListTile(
+                    title: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: [
+                            Text('${snapshot.data![index].value}'),
+                            const Icon(Icons.star, color: Colors.amber),
+                          ],
+                        ),
+                        Text(snapshot.data![index].stallName),
+                      ],
+                    ),
+                    subtitle: Text(
+                      snapshot.data![index].message,
+                      style: TextStyle(
+                        fontSize: 16.0,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ),
                 );
               },
             );

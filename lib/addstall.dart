@@ -92,7 +92,11 @@ class _AddStallPageState extends State<AddStallPage> {
               controller: _stallNameController,
               decoration: const InputDecoration(
                 labelText: 'Booth Name',
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: Colors.black,
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 10),
@@ -100,7 +104,11 @@ class _AddStallPageState extends State<AddStallPage> {
               controller: _categoryController,
               decoration: const InputDecoration(
                 labelText: 'Category',
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: Colors.black,
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 10),
@@ -108,7 +116,11 @@ class _AddStallPageState extends State<AddStallPage> {
               controller: _productController,
               decoration: const InputDecoration(
                 labelText: 'Product Name',
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: Colors.black,
+                ),
+                ),
               ),
             ),
             SizedBox(height: 10),
@@ -116,17 +128,23 @@ class _AddStallPageState extends State<AddStallPage> {
               controller: _priceController,
               decoration: const InputDecoration(
                 labelText: 'Product Price',
-                border: OutlineInputBorder(),
+                border: OutlineInputBorder(
+                  borderSide: BorderSide(
+                    color: Colors.black,
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 10),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                foregroundColor: Colors.white,
-                backgroundColor: Colors.black, // foreground
-                padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 20),
+            Container(
+              height: 55,
+              width: MediaQuery.of(context).size.width * .9,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: Colors.black, // Updated color
               ),
-              onPressed: () async {
+              child: TextButton(
+                onPressed: () async {
                 if (_priceController.text.isEmpty ||
                     _productController.text.isEmpty ||
                     _categoryController.text.isEmpty ||
@@ -177,7 +195,11 @@ class _AddStallPageState extends State<AddStallPage> {
                   _priceController.clear();
                 }
               },
-              child: Text('Add Product'),
+                child: const Text(
+                  "Add Product",
+                  style: TextStyle(color: Colors.white),
+                ),
+              ),
             ),
             SizedBox(height: 5),
             ListView.builder(
@@ -192,12 +214,14 @@ class _AddStallPageState extends State<AddStallPage> {
               },
             ),
             SizedBox(height: 5),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                foregroundColor: Colors.white,
-                backgroundColor: Colors.black, // foreground
-                padding: EdgeInsets.symmetric(horizontal: 50, vertical: 20),
-              ),
+            Container(
+            height: 55,
+            width: MediaQuery.of(context).size.width * .9,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              color: Colors.black, // Updated color
+            ),
+            child: TextButton(
               onPressed: () async {
                 if (_products.isEmpty) {
                   showDialog(
@@ -217,13 +241,12 @@ class _AddStallPageState extends State<AddStallPage> {
                         );
                       });
                 } else {
-                  // Check if stall with the same name already exists
                   if (widget.fair.stalls.any((stall) =>
                       stall.stallName == _stallNameController.text)) {
                     throw 'Stall with the same name already exists';
                   }
 
-                  // Create a new stall and add it to the fair
+
                   Stall newStall = Stall(
                     stallName: _stallNameController.text,
                     fairName: widget.fair.fairName,
@@ -236,7 +259,7 @@ class _AddStallPageState extends State<AddStallPage> {
                   _categoryController.clear();
                   _productController.clear();
 
-                  await FairsDatabaseHelper().updateFair(widget.fair);
+                  await FairsDatabaseHelper().updateFair(widget.fair, newStall);
                   Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -245,8 +268,12 @@ class _AddStallPageState extends State<AddStallPage> {
                   );
                 }
               },
-              child: Text('Save Booth'),
+              child: const Text(
+                "Save Booth",
+                style: TextStyle(color: Colors.white),
+              ),
             ),
+          )
           ],
         ),
       ),
@@ -254,6 +281,7 @@ class _AddStallPageState extends State<AddStallPage> {
         backgroundColor: Colors.black,
         selectedItemColor: Colors.white,
         unselectedItemColor: Colors.grey,
+        currentIndex: 1,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
@@ -274,7 +302,7 @@ class _AddStallPageState extends State<AddStallPage> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => HomePage(username: username),
+                  builder: (context) => HomePage(username: username.toString()),
                 ),
               );
               break;
@@ -282,7 +310,8 @@ class _AddStallPageState extends State<AddStallPage> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => MapScreen(username: username),
+                  builder: (context) =>
+                      MapScreen(username: username.toString()),
                 ),
               );
               break;
@@ -290,7 +319,8 @@ class _AddStallPageState extends State<AddStallPage> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => ProfilePage(username: username),
+                  builder: (context) =>
+                      ProfilePage(username: username.toString()),
                 ),
               );
               break;

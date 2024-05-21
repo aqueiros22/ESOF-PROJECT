@@ -30,118 +30,141 @@ void main() async {
 class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       debugShowCheckedModeBanner: false,
       home: LoginScreen(),
     );
   }
 }
 
+
+
 class HomePage extends StatefulWidget {
   final String username;
 
-  const HomePage({Key? key, required this.username}) : super(key: key);
+  HomePage({required this.username});
 
   @override
   _HomePageState createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  late ValueNotifier<String> usernameNotifier;
-
-  @override
-  void initState() {
-    super.initState();
-    usernameNotifier = ValueNotifier<String>(widget.username);
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: Colors.grey[200],
-        body: Center(
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.all(10.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: <Widget>[
-                  const SizedBox(height: 100),
-                  Text(
-                    'Hi, ${widget.username}',
-                    style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: Text(
+          'Welcome ${widget.username}',
+          style: const TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        
+        centerTitle: true,
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Colors.black, Colors.black],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+        ),
+      ),
+      backgroundColor: Colors.grey[200],
+      body: Center(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.all(20.0),
+            child: Card(
+              elevation: 5,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(20.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: <Widget>[
+                    const SizedBox(height: 120),
+
+                    const SizedBox(height: 30),
+                    _buildCreateFairButton(context),
+                    const SizedBox(height: 20),
+                    _buildViewFairsButton(context),
+                    const SizedBox(height: 20),
+                    _buildViewInRangeFairsButton(context),
+                    const SizedBox(height: 40),
+                    const Opacity(
+                      opacity: 1,
+                      child: Image(
+                        image: AssetImage('lib/assets/LogoFeira.png'),
+                        width: 150,
+                        height: 150,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 20),
-                  _buildCreateFairButton(context),
-                  const SizedBox(height: 20),
-                  _buildViewFairsButton(context),
-                  const SizedBox(height: 20),
-                  _buildViewInRangeFairsButton(context),
-                  const SizedBox(height: 40),
-                  const Opacity(
-                    opacity: 1,
-                    child: Image(
-                      image: AssetImage('lib/assets/LogoFeira.png'),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
         ),
-        bottomNavigationBar: BottomNavigationBar(
-          backgroundColor: Colors.black,
-          selectedItemColor: Colors.white,
-          unselectedItemColor: Colors.grey,
-          items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home),
-              label: 'Home',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.map),
-              label: 'Map',
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(Icons.person),
-              label: 'Profile',
-            ),
-          ],
-          onTap: (index) {
-            switch (index) {
-              case 0:
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => HomePage(username: widget.username),
-                  ),
-                );
-                break;
-              case 1:
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => MapScreen(username: widget.username),
-                  ),
-                );
-                break;
-              case 2:
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) =>
-                        ProfilePage(username: widget.username),
-                  ),
-                );
-                break;
-            }
-          },
-        ));
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: Colors.black,
+        selectedItemColor: Colors.white,
+        unselectedItemColor: Colors.grey,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.map),
+            label: 'Map',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+        ],
+        onTap: (index) {
+          switch (index) {
+            case 0:
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => HomePage(username: widget.username),
+                ),
+              );
+              break;
+            case 1:
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => MapScreen(username: widget.username),
+                ),
+              );
+              break;
+            case 2:
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      ProfilePage(username: widget.username),
+                ),
+              );
+              break;
+          }
+        },
+      ),
+    );
   }
+
+
 
   Widget _buildCreateFairButton(BuildContext context) {
     return Container(
@@ -182,7 +205,7 @@ class _HomePageState extends State<HomePage> {
             context,
             MaterialPageRoute(
                 builder: (context) =>
-                    FairsListPage(username: usernameNotifier.value)),
+                    FairsListPage(username: widget.username)),
           );
         },
         child: const Text(
@@ -210,7 +233,7 @@ class _HomePageState extends State<HomePage> {
               MaterialPageRoute(
                   builder: (context) => FairsInRangeListPage(
                         range: range,
-                        username: usernameNotifier.value,
+                        username: widget.username,
                       )),
             );
           }

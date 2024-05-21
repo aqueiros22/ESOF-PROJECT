@@ -117,6 +117,7 @@ class _CreateFairPageState extends State<CreateFairPage> {
           padding: const EdgeInsets.all(16.0),
           child: ListView(
             children: <Widget>[
+              SizedBox(height: 10),
               TextFormField(
               controller: _fairNameController,
               decoration: const InputDecoration(
@@ -255,17 +256,29 @@ class _CreateFairPageState extends State<CreateFairPage> {
               ),
             ),
             SizedBox(height: 10),
-            ElevatedButton(
-              onPressed: _addFair,
-                style: ElevatedButton.styleFrom(
-                  foregroundColor: Colors.white, backgroundColor: Colors.black, // Change the text color to white
-                  minimumSize: Size(double.infinity, 50), // Make the button larger
+            Container(
+                height: 55,
+                width: MediaQuery.of(context).size.width * .9,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  color: Colors.black, // Updated color
                 ),
-                child: const Text(
-                  'Create Fair',
-                  style: TextStyle(fontSize: 20), // Increase the font size
+                child: TextButton(
+                  onPressed: () {
+                    _addFair();
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) =>
+                              HomePage(username: widget.username)),
+                    );
+                  },
+                  child: const Text(
+                    "Create Fair",
+                    style: TextStyle(color: Colors.white),
+                  ),
                 ),
-              ),
+              )
             ],
           ),
         ),

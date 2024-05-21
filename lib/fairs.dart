@@ -7,17 +7,18 @@ import 'package:flutter_application_1/addstall.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class Stall {
-  final String stallName;
-  final String fairName;
-  final String category;
+  String stallName;
+  String fairName;
+  String category;
   final String user;
-  final List<Product> products;
+  List<Product> products;
 
   Stall({
     required this.stallName,
     required this.fairName,
     required this.category,
     required this.user,
+
     this.products = const [],
   });
 
@@ -97,6 +98,7 @@ class Fairs {
     stalls.add(stall);
   }
 }
+
 class Review {
   final String stallName;
   final int value;
@@ -120,6 +122,7 @@ class Review {
         "message": message,
       };
 }
+
 class FairsDatabaseHelper {
   final supabase = Supabase.instance.client;
 
@@ -170,13 +173,11 @@ class FairsDatabaseHelper {
       };
     }).toList();
 
-
     fairsWithDistances = fairsWithDistances
         .where((fairWithDistance) => fairWithDistance['distance'] <= rangeInKm)
         .toList()
       ..sort((a, b) => a['distance'].compareTo(b['distance']));
 
-  
     fairs = fairs = fairsWithDistances
         .map((fairWithDistance) => fairWithDistance['fair'] as Fairs)
         .toList();
@@ -192,21 +193,16 @@ class FairsDatabaseHelper {
     return fairs;
   }
 
-  Future<int> updateFair(Fairs fair) async {
-    // ignore: unused_local_variable
+  Future<int> updateFair(Fairs fair, Stall stall) async {
+
     var response = await supabase
         .from('fairs')
         .update(fair.toMap())
         .eq('fairname', fair.fairName);
 
-    // ignore: unused_local_variable
-    var deleteResponse =
-        await supabase.from('stalls').delete().eq('fairname', fair.fairName);
-
-    for (Stall stall in fair.stalls) {
-      // ignore: unused_local_variable
+   
       var insertResponse = await supabase.from('stalls').insert(stall.toMap());
-    }
+    
 
     return 1;
   }
@@ -228,14 +224,14 @@ class FairsDatabaseHelper {
   }
 
   Future<int> updateStall(Stall stall) async {
-    // ignore: unused_local_variable
-    var response = await supabase
-        .from('stalls')
-        .update(stall.toMap())
-        .eq('stallname', stall.stallName);
+  var response = await supabase
+      .from('stalls')
+      .update(stall.toMap())
+      .eq('fairname', stall.fairName);
 
-    return 1;
-  }
+  return 1;
+}
+
   Future<int> addReview(Review review) async {
     // ignore: unused_local_variable
     var response = await supabase.from('reviews').insert(review.toMap());
@@ -243,21 +239,72 @@ class FairsDatabaseHelper {
   }
 
   Future<List<Review>> getReviews(String stallName) async {
-    var response = await supabase.from('reviews').select().eq('stallname', stallName);
-    List<Review> reviews = (response as List).map((e) => Review.fromMap(e)).toList();
+    var response =
+        await supabase.from('reviews').select().eq('stallname', stallName);
+    List<Review> reviews =
+        (response as List).map((e) => Review.fromMap(e)).toList();
     return reviews;
   }
-  Future<double> getAverageReview(String stallName) async {
-  var response = await supabase.from('reviews').select().eq('stallname', stallName);
-  List<Review> reviews = (response as List).map((e) => Review.fromMap(e)).toList();
 
-  if (reviews.isEmpty) {
-    return 0.0;
+  Future<double> getAverageReview(String stallName) async {
+    var response =
+        await supabase.from('reviews').select().eq('stallname', stallName);
+    List<Review> reviews =
+        (response as List).map((e) => Review.fromMap(e)).toList();
+
+    if (reviews.isEmpty) {
+      return 0.0;
+    }
+
+    double sum =
+        reviews.fold(0, (previous, current) => previous + current.value);
+    double average = sum / reviews.length;
+
+    return double.parse((average).toStringAsFixed(1));
   }
 
-  double sum = reviews.fold(0, (previous, current) => previous + current.value);
-  double average = sum / reviews.length;
+  Future<List<Review>> getUserStallReviews(String username) async {
+    var stallsResponse =
+        await supabase.from('stalls').select().eq('user', username);
+    List<Stall> userStalls =
+        (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
 
-  return double.parse((average).toStringAsFixed(1));
-}
+    List<Review> allReviews = [];
+
+    for (Stall stall in userStalls) {
+      var reviewsResponse = await supabase
+          .from('reviews')
+          .select()
+          .eq('stallname', stall.stallName);
+      List<Review> stallReviews =
+          (reviewsResponse as List).map((e) => Review.fromMap(e)).toList();
+      allReviews.addAll(stallReviews);
+    }
+
+    return allReviews;
+  }
+
+  Future<double> getAverageUserReview(String username) async {
+    List<Review> reviews = await getUserStallReviews(username);
+
+    if (reviews.isEmpty) {
+      return 0.0;
+    }
+
+    double sum = 0.0;
+
+    for (Review review in reviews) {
+      sum += review.value;
+    }
+
+    return sum / reviews.length;
+  }
+
+  Future<List<Stall>> getUserStall(String username) async {
+    var stallsResponse =
+        await supabase.from('stalls').select().eq('user', username);
+    List<Stall> userStalls =
+        (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
+    return userStalls;
+  }
 }
