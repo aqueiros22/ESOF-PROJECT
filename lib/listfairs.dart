@@ -50,7 +50,8 @@ class _FairsListPageState extends State<FairsListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      key: Key('fairs_list_page_scaffold'), // Adicione esta linha com uma chave única
+      key: Key(
+          'fairs_list_page_scaffold'), // Adicione esta linha com uma chave única
       appBar: AppBar(
         backgroundColor: Colors.black,
         title: const Text(
@@ -84,7 +85,6 @@ class _FairsListPageState extends State<FairsListPage> {
             ),
           ),
         ],
-
         leading: IconButton(
           icon:
               const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
@@ -381,7 +381,7 @@ class FairDetailsPage extends StatelessWidget {
                             username == stall.user
                                 ? Align(
                                     alignment: Alignment.centerRight,
-                                     child: TextButton(
+                                    child: TextButton(
                                       onPressed: () {
                                         _showPromotionDialog(context, stall);
                                       },
@@ -508,64 +508,66 @@ class FairDetailsPage extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
                         Row(
-                        children: [
-                          Expanded(
-                            child: ElevatedButton.icon(
-                              onPressed: () {
-                                if (username.toString() == stall.user) {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => EditStallPage(
-                                        stall: stall,
-                                        username: username,
+                          children: [
+                            Expanded(
+                              child: ElevatedButton.icon(
+                                onPressed: () {
+                                  if (username.toString() == stall.user) {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => EditStallPage(
+                                          stall: stall,
+                                          username: username,
+                                        ),
                                       ),
-                                    ),
-                                  );
-                                } else {
+                                    );
+                                  } else {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => CreateReviewPage(
+                                          stallId: stall.stallName,
+                                          username: username,
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                },
+                                icon: const Icon(Icons.create),
+                                label: Text(username.toString() == stall.user
+                                    ? 'Edit Booth'
+                                    : 'Create Review'),
+                                style: ElevatedButton.styleFrom(
+                                  foregroundColor: Colors.black,
+                                  textStyle: const TextStyle(fontSize: 16),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: ElevatedButton.icon(
+                                onPressed: () {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                      builder: (context) => CreateReviewPage(
+                                      builder: (context) => ViewReviewsPage(
                                         stallId: stall.stallName,
                                         username: username,
                                       ),
                                     ),
                                   );
-                                }
-                              },
-                              icon: const Icon(Icons.create),
-                              label: Text(username.toString() == stall.user ? 'Edit Booth' : 'Create Review'),
-                              style: ElevatedButton.styleFrom(
-                                foregroundColor: Colors.black,
-                                textStyle: const TextStyle(fontSize: 16),
+                                },
+                                icon: const Icon(Icons.reviews),
+                                label: const Text('View Reviews'),
+                                style: ElevatedButton.styleFrom(
+                                  foregroundColor: Colors.black,
+                                  textStyle: const TextStyle(fontSize: 16),
+                                ),
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: ElevatedButton.icon(
-                              onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => ViewReviewsPage(
-                                      stallId: stall.stallName,
-                                      username: username,
-                                    ),
-                                  ),
-                                );
-                              },
-                              icon: const Icon(Icons.reviews),
-                              label: const Text('View Reviews'),
-                              style: ElevatedButton.styleFrom(
-                                foregroundColor: Colors.black,
-                                textStyle: const TextStyle(fontSize: 16),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                          ],
+                        ),
                       ],
                     ),
                   ),

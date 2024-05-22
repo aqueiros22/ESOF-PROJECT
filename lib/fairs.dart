@@ -18,7 +18,6 @@ class Stall {
     required this.fairName,
     required this.category,
     required this.user,
-
     this.products = const [],
   });
 
@@ -194,15 +193,12 @@ class FairsDatabaseHelper {
   }
 
   Future<int> updateFair(Fairs fair, Stall stall) async {
-
     var response = await supabase
         .from('fairs')
         .update(fair.toMap())
         .eq('fairname', fair.fairName);
 
-   
-      var insertResponse = await supabase.from('stalls').insert(stall.toMap());
-    
+    var insertResponse = await supabase.from('stalls').insert(stall.toMap());
 
     return 1;
   }
@@ -223,10 +219,15 @@ class FairsDatabaseHelper {
     return LatLng(geoloc.latitude, geoloc.longitude);
   }
 
-  Future<int> updateStall(Stall stall) async {
-  var response = await supabase
+ Future<int> updateStall(Stall stall) async {
+
+  var stallMap = Map<String, dynamic>.from(stall.toMap());
+
+  stallMap.remove('stallname');
+
+  var updateResponse = await supabase
       .from('stalls')
-      .update(stall.toMap())
+      .update(stallMap)
       .eq('fairname', stall.fairName);
 
   return 1;
@@ -263,11 +264,12 @@ class FairsDatabaseHelper {
     return double.parse((average).toStringAsFixed(1));
   }
 
-  Future<Map<String, List<Review>>> getUserReviewsByStall(String username) async {
+  Future<Map<String, List<Review>>> getUserReviewsByStall(
+      String username) async {
     var stallsResponse =
-    await supabase.from('stalls').select().eq('user', username);
+        await supabase.from('stalls').select().eq('user', username);
     List<Stall> userStalls =
-    (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
+        (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
 
     Map<String, List<Review>> stallReviewsMap = {};
 
@@ -277,13 +279,12 @@ class FairsDatabaseHelper {
           .select()
           .eq('stallname', stall.stallName);
       List<Review> stallReviews =
-      (reviewsResponse as List).map((e) => Review.fromMap(e)).toList();
+          (reviewsResponse as List).map((e) => Review.fromMap(e)).toList();
       stallReviewsMap[stall.stallName] = stallReviews;
     }
 
     return stallReviewsMap;
   }
-
 
   Future<List<Review>> getUserStallReviews(String username) async {
     var stallsResponse =
@@ -329,10 +330,8 @@ class FairsDatabaseHelper {
         (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
     return userStalls;
   }
+
   Future<void> deleteUserStalls(String username) async {
-  var response = await supabase
-      .from('stalls')
-      .delete()
-      .eq('user', username);
-}
+    var response = await supabase.from('stalls').delete().eq('user', username);
+  }
 }

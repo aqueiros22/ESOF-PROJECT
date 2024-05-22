@@ -8,7 +8,6 @@ import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/main.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-
 class ProfilePage extends StatelessWidget {
   final String? username;
   final Users? user;
@@ -22,7 +21,7 @@ class ProfilePage extends StatelessWidget {
     ValueNotifier<String?> usernameNotifier = ValueNotifier<String?>(username);
 
     return Scaffold(
-            appBar: AppBar(
+      appBar: AppBar(
         automaticallyImplyLeading: false,
         title: Text(
           'Profile',
@@ -36,7 +35,10 @@ class ProfilePage extends StatelessWidget {
         flexibleSpace: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color.fromARGB(255, 0, 0, 0), Color.fromARGB(255, 0, 0, 0)],
+              colors: [
+                Color.fromARGB(255, 0, 0, 0),
+                Color.fromARGB(255, 0, 0, 0)
+              ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -65,7 +67,8 @@ class ProfilePage extends StatelessWidget {
                         FutureBuilder<Users>(
                           future: db.fetchUser(username),
                           builder: (context, snapshot) {
-                            if (snapshot.connectionState == ConnectionState.waiting) {
+                            if (snapshot.connectionState ==
+                                ConnectionState.waiting) {
                               return const SpinKitFadingCircle(
                                 color: Colors.black,
                                 size: 50.0,
@@ -74,7 +77,8 @@ class ProfilePage extends StatelessWidget {
                               return Text('Error: ${snapshot.error}');
                             } else {
                               Users? user = snapshot.data;
-                              return Column(
+                              return SingleChildScrollView(
+                              child:Column(
                                 children: [
                                   _buildStallsButton(context),
                                   const SizedBox(height: 10),
@@ -86,6 +90,7 @@ class ProfilePage extends StatelessWidget {
                                   const SizedBox(height: 10),
                                   _buildDeleteButton(context, user),
                                 ],
+                              )
                               );
                             }
                           },
@@ -141,7 +146,8 @@ class ProfilePage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => MapScreen(username: username.toString()),
+                  builder: (context) =>
+                      MapScreen(username: username.toString()),
                 ),
               );
               break;
@@ -149,7 +155,8 @@ class ProfilePage extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => ProfilePage(username: username.toString()),
+                  builder: (context) =>
+                      ProfilePage(username: username.toString()),
                 ),
               );
               break;
@@ -177,17 +184,26 @@ class ProfilePage extends StatelessWidget {
                 content: Text('Are you sure you want to delete your account?'),
                 actions: <Widget>[
                   TextButton(
-                    child: const Text("Cancel", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
+                    child: const Text(
+                      "Cancel",
+                      style: TextStyle(
+                          color: Colors.black, fontWeight: FontWeight.bold),
+                    ),
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
                   ),
                   TextButton(
-                    child: const Text("Delete", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),),
+                    child: const Text(
+                      "Delete",
+                      style: TextStyle(
+                          color: Colors.red, fontWeight: FontWeight.bold),
+                    ),
                     onPressed: () async {
                       try {
                         await db.deleteUser(username);
-                        FairsDatabaseHelper().deleteUserStalls(username.toString());
+                        FairsDatabaseHelper()
+                            .deleteUserStalls(username.toString());
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(builder: (context) => SignUp()),
@@ -318,7 +334,11 @@ class ProfilePage extends StatelessWidget {
                     ),
                     actions: <Widget>[
                       TextButton(
-                        child: const Text("Close", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
+                        child: const Text(
+                          "Close",
+                          style: TextStyle(
+                              color: Colors.black, fontWeight: FontWeight.bold),
+                        ),
                         onPressed: () {
                           Navigator.of(context).pop();
                         },
@@ -341,7 +361,6 @@ class ProfilePage extends StatelessWidget {
 
 class ViewReviewsPageUser extends StatefulWidget {
   final String username;
-    
 
   ViewReviewsPageUser({Key? key, required this.username}) : super(key: key);
 
@@ -352,7 +371,7 @@ class ViewReviewsPageUser extends StatefulWidget {
 class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
   late Future<Map<String, List<Review>>> futureReviews;
   FairsDatabaseHelper fairsDatabaseHelper = FairsDatabaseHelper();
-  Map<String, bool> _expandedStalls = {}; 
+  Map<String, bool> _expandedStalls = {};
   @override
   void initState() {
     super.initState();
@@ -362,7 +381,7 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
   @override
   Widget build(BuildContext context) {
     FairsDatabaseHelper fairsDatabaseHelper = FairsDatabaseHelper();
-  
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.black,
@@ -417,7 +436,8 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
                   return Card(
                     margin: const EdgeInsets.symmetric(vertical: 8.0),
                     child: ListTile(
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16.0, vertical: 8.0),
                       title: Text(
                         stallName,
                         style: const TextStyle(
@@ -439,68 +459,74 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
                 } else {
                   return Card(
                     margin: const EdgeInsets.symmetric(vertical: 8.0),
-                      child: Theme(
-                        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                        child: ExpansionTile(
-                      maintainState: true,
-                      tilePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                    child: Theme(
+                      data: Theme.of(context)
+                          .copyWith(dividerColor: Colors.transparent),
+                      child: ExpansionTile(
+                        maintainState: true,
+                        tilePadding: const EdgeInsets.symmetric(
+                            horizontal: 16.0, vertical: 8.0),
                         onExpansionChanged: (bool expanded) {
-                        setState(() {
-                          _expandedStalls[stallName] = expanded;
-                        });
-                      },
-                      trailing: Icon(
-                        _expandedStalls[stallName] ?? false ? Icons.arrow_drop_up_outlined : Icons.arrow_drop_down,
-                        color: Colors.black,
-                      ),
-                      title: Text(
-                        stallName,
-                        style: const TextStyle(
-                          fontSize: 18.0,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                          setState(() {
+                            _expandedStalls[stallName] = expanded;
+                          });
+                        },
+                        trailing: Icon(
+                          _expandedStalls[stallName] ?? false
+                              ? Icons.arrow_drop_up_outlined
+                              : Icons.arrow_drop_down,
+                          color: Colors.black,
                         ),
-                      ),
-                      children: reviews.map((review) {
-                        return Column(
-                          children: [
-                            ListTile(
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
-                              title: Text(
-                                review.message,
-                                style: const TextStyle(
-                                  fontSize: 16.0,
-                                  fontStyle: FontStyle.italic,
-                                  color: Colors.black87,
+                        title: Text(
+                          stallName,
+                          style: const TextStyle(
+                            fontSize: 18.0,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black87,
+                          ),
+                        ),
+                        children: reviews.map((review) {
+                          return Column(
+                            children: [
+                              ListTile(
+                                contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 16.0, vertical: 4.0),
+                                title: Text(
+                                  review.message,
+                                  style: const TextStyle(
+                                    fontSize: 16.0,
+                                    fontStyle: FontStyle.italic,
+                                    color: Colors.black87,
+                                  ),
+                                ),
+                                subtitle: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '${review.value}',
+                                      style: const TextStyle(
+                                        fontSize: 14.0,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.black54,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4.0),
+                                    const Icon(Icons.star,
+                                        color: Colors.amber, size: 14.0),
+                                  ],
                                 ),
                               ),
-                              subtitle: Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    '${review.value}',
-                                    style: const TextStyle(
-                                      fontSize: 14.0,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.black54,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 4.0),
-                                  const Icon(Icons.star, color: Colors.amber, size: 14.0),
-                                ],
+                              const Divider(
+                                color: Colors.black26,
+                                thickness: 1,
+                                indent: 16,
+                                endIndent: 16,
                               ),
-                            ),
-                            const Divider(
-                              color: Colors.black26,
-                              thickness: 1,
-                              indent: 16,
-                              endIndent: 16,
-                            ),
-                          ],
-                        );
-                      }).toList(),
-                    ),
+                            ],
+                          );
+                        }).toList(),
                       ),
+                    ),
                   );
                 }
               },
@@ -517,12 +543,11 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
             );
           }
           return const SpinKitFadingCircle(
-                                color: Colors.black,
-                                size: 50.0,
-                              );
+            color: Colors.black,
+            size: 50.0,
+          );
         },
       ),
-
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.black,
         selectedItemColor: Colors.white,
@@ -961,9 +986,12 @@ class _UserStallsPageState extends State<UserStallsPage> {
                 ),
               ),
               actions: <Widget>[
-                 TextButton(
-                  child: const Text("Save", style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold),),
-                 
+                TextButton(
+                  child: const Text(
+                    "Save",
+                    style: TextStyle(
+                        color: Colors.green, fontWeight: FontWeight.bold),
+                  ),
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       setState(() {
@@ -981,7 +1009,11 @@ class _UserStallsPageState extends State<UserStallsPage> {
                   },
                 ),
                 TextButton(
-                  child: const Text("Cancel", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),),
+                  child: const Text(
+                    "Cancel",
+                    style: TextStyle(
+                        color: Colors.red, fontWeight: FontWeight.bold),
+                  ),
                   onPressed: () {
                     Navigator.of(context).pop();
                   },
@@ -1095,30 +1127,30 @@ class _EditStallPageState extends State<EditStallPage> {
               ),
               child: TextButton(
                 onPressed: () {
-                try {
-                  double price = double.parse(_priceController.text);
-                  addProduct(_productController.text, price);
-                  _productController.clear();
-                  _priceController.clear();
-                } catch (e) {
-                  showDialog(
-                      context: context,
-                      builder: (BuildContext context) {
-                        return AlertDialog(
-                          title: Text('Error'),
-                          content: Text('Invalid price format'),
-                          actions: <Widget>[
-                            TextButton(
-                              onPressed: () {
-                                Navigator.of(context).pop();
-                              },
-                              child: Text('OK'),
-                            ),
-                          ],
-                        );
-                      });
-                }
-              },
+                  try {
+                    double price = double.parse(_priceController.text);
+                    addProduct(_productController.text, price);
+                    _productController.clear();
+                    _priceController.clear();
+                  } catch (e) {
+                    showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return AlertDialog(
+                            title: Text('Error'),
+                            content: Text('Invalid price format'),
+                            actions: <Widget>[
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                                child: Text('OK'),
+                              ),
+                            ],
+                          );
+                        });
+                  }
+                },
                 child: const Text(
                   "Add Product",
                   style: TextStyle(color: Colors.white),
@@ -1146,12 +1178,15 @@ class _EditStallPageState extends State<EditStallPage> {
                 color: Colors.black, // Updated color
               ),
               child: TextButton(
-               onPressed: () {
-                widget.stall.category = _categoryController.text;
-                FairsDatabaseHelper().updateStall(widget.stall);
-                Navigator.push(context,
-                    MaterialPageRoute(builder: (context) => ProfilePage(username: widget.username)));
-              },
+                onPressed: () {
+                  widget.stall.category = _categoryController.text;
+                  FairsDatabaseHelper().updateStall(widget.stall);
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) =>
+                              ProfilePage(username: widget.username)));
+                },
                 child: const Text(
                   "Save Changes",
                   style: TextStyle(color: Colors.white),
