@@ -279,7 +279,7 @@ class ProfilePage extends StatelessWidget {
           );
         },
         child: const Text(
-          "My Reviews",
+          "My Booth Reviews",
           style: TextStyle(color: Colors.white),
         ),
       ),
@@ -352,12 +352,12 @@ class ViewReviewsPageUser extends StatefulWidget {
 }
 
 class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
-  late Future<List<Review>> futureReviews;
+  late Future<Map<String, List<Review>>> futureReviews;
   FairsDatabaseHelper fairsDatabaseHelper = FairsDatabaseHelper();
   @override
   void initState() {
     super.initState();
-    futureReviews = fairsDatabaseHelper.getUserStallReviews(widget.username);
+    futureReviews = fairsDatabaseHelper.getUserReviewsByStall(widget.username);
   }
 
   @override
@@ -374,7 +374,7 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Text(
-                    'Rating: ${snapshot.data!.toStringAsFixed(1)}',
+                    'User Rating: ${snapshot.data!.toStringAsFixed(1)}',
                     style: const TextStyle(
                       fontSize: 24,
                       color: Colors.white,
@@ -402,48 +402,115 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
         ),
         elevation: 0,
       ),
-      body: FutureBuilder<List<Review>>(
-        future: futureReviews,
+      body: FutureBuilder<Map<String, List<Review>>>(
+        future: fairsDatabaseHelper.getUserReviewsByStall(widget.username),
         builder: (context, snapshot) {
           if (snapshot.hasData) {
             return ListView.builder(
-              itemCount: snapshot.data!.length,
+              padding: const EdgeInsets.all(8.0),
+              itemCount: snapshot.data!.keys.length,
               itemBuilder: (context, index) {
-                return Card(
-                  margin: EdgeInsets.all(8.0),
-                  child: ListTile(
-                    title: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            Text('${snapshot.data![index].value}'),
-                            const Icon(Icons.star, color: Colors.amber),
-                          ],
+                String stallName = snapshot.data!.keys.elementAt(index);
+                List<Review> reviews = snapshot.data![stallName]!;
+                if (reviews.isEmpty) {
+                  return Card(
+                    margin: const EdgeInsets.symmetric(vertical: 8.0),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                      title: Text(
+                        stallName,
+                        style: const TextStyle(
+                          fontSize: 18.0,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black87,
                         ),
-                        Text(snapshot.data![index].stallName),
-                      ],
-                    ),
-                    subtitle: Text(
-                      snapshot.data![index].message,
-                      style: const TextStyle(
-                        fontSize: 16.0,
-                        fontStyle: FontStyle.italic,
+                      ),
+                      subtitle: Text(
+                        'No reviews yet',
+                        style: const TextStyle(
+                          fontSize: 14.0,
+                          fontStyle: FontStyle.italic,
+                          color: Colors.black54,
+                        ),
                       ),
                     ),
-                  ),
-                );
+                  );
+                } else {
+                  return Card(
+                    margin: const EdgeInsets.symmetric(vertical: 8.0),
+                    child: ExpansionTile(
+                      maintainState: true,
+                      tilePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                      title: Text(
+                        stallName,
+                        style: const TextStyle(
+                          fontSize: 18.0,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black87,
+                        ),
+                      ),
+                      children: reviews.map((review) {
+                        return Column(
+                          children: [
+                            ListTile(
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                              title: Text(
+                                review.message,
+                                style: const TextStyle(
+                                  fontSize: 16.0,
+                                  fontStyle: FontStyle.italic,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                              subtitle: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    '${review.value}',
+                                    style: const TextStyle(
+                                      fontSize: 14.0,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.black54,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 4.0),
+                                  const Icon(Icons.star, color: Colors.amber, size: 14.0),
+                                ],
+                              ),
+                            ),
+                            const Divider(
+                              color: Colors.black26,
+                              thickness: 1,
+                              indent: 16,
+                              endIndent: 16,
+                            ), // Divider between reviews
+                          ],
+                        );
+                      }).toList(),
+                    ),
+                  );
+                }
               },
             );
           } else if (snapshot.hasError) {
-            return Text('${snapshot.error}');
+            return Center(
+              child: Text(
+                'Error: ${snapshot.error}',
+                style: const TextStyle(
+                  fontSize: 16.0,
+                  color: Colors.red,
+                ),
+              ),
+            );
           }
-          return const SpinKitFadingCircle(
-            color: Colors.black,
-            size: 50.0,
+          return const Center(
+            child: CircularProgressIndicator(
+              color: Colors.black,
+            ),
           );
         },
       ),
+
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.black,
         selectedItemColor: Colors.white,

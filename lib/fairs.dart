@@ -263,6 +263,28 @@ class FairsDatabaseHelper {
     return double.parse((average).toStringAsFixed(1));
   }
 
+  Future<Map<String, List<Review>>> getUserReviewsByStall(String username) async {
+    var stallsResponse =
+    await supabase.from('stalls').select().eq('user', username);
+    List<Stall> userStalls =
+    (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
+
+    Map<String, List<Review>> stallReviewsMap = {};
+
+    for (Stall stall in userStalls) {
+      var reviewsResponse = await supabase
+          .from('reviews')
+          .select()
+          .eq('stallname', stall.stallName);
+      List<Review> stallReviews =
+      (reviewsResponse as List).map((e) => Review.fromMap(e)).toList();
+      stallReviewsMap[stall.stallName] = stallReviews;
+    }
+
+    return stallReviewsMap;
+  }
+
+
   Future<List<Review>> getUserStallReviews(String username) async {
     var stallsResponse =
         await supabase.from('stalls').select().eq('user', username);
