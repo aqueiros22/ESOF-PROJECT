@@ -50,6 +50,7 @@ class _FairsListPageState extends State<FairsListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: Key('fairs_list_page_scaffold'), // Adicione esta linha com uma chave única
       appBar: AppBar(
         backgroundColor: Colors.black,
         title: const Text(
@@ -60,6 +61,30 @@ class _FairsListPageState extends State<FairsListPage> {
             fontWeight: FontWeight.bold,
           ),
         ),
+        actions: [
+          TextButton.icon(
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => FavoriteFairsPage(
+                      favoriteFairs: favoriteFairs,
+                      username: usernameNotifier.value),
+                ),
+              );
+            },
+            icon: const Icon(Icons.favorite, color: Colors.white),
+            label: const Text(
+              'Favorites',
+              style: TextStyle(
+                fontSize: 22,
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+
         leading: IconButton(
           icon:
               const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
@@ -71,8 +96,6 @@ class _FairsListPageState extends State<FairsListPage> {
       ),
       body: Column(
         children: [
-          SizedBox(height: 10),
-          _buildViewFavouriteFairsButton(context),
           Expanded(
             child: FutureBuilder<List<Fairs>>(
               future: futureFairs,
@@ -240,38 +263,6 @@ class _FairsListPageState extends State<FairsListPage> {
           }
         },
       ),
-    );
-  }
-
-  Widget _buildViewFavouriteFairsButton(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          height: 55,
-          width: MediaQuery.of(context).size.width * .9,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            color: Colors.black, // Updated color
-          ),
-          child: TextButton(
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => FavoriteFairsPage(
-                      favoriteFairs: favoriteFairs,
-                      username: usernameNotifier.value),
-                ),
-              );
-            },
-            child: const Text(
-              "View Favourite Fairs",
-              style: TextStyle(color: Colors.white),
-            ),
-          ),
-        ),
-        SizedBox(height: 10),
-      ],
     );
   }
 }

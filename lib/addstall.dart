@@ -160,7 +160,7 @@ class _AddStallPageState extends State<AddStallPage> {
                               onPressed: () {
                                 Navigator.of(context).pop();
                               },
-                              child: Text('OK'),
+                              child: const Text("OK", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
                             ),
                           ],
                         );
@@ -181,7 +181,7 @@ class _AddStallPageState extends State<AddStallPage> {
                                 onPressed: () {
                                   Navigator.of(context).pop();
                                 },
-                                child: Text('OK'),
+                                child: const Text("OK", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
                               ),
                             ],
                           );
@@ -235,7 +235,7 @@ class _AddStallPageState extends State<AddStallPage> {
                               onPressed: () {
                                 Navigator.of(context).pop();
                               },
-                              child: Text('OK'),
+                              child: const Text("OK", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
                             ),
                           ],
                         );

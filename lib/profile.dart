@@ -8,10 +8,6 @@ import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/main.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class ProfilePage extends StatelessWidget {
   final String? username;
@@ -181,13 +177,13 @@ class ProfilePage extends StatelessWidget {
                 content: Text('Are you sure you want to delete your account?'),
                 actions: <Widget>[
                   TextButton(
-                    child: Text('Cancel'),
+                    child: const Text("Cancel", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
                   ),
                   TextButton(
-                    child: Text('Delete'),
+                    child: const Text("Delete", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),),
                     onPressed: () async {
                       try {
                         await db.deleteUser(username);
@@ -279,7 +275,7 @@ class ProfilePage extends StatelessWidget {
           );
         },
         child: const Text(
-          "My Reviews",
+          "My Booth Reviews",
           style: TextStyle(color: Colors.white),
         ),
       ),
@@ -321,7 +317,7 @@ class ProfilePage extends StatelessWidget {
                     ),
                     actions: <Widget>[
                       TextButton(
-                        child: Text('Close'),
+                        child: const Text("Close", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
                         onPressed: () {
                           Navigator.of(context).pop();
                         },
@@ -344,6 +340,7 @@ class ProfilePage extends StatelessWidget {
 
 class ViewReviewsPageUser extends StatefulWidget {
   final String username;
+    
 
   ViewReviewsPageUser({Key? key, required this.username}) : super(key: key);
 
@@ -352,17 +349,19 @@ class ViewReviewsPageUser extends StatefulWidget {
 }
 
 class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
-  late Future<List<Review>> futureReviews;
+  late Future<Map<String, List<Review>>> futureReviews;
   FairsDatabaseHelper fairsDatabaseHelper = FairsDatabaseHelper();
+  Map<String, bool> _expandedStalls = {}; 
   @override
   void initState() {
     super.initState();
-    futureReviews = fairsDatabaseHelper.getUserStallReviews(widget.username);
+    futureReviews = fairsDatabaseHelper.getUserReviewsByStall(widget.username);
   }
 
   @override
   Widget build(BuildContext context) {
     FairsDatabaseHelper fairsDatabaseHelper = FairsDatabaseHelper();
+  
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.black,
@@ -374,7 +373,7 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   Text(
-                    'Rating: ${snapshot.data!.toStringAsFixed(1)}',
+                    'User Rating: ${snapshot.data!.toStringAsFixed(1)}',
                     style: const TextStyle(
                       fontSize: 24,
                       color: Colors.white,
@@ -402,48 +401,127 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
         ),
         elevation: 0,
       ),
-      body: FutureBuilder<List<Review>>(
-        future: futureReviews,
+      body: FutureBuilder<Map<String, List<Review>>>(
+        future: fairsDatabaseHelper.getUserReviewsByStall(widget.username),
         builder: (context, snapshot) {
           if (snapshot.hasData) {
             return ListView.builder(
-              itemCount: snapshot.data!.length,
+              padding: const EdgeInsets.all(8.0),
+              itemCount: snapshot.data!.keys.length,
               itemBuilder: (context, index) {
-                return Card(
-                  margin: EdgeInsets.all(8.0),
-                  child: ListTile(
-                    title: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            Text('${snapshot.data![index].value}'),
-                            const Icon(Icons.star, color: Colors.amber),
-                          ],
+                String stallName = snapshot.data!.keys.elementAt(index);
+                List<Review> reviews = snapshot.data![stallName]!;
+                _expandedStalls[stallName] ??= false;
+                if (reviews.isEmpty) {
+                  return Card(
+                    margin: const EdgeInsets.symmetric(vertical: 8.0),
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                      title: Text(
+                        stallName,
+                        style: const TextStyle(
+                          fontSize: 18.0,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black87,
                         ),
-                        Text(snapshot.data![index].stallName),
-                      ],
-                    ),
-                    subtitle: Text(
-                      snapshot.data![index].message,
-                      style: const TextStyle(
-                        fontSize: 16.0,
-                        fontStyle: FontStyle.italic,
+                      ),
+                      subtitle: const Text(
+                        'No reviews yet',
+                        style: TextStyle(
+                          fontSize: 14.0,
+                          fontStyle: FontStyle.italic,
+                          color: Colors.black54,
+                        ),
                       ),
                     ),
-                  ),
-                );
+                  );
+                } else {
+                  return Card(
+                    margin: const EdgeInsets.symmetric(vertical: 8.0),
+                      child: Theme(
+                        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                        child: ExpansionTile(
+                      maintainState: true,
+                      tilePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                        onExpansionChanged: (bool expanded) {
+                        setState(() {
+                          _expandedStalls[stallName] = expanded;
+                        });
+                      },
+                      trailing: Icon(
+                        _expandedStalls[stallName] ?? false ? Icons.arrow_drop_up_outlined : Icons.arrow_drop_down,
+                        color: Colors.black,
+                      ),
+                      title: Text(
+                        stallName,
+                        style: const TextStyle(
+                          fontSize: 18.0,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black87,
+                        ),
+                      ),
+                      children: reviews.map((review) {
+                        return Column(
+                          children: [
+                            ListTile(
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                              title: Text(
+                                review.message,
+                                style: const TextStyle(
+                                  fontSize: 16.0,
+                                  fontStyle: FontStyle.italic,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                              subtitle: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    '${review.value}',
+                                    style: const TextStyle(
+                                      fontSize: 14.0,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.black54,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 4.0),
+                                  const Icon(Icons.star, color: Colors.amber, size: 14.0),
+                                ],
+                              ),
+                            ),
+                            const Divider(
+                              color: Colors.black26,
+                              thickness: 1,
+                              indent: 16,
+                              endIndent: 16,
+                            ),
+                          ],
+                        );
+                      }).toList(),
+                    ),
+                      ),
+                  );
+                }
               },
             );
           } else if (snapshot.hasError) {
-            return Text('${snapshot.error}');
+            return Center(
+              child: Text(
+                'Error: ${snapshot.error}',
+                style: const TextStyle(
+                  fontSize: 16.0,
+                  color: Colors.red,
+                ),
+              ),
+            );
           }
           return const SpinKitFadingCircle(
-            color: Colors.black,
-            size: 50.0,
-          );
+                                color: Colors.black,
+                                size: 50.0,
+                              );
         },
       ),
+
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: Colors.black,
         selectedItemColor: Colors.white,
@@ -831,6 +909,12 @@ class _UserStallsPageState extends State<UserStallsPage> {
             final _formKey = GlobalKey<FormState>();
             return AlertDialog(
               title: Text("Update Prices"),
+              backgroundColor: Colors.white,
+              titleTextStyle: const TextStyle(
+                color: Colors.black,
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
               content: Container(
                 height: 200,
                 width: double.maxFinite,
@@ -876,8 +960,9 @@ class _UserStallsPageState extends State<UserStallsPage> {
                 ),
               ),
               actions: <Widget>[
-                TextButton(
-                  child: Text("Save"),
+                 TextButton(
+                  child: const Text("Save", style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold),),
+                 
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       setState(() {
@@ -895,7 +980,7 @@ class _UserStallsPageState extends State<UserStallsPage> {
                   },
                 ),
                 TextButton(
-                  child: const Text("Cancel"),
+                  child: const Text("Cancel", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),),
                   onPressed: () {
                     Navigator.of(context).pop();
                   },

@@ -267,12 +267,11 @@ class _HomePageState extends State<HomePage> {
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 TextButton(
-                  child: Text('OK'),
+                  child: const Text("OK", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
                   onPressed: () {
                     if (rangeController.text.isEmpty) {
-                      // Show a message if the range was not entered
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Please enter a range')),
+                        const SnackBar(content: Text('Please enter a range')),
                       );
                     } else {
                       try {
@@ -289,7 +288,7 @@ class _HomePageState extends State<HomePage> {
                   },
                 ),
                 TextButton(
-                  child: Text('Cancel'),
+                  child: const Text("Cancel", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),),
                   onPressed: () {
                     Navigator.of(context).pop();
                   },

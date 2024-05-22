@@ -73,13 +73,36 @@ class _FairsInRangeListPageState extends State<FairsInRangeListPage> {
               appBar: AppBar(
                 backgroundColor: Colors.black,
                 title: const Text(
-                  'Fairs in Range',
+                  'Local Fairs',
                   style: TextStyle(
                     fontSize: 24,
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+                actions: [
+                TextButton.icon(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => FavoriteFairsPage(
+                            favoriteFairs: favoriteFairs,
+                            username: usernameNotifier.value),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.favorite, color: Colors.white),
+                  label: const Text(
+                    'Favorites',
+                    style: TextStyle(
+                      fontSize: 22,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
                 leading: IconButton(
                   icon: const Icon(
                     Icons.arrow_back_ios_rounded,
@@ -91,8 +114,6 @@ class _FairsInRangeListPageState extends State<FairsInRangeListPage> {
               ),
 
               body: Column(children: [
-                const SizedBox(height: 20),
-                _buildViewFavouritrFairsButton(context),
                 const SizedBox(height: 10),
                 Expanded(
                   child: FutureBuilder<List<Fairs>>(
