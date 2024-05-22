@@ -329,4 +329,10 @@ class FairsDatabaseHelper {
         (stallsResponse as List).map((e) => Stall.fromMap(e)).toList();
     return userStalls;
   }
+  Future<void> deleteUserStalls(String username) async {
+  var response = await supabase
+      .from('stalls')
+      .delete()
+      .eq('user', username);
+}
 }

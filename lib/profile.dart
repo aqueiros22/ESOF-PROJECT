@@ -187,6 +187,7 @@ class ProfilePage extends StatelessWidget {
                     onPressed: () async {
                       try {
                         await db.deleteUser(username);
+                        FairsDatabaseHelper().deleteUserStalls(username.toString());
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(builder: (context) => SignUp()),
