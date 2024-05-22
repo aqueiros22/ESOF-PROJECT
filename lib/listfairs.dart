@@ -50,6 +50,7 @@ class _FairsListPageState extends State<FairsListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: Key('fairs_list_page_scaffold'), // Adicione esta linha com uma chave única
       appBar: AppBar(
         backgroundColor: Colors.black,
         title: const Text(
