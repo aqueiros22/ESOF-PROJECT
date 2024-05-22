@@ -269,6 +269,25 @@ class _CreateFairPageState extends State<CreateFairPage> {
                 ),
                 child: TextButton(
                   onPressed: () {
+                     if (_dateController.text.isEmpty || _imgurlController.text.isEmpty || _fairNameController.text.isEmpty || _addressController.text.isEmpty || _durationController.text.isEmpty || _startHourController.text.isEmpty) {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return AlertDialog(
+                            title: Text('Error'),
+                            content: Text('Please fill in all fields.'),
+                            actions: <Widget>[
+                              TextButton(
+                                child: const Text("OK", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                              ),
+                            ],
+                          );
+                        },
+                      );
+                    } else {
                     _addFair();
                     Navigator.push(
                       context,
@@ -276,6 +295,7 @@ class _CreateFairPageState extends State<CreateFairPage> {
                           builder: (context) =>
                               HomePage(username: widget.username)),
                     );
+                  }
                   },
                   child: const Text(
                     "Create Fair",

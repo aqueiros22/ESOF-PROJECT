@@ -8,10 +8,6 @@ import 'package:flutter_application_1/login/signup.dart';
 import 'package:flutter_application_1/main.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class ProfilePage extends StatelessWidget {
   final String? username;
@@ -181,13 +177,13 @@ class ProfilePage extends StatelessWidget {
                 content: Text('Are you sure you want to delete your account?'),
                 actions: <Widget>[
                   TextButton(
-                    child: Text('Cancel'),
+                    child: const Text("Cancel", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
                   ),
                   TextButton(
-                    child: Text('Delete'),
+                    child: const Text("Delete", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),),
                     onPressed: () async {
                       try {
                         await db.deleteUser(username);
@@ -321,7 +317,7 @@ class ProfilePage extends StatelessWidget {
                     ),
                     actions: <Widget>[
                       TextButton(
-                        child: Text('Close'),
+                        child: const Text("Close", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),),
                         onPressed: () {
                           Navigator.of(context).pop();
                         },
@@ -344,6 +340,7 @@ class ProfilePage extends StatelessWidget {
 
 class ViewReviewsPageUser extends StatefulWidget {
   final String username;
+    
 
   ViewReviewsPageUser({Key? key, required this.username}) : super(key: key);
 
@@ -354,6 +351,7 @@ class ViewReviewsPageUser extends StatefulWidget {
 class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
   late Future<Map<String, List<Review>>> futureReviews;
   FairsDatabaseHelper fairsDatabaseHelper = FairsDatabaseHelper();
+  Map<String, bool> _expandedStalls = {}; 
   @override
   void initState() {
     super.initState();
@@ -363,6 +361,7 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
   @override
   Widget build(BuildContext context) {
     FairsDatabaseHelper fairsDatabaseHelper = FairsDatabaseHelper();
+  
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.black,
@@ -412,6 +411,7 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
               itemBuilder: (context, index) {
                 String stallName = snapshot.data!.keys.elementAt(index);
                 List<Review> reviews = snapshot.data![stallName]!;
+                _expandedStalls[stallName] ??= false;
                 if (reviews.isEmpty) {
                   return Card(
                     margin: const EdgeInsets.symmetric(vertical: 8.0),
@@ -425,9 +425,9 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
                           color: Colors.black87,
                         ),
                       ),
-                      subtitle: Text(
+                      subtitle: const Text(
                         'No reviews yet',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14.0,
                           fontStyle: FontStyle.italic,
                           color: Colors.black54,
@@ -438,9 +438,20 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
                 } else {
                   return Card(
                     margin: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: ExpansionTile(
+                      child: Theme(
+                        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                        child: ExpansionTile(
                       maintainState: true,
                       tilePadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                        onExpansionChanged: (bool expanded) {
+                        setState(() {
+                          _expandedStalls[stallName] = expanded;
+                        });
+                      },
+                      trailing: Icon(
+                        _expandedStalls[stallName] ?? false ? Icons.arrow_drop_up_outlined : Icons.arrow_drop_down,
+                        color: Colors.black,
+                      ),
                       title: Text(
                         stallName,
                         style: const TextStyle(
@@ -483,11 +494,12 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
                               thickness: 1,
                               indent: 16,
                               endIndent: 16,
-                            ), // Divider between reviews
+                            ),
                           ],
                         );
                       }).toList(),
                     ),
+                      ),
                   );
                 }
               },
@@ -503,11 +515,10 @@ class _ViewReviewsUserPageState extends State<ViewReviewsPageUser> {
               ),
             );
           }
-          return const Center(
-            child: CircularProgressIndicator(
-              color: Colors.black,
-            ),
-          );
+          return const SpinKitFadingCircle(
+                                color: Colors.black,
+                                size: 50.0,
+                              );
         },
       ),
 
@@ -898,6 +909,12 @@ class _UserStallsPageState extends State<UserStallsPage> {
             final _formKey = GlobalKey<FormState>();
             return AlertDialog(
               title: Text("Update Prices"),
+              backgroundColor: Colors.white,
+              titleTextStyle: const TextStyle(
+                color: Colors.black,
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
               content: Container(
                 height: 200,
                 width: double.maxFinite,
@@ -943,8 +960,9 @@ class _UserStallsPageState extends State<UserStallsPage> {
                 ),
               ),
               actions: <Widget>[
-                TextButton(
-                  child: Text("Save"),
+                 TextButton(
+                  child: const Text("Save", style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold),),
+                 
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       setState(() {
@@ -962,7 +980,7 @@ class _UserStallsPageState extends State<UserStallsPage> {
                   },
                 ),
                 TextButton(
-                  child: const Text("Cancel"),
+                  child: const Text("Cancel", style: TextStyle(color: Colors.red, fontWeight: FontWeight.bold),),
                   onPressed: () {
                     Navigator.of(context).pop();
                   },
