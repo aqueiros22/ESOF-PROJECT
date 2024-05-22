@@ -18,11 +18,11 @@ class Directions {
     // Check if route is not available
     if ((map['routes'] as List).isEmpty) {
       return Directions(
-      bounds: LatLngBounds(southwest: LatLng(0, 0), northeast: LatLng(0, 0)),
-      polylinePoints: [],
-      totalDistance: '',
-      totalDuration: '',
-    );
+        bounds: LatLngBounds(southwest: LatLng(0, 0), northeast: LatLng(0, 0)),
+        polylinePoints: [],
+        totalDistance: '',
+        totalDuration: '',
+      );
     }
 
     final data = Map<String, dynamic>.from(map['routes'][0]);
@@ -42,12 +42,17 @@ class Directions {
       duration = leg['duration']['text'];
     }
 
+    final polylinePoints = decodePolyline(data['overview_polyline']['points']);
+
     return Directions(
       bounds: bounds,
-      polylinePoints:
-          PolylinePoints().decodePolyline(data['overview_polyline']['points']),
+      polylinePoints: polylinePoints,
       totalDistance: distance,
       totalDuration: duration,
     );
+  }
+
+  static List<PointLatLng> decodePolyline(String encodedPolyline) {
+    return PolylinePoints().decodePolyline(encodedPolyline);
   }
 }
