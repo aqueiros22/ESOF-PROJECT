@@ -119,6 +119,7 @@ class _CreateFairPageState extends State<CreateFairPage> {
             children: <Widget>[
               SizedBox(height: 10),
               TextFormField(
+                  key: Key('fairName'),
               controller: _fairNameController,
               decoration: const InputDecoration(
                 labelText: 'Fair Name',
@@ -139,6 +140,7 @@ class _CreateFairPageState extends State<CreateFairPage> {
             ),
             SizedBox(height: 10),
             TextFormField(
+                key: Key('address'),
               controller: _addressController,
               decoration: const InputDecoration(
                 labelText: 'Address',
@@ -159,6 +161,7 @@ class _CreateFairPageState extends State<CreateFairPage> {
             ),
             SizedBox(height: 10),
             TextFormField(
+                key: Key('duration'),
               controller: _durationController,
               decoration: const InputDecoration(
                 labelText: 'Duration',
@@ -212,6 +215,7 @@ class _CreateFairPageState extends State<CreateFairPage> {
             ),
             SizedBox(height: 10),
             TextFormField(
+              key: Key('startHour'),
               controller: _startHourController,
               decoration: const InputDecoration(
                 labelText: 'Start Hour',
