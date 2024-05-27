@@ -22,6 +22,8 @@ You can find here details about the _Feira Finder_, from a high-level vision to 
 * [Project Management](#Project-Management)
   * [Sprint 1](#Sprint-1)
   * [Sprint 2](#Sprint-2)
+  * [Sprint-3](#Sprint-3)
+  * [Conclusion](#Conclusion)
     
 Contributions are expected to be made exclusively by the initial team, but we may open them to the community, after the course, in all areas and topics: requirements, technologies, development, experimentation, testing, etc.
 
@@ -132,3 +134,16 @@ The creation of the database was successful, and we were able to implement it in
 To address the issues with reviews and ratings, we will try to work in pair programming, to improve the code quality and the communication between the group, and we will try to improve the testing phase, to avoid the same issues we had in the first sprint.
 
 ![img.png](img.png)
+
+### Sprint 3
+
+This sprint focused on enhancing what was already implemented. The app's design improved significantly; images were added to the fairs, nearby fairs are now displayed in order of proximity, and when a user is deleted, all their booths are also deleted.
+
+Additionally, users can now save fairs to their favorites list, an "About Us" section was added, users can now create and view booth reviews, and owners can edit their booths, create promotions, and see reviews for all their booths, with a rating corresponding to the average of all their booth reviews.
+
+This was the sprint where the team was the best organized and everything went smoothly.
+
+
+### Conclusion
+
+The Feira Finder project has made significant progress through each sprint, culminating in a well-organized and efficient final sprint. Our focus on improving communication, task division, and code quality has resulted in a user-friendly application that meets our initial vision and requirements. Thank you for following our development journey!
